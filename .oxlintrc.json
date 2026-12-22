@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "ignorePatterns": [
+    ".docscan-backups/**",
+    ".docscan-recovery/**",
+    ".scanviora-*/**",
+    "dist/**",
+    "node_modules/**",
+    "archives/**",
+    "runtime/**",
+    "storage/**",
+    "docscan-install-backups/**",
+    ".docscan-backups/**",
+    ".scanviora-backups/**",
+    ".scanviora-ui-v4-backups/**",
+    "**/*.bak",
+    "**/*.bak.*",
+    "**/*.backup",
+    "**/*.backup.*"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "no-control-regex": "off",
+    "react/only-export-components": "off",
+    "react/set-state-in-effect": "off"
+  }
+}

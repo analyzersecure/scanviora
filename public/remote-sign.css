@@ -1,0 +1,30 @@
+:root{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#172438;background:#eef2f8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}
+.guest-container{max-width:890px;margin:0 auto;padding:22px 16px 35px}.guest-header{display:flex;align-items:center;gap:12px;margin-bottom:23px}
+.brand-icon{width:42px;height:42px;border-radius:12px;background:#4b72ef;color:white;display:grid;place-items:center;font-size:28px;font-weight:800;box-shadow:0 9px 20px #4868db3b}
+.guest-header strong{display:block;font-size:15px}.guest-header small{color:#687994;font-size:11px}.lock{margin-left:auto;font-size:20px}
+.guest-card{background:#fff;border:1px solid #dce4ef;border-radius:19px;padding:clamp(18px,4vw,35px);box-shadow:0 15px 50px #25385711}
+.guest-message{padding:40px;text-align:center;font-weight:600;color:#65758d}.guest-brow{display:flex;justify-content:space-between;gap:10px;color:#5b77c7;font-size:11px;font-weight:800;letter-spacing:.09em}
+.mode-tag{font-size:10px;letter-spacing:0;border-radius:100px;background:#e7efff;padding:4px 10px;color:#486ad1}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.035em;margin:18px 0}h2{font-size:21px;letter-spacing:-.02em;margin:0}
+.guest-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.guest-facts>div{background:#f5f7fb;border:1px solid #e2e9f5;border-radius:12px;padding:12px}.guest-facts span,.guest-facts strong{display:block}.guest-facts span{font-size:11px;color:#73839a}.guest-facts strong{font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+.guest-note{font-size:13px;color:#64748b;line-height:1.6}.guest-note.small{font-size:11px}.pdfbar{background:#16243c;color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border-radius:12px 12px 0 0;font-size:12px}.pdfbar a{color:#b8ceff;text-decoration:none}
+.pdf-viewer{border:1px solid #cdd9eb;width:100%;height:min(76vh,760px);display:block;background:#f7f9fd;border-radius:0 0 12px 12px}
+.guest-signing{border-top:1px solid #e4eaf2;margin-top:28px;padding-top:28px}.guest-signhead p{color:#687994;font-size:12px;line-height:1.6}
+.signature-box{border:2px dashed #92a6c8;border-radius:16px;background:#fff;position:relative;height:220px;touch-action:none;overflow:hidden}
+.signature-box canvas{display:block;width:100%;height:100%;touch-action:none;position:relative;z-index:1;cursor:crosshair}.signhint{position:absolute;color:#aab9cf;font-size:13px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ink-actions{display:flex;justify-content:flex-end;margin:9px 0 17px}.ghost{border:1px solid #cdd8eb;background:#f9fbff;border-radius:10px;padding:10px 14px;color:#3c557f;cursor:pointer;font-weight:650;font-size:12px}
+.guest-label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px}#typedName{width:100%;min-height:46px;border:1px solid #b9c8df;border-radius:11px;padding:10px 12px;color:#172438;background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:20px 0;font-size:12px;line-height:1.65;color:#42536e;cursor:pointer}.consent input{margin-top:3px;width:18px;height:18px;flex-shrink:0;accent-color:#456def}
+.main-button{display:block;width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(110deg,#456cf0,#7093fb);color:white;font-weight:750;cursor:pointer}.main-button:disabled{opacity:.45;cursor:not-allowed}
+.preview-only{border:1px solid #b8d8cb;background:#eefaf5;border-radius:12px;color:#236a50;padding:14px;margin-top:20px;font-size:13px}
+.guest-error{background:#fff0ee;color:#ae3a3a;border:1px solid #f0bbbb;padding:12px 15px;border-radius:10px;font-size:12px}
+.guest-completed{text-align:center;padding:48px 26px}.success-icon{width:70px;height:70px;background:#e5f8ed;color:#209b5c;display:grid;place-items:center;border-radius:50%;font-size:37px;margin:auto}.guest-completed p{color:#5d708a;line-height:1.7}
+.guest-footer{text-align:center;margin:24px 0;font-size:11px;color:#8998ad}
+[hidden]{display:none!important}@media(max-width:560px){.guest-container{padding:13px 9px 28px}.guest-card{padding:16px;border-radius:15px}.guest-facts{grid-template-columns:1fr}.pdfbar{align-items:flex-start;flex-direction:column}.pdf-viewer{height:60vh}.signature-box{height:200px}}
+
+/* V2 unified preview → sign path */
+.guest-demo{margin:18px 0;padding:13px 15px;border-radius:12px;background:#fff4ed;border:1px solid #f2a78a;color:#923e26;display:flex;gap:6px;flex-direction:column;font-size:12px;line-height:1.5}
+.guest-demo strong{font-size:13px}
+.jump-signature{display:block;margin:12px 0 0;width:100%;padding:14px;border-radius:12px;background:#e6efff;border:1px solid #adc5ff;color:#254bae;font-weight:750;cursor:pointer}
+.jump-signature:hover{background:#d5e4ff}
+.guest-signing{scroll-margin-top:16px}

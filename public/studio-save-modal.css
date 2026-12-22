@@ -1,0 +1,26 @@
+.studio-save-backdrop[hidden]{display:none!important}
+.studio-save-backdrop{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:20px;background:rgba(2,8,21,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.studio-save-dialog{position:relative;width:min(500px,100%);overflow:hidden;border:1px solid rgba(135,163,227,.34);border-radius:24px;background:linear-gradient(165deg,#223554 0%,#15243d 48%,#101d31 100%);color:#f4f8ff;box-shadow:0 32px 120px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.075);padding:29px;animation:studioSaveEnter .18s ease-out}
+.studio-save-dialog:before{content:"";position:absolute;width:230px;height:230px;right:-95px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(105,150,255,.23),transparent 68%);pointer-events:none}
+@keyframes studioSaveEnter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.studio-save-head{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.studio-save-kicker{display:block;color:#a8c0ff;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.studio-save-head h2{margin:8px 0 6px;font:800 24px/1.22 Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#f7faff}
+.studio-save-head p{margin:0;color:#adc0dc;font:400 13px/1.6 Inter,system-ui,sans-serif}
+.studio-save-close{position:relative;flex:none;width:37px;height:37px;border:1px solid #49658e;border-radius:11px;background:#263b5a;color:#dde9ff;font:400 22px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.studio-save-close:hover{background:#304a70}
+.studio-save-type{position:relative;display:inline-flex;align-items:center;gap:7px;margin:5px 0 20px;padding:6px 11px;border:1px solid #4769a6;border-radius:999px;background:#293f69;color:#bcd1ff;font-size:11px;font-weight:800}
+.studio-save-type:before{content:"";width:7px;height:7px;border-radius:50%;background:#7da3ff;box-shadow:0 0 0 4px rgba(125,163,255,.12)}
+.studio-save-form label{display:block;margin-bottom:8px;color:#e2ebfb;font-size:12px;font-weight:750}
+.studio-save-input{box-sizing:border-box;width:100%;min-height:51px;padding:13px 15px;border:1px solid #55719c;border-radius:12px;background:#09172a;color:#fbfdff;font:500 14px/1.4 Inter,system-ui,sans-serif;outline:0}
+.studio-save-input:focus{border-color:#91adff;box-shadow:0 0 0 4px rgba(117,150,255,.2)}
+.studio-save-help{margin:9px 0 17px;color:#9fb3d2;font-size:12px;line-height:1.55}
+.studio-save-error{min-height:18px;margin:-8px 0 12px;color:#ffb4ab;font-size:12px}
+.studio-save-actions{display:flex;justify-content:flex-end;gap:10px}
+.studio-save-actions button{min-height:44px;padding:10px 18px;border:1px solid #4b6388;border-radius:11px;font:750 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.studio-save-cancel{background:#273b59;color:#dbe7fa}
+.studio-save-confirm{border-color:#8ca5ff!important;background:linear-gradient(115deg,#5576ef,#809aff);color:white;box-shadow:0 8px 25px rgba(75,107,233,.28)}
+.studio-save-actions button:hover{filter:brightness(1.12)}
+.studio-save-actions button:focus-visible,.studio-save-close:focus-visible{outline:3px solid #a8c0ff;outline-offset:3px}
+@media(max-width:520px){.studio-save-backdrop{padding:12px}.studio-save-dialog{padding:22px;border-radius:19px}.studio-save-actions button{flex:1}.studio-save-head h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.studio-save-dialog{animation:none}.studio-save-actions button,.studio-save-close{transition:none}}

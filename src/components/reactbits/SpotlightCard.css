@@ -1,0 +1,12 @@
+.rb-spotlight-card { position: relative; isolation: isolate; overflow: hidden; }
+.rb-spotlight-card::before {
+  position: absolute; inset: 0; z-index: 0; content: "";
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(460px circle at var(--rb-pointer-x, 45%) var(--rb-pointer-y, 20%), var(--rb-spotlight, rgba(105,142,255,.22)), transparent 63%);
+  transition: opacity .32s ease;
+}
+.rb-spotlight-card:is(:hover,:focus-within)::before { opacity: 1; }
+.rb-spotlight-card > * { position: relative; z-index: 1; }
+@media (hover:none), (prefers-reduced-motion:reduce) {
+  .rb-spotlight-card::before { opacity: 0 !important; transition: none; }
+}

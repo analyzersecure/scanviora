@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to request deletion of a Scanviora AI account, workspace data and Google Drive access.">
+  <meta name="robots" content="index,follow">
+  <title>Delete your account — Scanviora AI</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/branding/scanviora-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/branding/scanviora-180.png">
+  <link rel="stylesheet" href="/legal/legal.css">
+</head>
+<body data-legal-page="delete-account">
+  <a class="legal-skip" href="#legal-content">Skip to account deletion</a>
+  <header class="legal-header">
+    <div class="legal-header-inner">
+      <a class="legal-brand" href="/">
+        <span class="legal-brand-mark" aria-hidden="true"><img src="/branding/scanviora-64.png" alt="" width="64" height="64" decoding="async"></span>
+        <span class="legal-brand-copy"><strong>Scanviora AI</strong><span>DOCUMENT INTELLIGENCE</span></span>
+      </a>
+      <nav class="legal-nav" aria-label="Legal pages">
+        <a href="/privacy" data-legal-route="privacy" data-legal-nav="privacy">Privacy</a>
+        <a href="/terms" data-legal-route="terms" data-legal-nav="terms">Terms</a>
+        <a href="/delete-account" data-legal-route="delete-account" data-legal-nav="delete-account" aria-current="page">Delete account</a>
+        <a href="/support" data-legal-route="support" data-legal-nav="support">Support</a>
+      </nav>
+      <div class="legal-tools">
+        <div class="legal-language" role="group" aria-label="Language">
+          <button type="button" data-legal-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-legal-language="cs" aria-pressed="false">CS</button>
+          <button type="button" data-legal-language="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="legal-back" href="/"><span aria-hidden="true">←</span><span data-legal-home>Back to site</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main" id="legal-content">
+    <section class="legal-hero">
+      <span class="legal-kicker">Account and data deletion</span>
+      <h1>Delete your data, deliberately.</h1>
+      <p>Use this page to understand what can be deleted inside Scanviora AI, how to request account termination, and how to revoke Google Drive access.</p>
+      <div class="legal-meta"><span>Last updated 14 November 2026</span><span>Applies to scanviora.example</span></div>
+    </section>
+
+    <section class="legal-deletion-tool" data-deletion-tool aria-labelledby="deletion-tool-title">
+      <div class="legal-deletion-tool__head">
+        <span class="legal-kicker">Secure self-service</span>
+        <h2 id="deletion-tool-title" data-deletion-text="title">Delete your account securely</h2>
+        <p data-deletion-text="intro">This panel verifies your current session, workspace ownership and legal-retention exceptions before any deletion.</p>
+      </div>
+
+      <div data-deletion-loading class="legal-deletion-state" aria-live="polite">
+        <span class="legal-deletion-spinner" aria-hidden="true"></span>
+        <span data-deletion-text="loading">Checking your account and workspace…</span>
+      </div>
+
+      <div data-deletion-guest class="legal-deletion-state" hidden>
+        <strong data-deletion-text="guestTitle">Sign in to start a verified deletion</strong>
+        <p data-deletion-text="guestIntro">Self-service deletion requires the account session.</p>
+        <div class="legal-deletion-actions">
+          <a class="legal-deletion-primary" href="/auth?mode=login&amp;returnTo=%2Fdelete-account" data-deletion-text="signIn">Sign in to delete your account</a>
+          <a class="legal-deletion-secondary" data-deletion-email href="mailto:" data-deletion-text="requestByEmail">Request deletion by email</a>
+        </div>
+      </div>
+
+      <div data-deletion-form-shell hidden>
+        <p data-deletion-account-summary class="legal-deletion-account"></p>
+        <p data-deletion-scope-summary class="legal-deletion-scope"></p>
+        <div data-deletion-blocked class="legal-deletion-blocker" role="alert" hidden data-deletion-text="blocked"></div>
+        <form data-deletion-form hidden>
+          <label data-deletion-password-row class="legal-deletion-field">
+            <span data-deletion-text="password">Current password</span>
+            <input id="deletion-password" type="password" autocomplete="current-password" maxlength="128" data-deletion-placeholder="passwordHint">
+          </label>
+          <p data-deletion-google-notice class="legal-deletion-blocker" hidden></p>
+          <label class="legal-deletion-check">
+            <input id="deletion-retention" type="checkbox">
+            <span data-deletion-text="retention">I understand the documented retention exceptions.</span>
+          </label>
+          <label class="legal-deletion-field">
+            <span data-deletion-text="confirmation">Type DELETE MY ACCOUNT</span>
+            <input id="deletion-confirmation" type="text" autocomplete="off" spellcheck="false" maxlength="40" data-deletion-placeholder="confirmation">
+          </label>
+          <p data-deletion-error class="legal-deletion-error" role="alert" hidden></p>
+          <div class="legal-deletion-actions">
+            <button type="submit" class="legal-deletion-danger" data-deletion-submit data-deletion-text="submit">Permanently delete account</button>
+            <button type="button" class="legal-deletion-secondary" data-deletion-signout hidden data-deletion-text="signOutAgain">Sign out and sign in again</button>
+          </div>
+        </form>
+        <div data-deletion-complete class="legal-deletion-complete" role="status" hidden></div>
+      </div>
+
+      <button type="button" class="legal-deletion-secondary" data-deletion-retry data-deletion-text="retry" hidden>Check account status</button>
+    </section>
+
+    <div class="legal-layout">
+      <article class="legal-article">
+        <div class="legal-info"><strong>Verified ownership is required.</strong> The self-service workflow uses your authenticated account, reauthentication and server-side workspace membership checks. If you cannot access the account, the monitored privacy contact handles a proportionate ownership-verification process.</div>
+
+        <h2 id="before">1. Before you delete anything</h2>
+        <ul>
+          <li>Export or save records you need using features currently available in the workspace.</li>
+          <li>Check whether contracts, payroll, immigration, accounting or other laws require you to retain documents.</li>
+          <li>Remember that deleting your Scanviora account will not delete the original files in Google Drive.</li>
+          <li>If you use Scanviora AI for an organisation, obtain approval from the workspace owner before requesting workspace-wide deletion.</li>
+        </ul>
+
+        <h2 id="workspace">2. Delete documents and client data in the workspace</h2>
+        <p>Authenticated workspace tools allow individual document and scan records, and eligible client cards, to be moved to the application trash or deleted. A client card moved to the restore trash is normally kept for seven days so it can be restored. After that period, eligible records and managed local source files can be purged.</p>
+        <p>If a client card has linked contracts, automatic purge is intentionally blocked so that a retention obligation is not destroyed. Review the relevant legal requirement and use the account-deletion workflow or contact support when a contract must be retained.</p>
+
+        <h2 id="request">3. Request deletion of your Scanviora account</h2>
+        <ol>
+          <li>Send the request from the email address associated with the Scanviora account, or be prepared to prove control of that account.</li>
+          <li>State whether you want the entire account and personal workspace deleted or only specific data.</li>
+          <li>Identify the workspace and, where known, the relevant client, document or scan. Do not attach identity documents unless the operator requests a safe method for verification.</li>
+          <li>We confirm receipt, verify ownership and explain any legally required retention before deleting.</li>
+        </ol>
+        <div class="legal-facts">
+          <div class="legal-fact"><span>Privacy contact</span><strong data-legal-value="privacyEmail"><a data-legal-contact-link="privacy" href="mailto:">Contact</a></strong></div>
+          <div class="legal-fact"><span>Support contact</span><strong data-legal-value="supportEmail"><a data-legal-contact-link="support" href="mailto:">Contact</a></strong></div>
+        </div>
+        <p>Send the request from the account email. An unsent email draft or disconnected browser session is not a deletion request.</p>
+
+        <h2 id="scope">4. What account deletion covers</h2>
+        <p>A completed account termination removes the account, owned personal-workspace membership, workspace profile, saved scans and document files, extracted records, managed signatures and contracts for which no retention exception applies. Active sessions are invalidated and local Google Drive credentials are removed after Google revocation is attempted.</p>
+        <p>Other workspace members are never deleted. If you own a workspace that still has other members, self-service deletion is blocked until ownership is transferred or the shared workspace is resolved with support.</p>
+        <p>Contracts with <code>legalHold=true</code>, a documented retention reason and an unexpired retention date are copied to a restricted legal-retention store before eligible data is deleted. Security logs, records needed to establish or defend legal claims and limited backup copies may remain for their documented schedules. Provider-side Gemini and Google account records are governed by the applicable provider terms.</p>
+
+        <h2 id="google">5. Revoke Google Drive access</h2>
+        <p>In Scanviora AI, open Cloud Storage and choose Disconnect. This removes the workspace's local Drive connection data and attempts a best-effort token revocation with Google. Google may be unavailable or may not confirm revocation, so also verify access directly in Google:</p>
+        <ol>
+          <li>Open <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">Google Account → Data &amp; privacy → Third-party apps &amp; services</a>.</li>
+          <li>Select Scanviora AI.</li>
+          <li>Remove access and confirm.</li>
+        </ol>
+        <p>Google Drive access revocation does not delete your Scanviora account or files already saved to a Scanviora workspace.</p>
+
+        <h2 id="timing">6. Timing and outcome</h2>
+        <p>Once ownership is verified, covered primary systems are deleted without undue delay and within the period required by law. We normally respond within one month and explain any lawful extension or reason why a record cannot yet be deleted. Backup copies are not selectively edited; they are removed through their documented rotation schedule.</p>
+        <p>Deleting an account is irreversible. Minimum request-handling records may be retained to demonstrate that the request was completed.</p>
+
+        <h2 id="help">7. If you cannot access your account</h2>
+        <p>Use the <a data-legal-contact-link="privacy" href="mailto:">privacy contact</a> and describe the problem without sending a passport photo, password, OAuth token or full document number. We use a proportionate verification method that does not create a new privacy risk.</p>
+        <div class="legal-action">Read the full <a href="/privacy?lang=en">Privacy Policy</a> for data categories, providers, security and retention, or visit <a href="/support?lang=en">Support</a> for other issues.</div>
+      </article>
+
+      <aside class="legal-toc" aria-label="Deletion guide contents">
+        <strong data-legal-contents>On this page</strong>
+        <nav>
+          <a href="#before">Before deleting</a>
+          <a href="#workspace">Workspace data</a>
+          <a href="#request">Account request</a>
+          <a href="#scope">Deletion scope</a>
+          <a href="#google">Google access</a>
+          <a href="#timing">Timing</a>
+          <a href="#help">Access problems</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="legal-footer">
+    <span>© 2026 Scanviora AI · <span data-legal-footer-label>Legal and privacy</span></span>
+    <nav class="legal-footer-links" aria-label="Footer">
+      <a href="/privacy" data-legal-route="privacy" data-legal-nav="privacy">Privacy</a>
+      <a href="/terms" data-legal-route="terms" data-legal-nav="terms">Terms</a>
+      <a href="/delete-account" data-legal-route="delete-account" data-legal-nav="delete-account">Delete account</a>
+      <a href="/support" data-legal-route="support" data-legal-nav="support">Support</a>
+    </nav>
+  </footer>
+  <script src="/legal/legal-config.js"></script>
+  <script src="/legal/legal-content.js"></script>
+  <script src="/legal/legal.js"></script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+/* Scanviora AI · Light Theme remediation 2026-10-28
+   The selectors are explicitly light-only. The current dark theme remains unchanged.
+   No recoloring of document paper, scans, signatures, PDF or the guest signing page.
+*/
+:root[data-docscan-theme="light"] {
+  color-scheme: light;
+  --ds-bg:#f4f7fc; --ds-sidebar:#fff; --ds-surface:#fff; --ds-elevated:#f1f5fd;
+  --ds-soft:#eaf1ff; --ds-line:#d9e3f2; --ds-text:#172943;
+  --ds-muted:#526681; --ds-subtle:#617490; --ds-blue:#315dd7;
+  --ds-focus:#356be6; --ds-green:#087c59;
+  --bg:#f4f7fc; --background:#f4f7fc; --surface:#fff; --panel:#fff;
+  --text:#172943; --text-primary:#172943; --text-soft:#526681;
+  --muted:#617490; --border:#d9e3f2; --line:#d9e3f2;
+  --ui2-bg:#f4f7fc; --ui2-surface:#fff; --ui2-elevated:#f0f5fd;
+  --ui2-input:#f8faff; --ui2-line:#d9e3f2;
+  --ui2-strong:#172943; --ui2-body:#415774; --ui2-muted:#536b8d;
+  --ui2-accent:#345edb; --ui2-accent-soft:#e9efff;
+  --scan-light-shadow:0 12px 30px rgba(27,53,95,.055);
+}
+:root[data-docscan-theme="light"] :is(body,#root,.app-shell,.main-content) {color:#172943;background-color:#f4f7fc!important}
+/* Navigation: brand white-on-white is the most visible regression. */
+:root[data-docscan-theme="light"] .sidebar {background:#fff!important;border-right:1px solid #dbe4f0!important}
+:root[data-docscan-theme="light"] .sidebar .brand-copy strong {color:#152943!important;text-shadow:none!important}
+:root[data-docscan-theme="light"] .sidebar .brand-copy span {color:#556987!important}
+:root[data-docscan-theme="light"] .sidebar .nav-copy strong {color:#253b58!important}
+:root[data-docscan-theme="light"] .sidebar .nav-copy span {color:#61748e!important}
+:root[data-docscan-theme="light"] .sidebar .nav-item {color:#536783!important}
+:root[data-docscan-theme="light"] .sidebar .nav-item:is(:hover,:focus-visible) {background:#eef3ff!important}
+:root[data-docscan-theme="light"] .sidebar :is(.nav-item-active,.nav-item[aria-current="page"]) {background:#e8efff!important;color:#2d5ad9!important}
+:root[data-docscan-theme="light"] .sidebar :is(.nav-item-active,.nav-item[aria-current="page"]) :is(.nav-copy strong,.nav-icon) {color:#2654d4!important}
+:root[data-docscan-theme="light"] .sidebar .system-status {background:#f8faff!important;border-color:#dbe5f3!important}
+:root[data-docscan-theme="light"] .sidebar .system-status strong {color:#243a58!important}
+:root[data-docscan-theme="light"] .sidebar .system-status span:not(.system-status-dot) {color:#60748f!important}
+/* App-wide readable panels, typography and forms. Exclude paper and native media. */
+:root[data-docscan-theme="light"] .main-content :is(h1,h2,h3,h4) {color:#172943}
+:root[data-docscan-theme="light"] .main-content :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea):not(.document-paper *) {color:#203652;background:#fff;border-color:#cdd9ec;color-scheme:light}
+:root[data-docscan-theme="light"] .main-content :is(input,textarea)::placeholder {color:#60758f;opacity:1}
+:root[data-docscan-theme="light"] :is(a,button,input,select,textarea):focus-visible {outline:2px solid #507cf0;outline-offset:2px}
+/* Newly added features use intentionally dark-only literal values. Re-skin at the component boundary. */
+:root[data-docscan-theme="light"] .main-content :is(
+  .docscan-template-library,.dossier-panel,.dossier-tabs,.dossier-hero,
+  .dlib,.rs-person,.rs-group,.batch-panel,.batch-drop,.batch-auto-panel,
+  .hpp-editor,.hpp-preview-panel,.hpp-employee-block,.hpp-validation,
+  .hpp-ares-block,.hpp-sign-pad,.hpp-legal-studio,.hpp-legal-live,
+  .lv-card,.ptm-panel,.dtrash-panel,.cascade-settings-card
+) {color:#203650!important;background:#fff!important;border-color:#d7e2f1!important;box-shadow:var(--scan-light-shadow)}
+/* Contract templates: library, filters, choices and template cards. */
+:root[data-docscan-theme="light"] .docscan-template-library {--dtl-f:#172943;--dtl-s:#526783;--dtl-b:#d7e2f1;--dtl-bg:#fff;color:#172943!important;background:#fff!important}
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-item,.dtl-new-tile,.dtl-empty,.dtl-filter,.dtl-modes) {background:#f8faff!important;border-color:#d8e2f0!important;color:#243a56!important}
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-item h3,.dtl-empty strong,.dtl-header h2,.dtl-new-tile strong) {color:#1a304d!important}
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-item p,.dtl-new-tile span,.dtl-footnote,.dtl-feedback,.dtl-header p) {color:#536a87!important}
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-filter input,.dtl-filter select) {color:#243a56!important;background:#fff!important;border-color:#cbd9ed!important}
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-button:not(.primary),.dtl-refresh,.dtl-modes button:not(.active)) {background:#edf3fe!important;color:#27466e!important;border-color:#cbd9ee!important}
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-type,.dtl-icon) {background:#e7eeff!important;color:#315ac2!important}
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-button.primary,.dtl-modes button.active) {background:#4e75e9!important;color:#fff!important}
+/* Dossier: restore real light panels while respecting original passport photographs. */
+:root[data-docscan-theme="light"] :is(.dossier-panel,.dossier-overview-recent,.dossier-toolbar,.dossier-legacy>button,.dossier-legacy-row,.dossier-contract-trash-item,.dossier-empty,.dossier-contract-confirm) {background:#fff!important;color:#233b59!important;border-color:#d8e3f2!important}
+:root[data-docscan-theme="light"] .dossier-tabs {background:rgba(255,255,255,.97)!important;border-color:#d9e3f2!important;box-shadow:0 10px 28px #183d6412}
+:root[data-docscan-theme="light"] :is(.dossier-tab,.dossier-intro-row p,.dossier-section-heading p,.dossier-section-heading small,.dossier-doc-raw,.dossier-list-footer,.dossier-legacy-row small) {color:#536985!important}
+:root[data-docscan-theme="light"] :is(.dossier-intro-row h2,.dossier-section-heading h2,.dossier-section-heading strong,.dossier-contract-confirm h3) {color:#1c3453!important}
+:root[data-docscan-theme="light"] .dossier-tab:hover {background:#edf3ff!important;color:#2453b8!important}
+:root[data-docscan-theme="light"] .dossier-tab.active {background:#e5edff!important;color:#244fae!important;border-color:#90aeef!important}
+:root[data-docscan-theme="light"] .dossier-tab span {background:#e7eeff!important;color:#355a9d!important}
+:root[data-docscan-theme="light"] :is(.dossier-doc-card,.dossier-scan-tile,.dossier-recent-item,.dossier-contract-trash-list .dossier-contract-trash-item) {background:#f9fbff!important;border-color:#d6e2f2!important;color:#243b59!important}
+:root[data-docscan-theme="light"] :is(.dossier-doc-card h3,.dossier-scan-tile-content h3,.dossier-doc-meta b,.dossier-recent-item,.dossier-legacy-row b) {color:#1a324f!important}
+:root[data-docscan-theme="light"] :is(.dossier-doc-meta span,.dossier-scan-tile-content small,.dossier-contract-confirm p,.dossier-toolbar label,.dossier-recent-item small) {color:#536985!important}
+:root[data-docscan-theme="light"] :is(.dossier-toolbar input,.dossier-toolbar select,.dossier-contract-confirm input) {background:#fff!important;color:#1d3554!important;border-color:#cbd9eb!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] :is(.dossier-mini-action:not(.dossier-mini-primary),.dossier-link-button,.dossier-more button,.dossier-overview-chips button,.dossier-contract-trash-actions button,.dossier-contract-confirm-actions button:not(.danger):not(.restore)) {background:#edf3ff!important;color:#27518f!important;border-color:#ccdaee!important}
+:root[data-docscan-theme="light"] .dossier-doc-actions button {color:#2f60c8!important}
+:root[data-docscan-theme="light"] .dossier-category {background:#e5efff!important;color:#2854ab!important}
+:root[data-docscan-theme="light"] .dossier-signature-empty {background:#f1f6ff!important;border-color:#bbcdeb!important;color:#31598f!important}
+:root[data-docscan-theme="light"] .dossier-signature-empty :is(h3,p) {color:#305074!important}
+:root[data-docscan-theme="light"] :is(.dossier-contract-confirm label,.dossier-contract-trash-item strong) {color:#203650!important}
+/* Person library and matching / bin management */
+:root[data-docscan-theme="light"] :is(.dlib,.dlib-card,.dlib-toolbar,.dlib-dialog,.ptm-entry,.ptm-content,.ptm-dialog,.dtrash-item,.dtrash-modal,.cascade-modal,.cascade-client-intro) {background:#fff!important;color:#1f3653!important;border-color:#d4e1f1!important}
+:root[data-docscan-theme="light"] :is(.dlib-card,.ptm-entry,.dtrash-item) {background:#f8faff!important}
+:root[data-docscan-theme="light"] :is(.dlib h2,.dlib h3,.dlib strong,.ptm-content strong,.dtrash-content strong,.cascade-settings-headline) {color:#1a304e!important}
+:root[data-docscan-theme="light"] :is(.dlib p,.dlib small,.ptm-content small,.dtrash-content small,.cascade-client-intro p) {color:#536b86!important}
+/* Person contract lifecycle. Keep dangerous actions red and signing semantics unchanged. */
+:root[data-docscan-theme="light"] :is(.rs-person,.rs-group,.rs-main,.rs-record,.rs-dialog,.rs-share) {background:#fff!important;color:#213853!important;border-color:#d2e0f1!important}
+:root[data-docscan-theme="light"] :is(.rs-record,.rs-group) {background:#f6f9ff!important}
+:root[data-docscan-theme="light"] :is(.rs-heading strong,.rs-record strong,.rs-dialog h2,.rs-dialog h3) {color:#1d3452!important}
+:root[data-docscan-theme="light"] :is(.rs-muted,.rs-record small,.rs-dialog p,.rs-group p) {color:#526984!important}
+:root[data-docscan-theme="light"] :is(.rs-heading button,.rs-actions button:not([class*="danger"]),.rs-actions a,.rs-share button,.rs-share a,.rs-more,.rs-dialog-actions button:not([class*="danger"])) {background:#eaf1ff!important;color:#294f85!important;border-color:#c4d6ed!important}
+:root[data-docscan-theme="light"] :is(.rs-dialog input,.rs-dialog select) {background:#fff!important;color:#213853!important;border-color:#cad9ee!important}
+/* Massive Batch Import: all counter bars, dropzone, assignment cards and editor inputs. */
+:root[data-docscan-theme="light"] .batch-page {color:#203752!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-panel,.batch-drop,.batch-auto-panel,.batch-group-creator,.batch-bulk-assign,.batch-item,.batch-match,.batch-owner-chip,.batch-auto-counters,.batch-card,.batch-result,.batch-row,.batch-file-row) {background:#fff!important;color:#253b58!important;border-color:#d5e2f2!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-drop,.batch-auto-panel,.batch-panel) {background:#f9fbff!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-heading h1,.batch-heading h2,.batch-heading h3,.batch-drop h2,.batch-drop strong,.batch-owner-chip strong,.batch-card strong) {color:#183251!important}
+:root[data-docscan-theme="light"] .batch-page :is(p,small,.batch-muted,.batch-help,.batch-description,.batch-field label,.batch-owner-chip span) {color:#526985!important}
+:root[data-docscan-theme="light"] .batch-page :is(input,textarea,select) {background:#fff!important;color:#1b3453!important;border-color:#cbd9ec!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-primary,.batch-button-primary) {background:#4d72eb!important;color:white!important}
+/* HPP dedicated studio, picker and legal editor (not the A4 document). */
+:root[data-docscan-theme="light"] .hpp-page {color:#1c3453!important}
+:root[data-docscan-theme="light"] .hpp-page :is(.hpp-editor,.hpp-preview-panel,.hpp-employee-block,.hpp-validation,.hpp-ares-block,.hpp-sign-pad,.hpp-personid button,.hpp-alert,.hpp-tip) {background:#fff!important;color:#243a56!important;border-color:#d3e1f1!important}
+:root[data-docscan-theme="light"] .hpp-page :is(.hpp-employee-block,.hpp-validation,.hpp-ares-block,.hpp-tip,.hpp-sign-pad) {background:#f7faff!important}
+:root[data-docscan-theme="light"] .hpp-page :is(.hpp-topline h1,.hpp-form-grid h3,.hpp-sign-section h3,.hpp-validation strong) {color:#1a3251!important}
+:root[data-docscan-theme="light"] .hpp-page :is(.hpp-topline p,.hpp-head span,.hpp-field span,.hpp-tip,.hpp-sign-section p,.hpp-sign-section small,.hpp-footer-note,.hpp-preview-bar,.hpp-ares-block small,.hpp-validation p) {color:#526985!important}
+:root[data-docscan-theme="light"] .hpp-page :is(.hpp-editor input,.hpp-editor select,.hpp-editor textarea) {color:#1f3655!important;background:#fff!important;border-color:#c5d5eb!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] .hpp-page :is(.hpp-tabs button,.hpp-button:not(.hpp-primary)) {background:#edf3ff!important;color:#315681!important;border-color:#d0dff1!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-tabs button.active {background:#e0eaff!important;border-color:#7b9fe9!important;color:#204daf!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-primary {background:#5078f3!important;color:#fff!important;border-color:#5078f3!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-alert-error {background:#fff1f2!important;border-color:#f1b3ba!important;color:#9d2435!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-alert-success {background:#e8f8f0!important;border-color:#95d9b6!important;color:#126b4b!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-check-error {color:#ab2536!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-check-warn {color:#936008!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-ares-result {color:#13704d!important}
+:root[data-docscan-theme="light"] :is(.hpp-company-dialog,.hpp-company-saved,.hpp-company-result,.hpp-legal-studio,.hpp-legal-live,.hpp-comparison,.hpp-clause-list,.hpp-extra-editor) {background:#fff!important;color:#1f3655!important;border-color:#d5e2f1!important}
+:root[data-docscan-theme="light"] :is(.hpp-company-dialog input,.hpp-company-dialog select,.hpp-legal-studio input,.hpp-legal-studio textarea) {background:#fff!important;color:#203751!important;border-color:#cbd8ed!important}
+/* Local AI and diagnostic panes */
+:root[data-docscan-theme="light"] :is(.local-vision-page,.local-vision-page .lv-card,.local-vision-page .lv-upload,.local-vision-page .lv-field) {color:#203650!important;background:#fff!important;border-color:#d6e1ef!important}
+:root[data-docscan-theme="light"] .local-vision-page :is(.lv-card,.lv-upload) {background:#f8faff!important}
+/* Modals and confirmations are often mounted outside .main-content. */
+:root[data-docscan-theme="light"] :is(.sig-modal,.sig-modal-content,.dtrash-modal,.ptm-dialog,.cascade-modal,.dossier-contract-confirm,.hpp-company-dialog,.rs-dialog) {background:#fff!important;color:#243a56!important;border-color:#d5e2f2!important;box-shadow:0 24px 60px #132c4b28}
+:root[data-docscan-theme="light"] :is(.sig-modal,.sig-modal-content,.dtrash-modal,.ptm-dialog,.cascade-modal,.rs-dialog) :is(h2,h3,strong) {color:#1d3451!important}
+:root[data-docscan-theme="light"] :is(.sig-modal,.sig-modal-content,.dtrash-modal,.ptm-dialog,.cascade-modal,.rs-dialog) :is(p,small,label) {color:#526b86!important}
+:root[data-docscan-theme="light"] :is(.sig-btn-secondary,.dtrash-modal-actions button:not(.dtrash-danger),.ptm-button:not(.ptm-button-danger)) {color:#274c80!important;background:#edf3ff!important;border-color:#cadbf0!important}
+/* Search inputs and status chips should not vanish against pale surfaces. */
+:root[data-docscan-theme="light"] .main-content :is(.history-search,.counterparties-search,.contracts-search,.dlib-toolbar,.dossier-toolbar,.batch-field) {border-color:#d5e2f1!important}
+:root[data-docscan-theme="light"] .main-content :is(.history-search input,.counterparties-search input,.contracts-search input) {color:#203754!important}
+/* Prevent light theme overrides from ever recoloring generated/legal pages or signature images. */
+:root[data-docscan-theme="light"] :is(.document-paper,.hpp-legal-document,.hpp-page-sheet .hpp-legal-document) {color:#161b25!important;background:#fff!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] .hpp-page .hpp-page-sheet {background:#e9eef7!important}
+:root[data-docscan-theme="light"] :is(.document-paper,.hpp-legal-document) :is(p,div,span,li,h1,h2,h3,strong) {color:inherit}
+@media (prefers-reduced-motion:reduce) { :root[data-docscan-theme="light"] .main-content * {scroll-behavior:auto!important} }
+@media print {
+  :root[data-docscan-theme="light"] :is(.document-paper,.hpp-legal-document) {box-shadow:none!important;background:#fff!important;color:#111!important}
+}
+/* Batch Import actual deployed class names */
+:root[data-docscan-theme="light"] .batch-page :is(.batch-stat,.batch-list-panel,.batch-inspector,.batch-grouping,.batch-group-creator>div,.batch-auto-counters>div,.batch-exceptions,.batch-optional-fields,.batch-ocr pre) {background:#fff!important;color:#233a56!important;border-color:#d2dfef!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-stat,.batch-grouping,.batch-drop,.batch-list-panel,.batch-inspector) {box-shadow:var(--scan-light-shadow)}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-heading h1,.batch-stat strong,.batch-list-top h2,.batch-inspector-head h2,.batch-grouping-head h2,.batch-empty h2,.batch-editor h3) {color:#172f4f!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-stat span,.batch-list-top p,.batch-inspector-head p,.batch-heading p:not(.batch-kicker),.batch-drop p,.batch-drop-foot,.batch-grouping-head p,.batch-item-sub,.batch-select-all,.batch-commit-bar div,.batch-disclaimer,.batch-owner-chip span) {color:#536b88!important}
+:root[data-docscan-theme="light"] .batch-page .batch-drop {background:#f1f6ff!important;border-color:#a8beec!important}
+:root[data-docscan-theme="light"] .batch-page .batch-drop:hover {background:#eaf2ff!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-outline,.batch-icon-btn,.batch-group-creator .batch-link-button) {background:#edf3ff!important;color:#315586!important;border-color:#cadbf0!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-list-top,.batch-inspector-head,.batch-select-all,.batch-commit-bar,.batch-item) {border-color:#dce6f2!important}
+:root[data-docscan-theme="light"] .batch-page .batch-item {background:#fff!important}
+:root[data-docscan-theme="light"] .batch-page .batch-item.selected {background:#e7efff!important;box-shadow:inset 3px 0 #527aec!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-item-open,.batch-owner-chip strong,.batch-match strong,.batch-group-creator h3) {color:#1e3655!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-match,.batch-alert) {background:#eef6fc!important;color:#305876!important;border-color:#bad8eb!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-uncertain,.batch-alert) {background:#fff4ed!important;color:#955a24!important;border-color:#ebc8a1!important}
+:root[data-docscan-theme="light"] .batch-page .batch-image-wrap {background:#e8eef7!important;border-color:#dce5f3!important}
+:root[data-docscan-theme="light"] .batch-page .batch-empty {color:#586e8a!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-status,.batch-drop-icon) {background:#e7efff!important;color:#2858b4!important}
+:root[data-docscan-theme="light"] .batch-page .batch-status-saved {background:#e1f7ec!important;color:#0b714c!important}
+:root[data-docscan-theme="light"] .batch-page .batch-status-review {background:#fff0d9!important;color:#85500b!important}
+:root[data-docscan-theme="light"] .batch-page .batch-status-failed {background:#ffebef!important;color:#a72c44!important}
+:root[data-docscan-theme="light"] .batch-page .batch-status-duplicate {background:#f2ebff!important;color:#6346a1!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-notice,.batch-warnings) {background:#eef9f3!important;color:#145f48!important;border-color:#b9dfce!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-error,.batch-auto-warning) {background:#fff1f3!important;color:#982b3a!important;border-color:#e9aeb8!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-field span,.batch-bulk-assign span,.batch-ocr summary,.batch-optional-fields summary) {color:#405b7e!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-person-link,.batch-owner-chip a) {color:#2b5ac4!important}
+/* Dossier document folder and remote signing nested tabs */
+:root[data-docscan-theme="light"] .person-dossier .dossier-panel :is(.dossier-doc-grid,.dossier-scan-grid) {color:#1e3554}
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-trash-item {background:#f8faff!important}
+:root[data-docscan-theme="light"] .rs-person :is(.rs-actions,.rs-share,.rs-status) {color:#263d58!important}
+/* HPP legal editor separate from A4 sheet */
+:root[data-docscan-theme="light"] .hpp-legal-studio :is(header,.hpp-clause-list button,.hpp-comparison>div,.hpp-extra-editor,.hpp-template-library,.hpp-history-row) {background:#f7faff!important;color:#203754!important;border-color:#cdddf0!important}
+:root[data-docscan-theme="light"] .hpp-legal-studio :is(.hpp-clause-list button.active,.hpp-clause-list button:hover) {background:#e6eeff!important;color:#244eaa!important;border-color:#8ba8e5!important}
+:root[data-docscan-theme="light"] .hpp-legal-studio :is(header span,.hpp-clause-list small,.hpp-legal-label,.hpp-extra-editor label,.hpp-template-name,.hpp-template-selector,.hpp-writing-tip,.hpp-legal-studio p) {color:#516887!important}
+:root[data-docscan-theme="light"] .hpp-legal-studio header strong {color:#116b4d!important}
+:root[data-docscan-theme="light"] .hpp-legal-studio :is(textarea,input,select) {background:#fff!important;color:#243956!important;border-color:#cbd9eb!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] .hpp-legal-studio .hpp-template-message[data-error="true"] {color:#a72b3e!important}
+/* Contract Studio iframe receives its own light stylesheet, never React-only CSS. */
+
+
+/* ========================================================================
+ Scanviora AI · LIGHT V2 · 2026-10-28
+ Fixes remaining component-level dark styling and insufficient contrast.
+ Exact V1 source required by installer. No rules apply to Dark or guest signing.
+ IMPORTANT: no use of global * or all button/span selectors; document images,
+ legally approved text, status semantics and destructive actions are preserved.
+ ======================================================================== */
+:root[data-docscan-theme="light"] {
+  --scan-v2-ink: #1b2d45;
+  --scan-v2-text: #32465f;
+  --scan-v2-muted: #4f6077;
+  --scan-v2-line: #d4deeb;
+  --scan-v2-surface: #ffffff;
+  --scan-v2-soft: #f7f9fc;
+  --scan-v2-accent: #3159b8;
+  --scan-v2-accent-soft: #eaf0fa;
+  --scan-v2-danger: #9c2c42;
+}
+/* 1. Dossier: neutral, consistent cards and readable metadata. */
+:root[data-docscan-theme="light"] .dossier-panel,
+:root[data-docscan-theme="light"] .dossier-overview-recent {
+  background:var(--scan-v2-surface)!important;
+  border-color:var(--scan-v2-line)!important;
+  box-shadow:0 6px 22px rgba(24,42,68,.045)!important;
+}
+:root[data-docscan-theme="light"] :is(.dossier-doc-card,.dossier-scan-tile,.dossier-recent-item) {
+  background:var(--scan-v2-soft)!important;color:var(--scan-v2-ink)!important;
+  border-color:var(--scan-v2-line)!important;
+}
+:root[data-docscan-theme="light"] :is(.dossier-doc-header,.dossier-doc-header span,.dossier-doc-raw,.dossier-doc-actions span,.dossier-scan-tile-content small,.dossier-count) {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .dossier-doc-actions {border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] :is(.dossier-doc-header svg,.dossier-scan-tile-content svg) {color:#446898!important}
+:root[data-docscan-theme="light"] .dossier-count,
+:root[data-docscan-theme="light"] .dossier-legacy>button b,
+:root[data-docscan-theme="light"] .dossier-overview-chips b {background:#e8edf5!important;border-color:#cbd8e7!important;color:#2b466b!important}
+:root[data-docscan-theme="light"] .dossier-legacy>button,
+:root[data-docscan-theme="light"] .dossier-legacy-row,
+:root[data-docscan-theme="light"] .dossier-contract-trash-item {background:#f7f9fc!important;color:var(--scan-v2-ink)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .dossier-legacy-row small {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .dossier-mini-primary {background:#416bd7!important;color:#fff!important;border-color:#416bd7!important}
+:root[data-docscan-theme="light"] .dossier-mini-primary:hover {background:#3159b8!important}
+:root[data-docscan-theme="light"] .dossier-contract-delete {background:#fff0f2!important;color:var(--scan-v2-danger)!important;border-color:#e5b7c1!important}
+:root[data-docscan-theme="light"] .dossier-contract-delete:hover:not(:disabled) {background:#ffe4e9!important;border-color:#d58a9b!important}
+/* 2. Dossier Library: category buttons were still navy in the light UI. */
+:root[data-docscan-theme="light"] .dlib-types button,
+:root[data-docscan-theme="light"] .dlib-card,
+:root[data-docscan-theme="light"] .dlib-empty {background:#f7f9fc!important;border-color:var(--scan-v2-line)!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .dlib-types button:hover {background:#edf2f9!important}
+:root[data-docscan-theme="light"] .dlib-types button.active {background:#e8effc!important;color:#244d97!important;border-color:#8daae1!important}
+:root[data-docscan-theme="light"] .dlib-types button strong,
+:root[data-docscan-theme="light"] .dlib-card-top {background:transparent!important;color:#345275!important}
+:root[data-docscan-theme="light"] .dlib-types button strong {background:#e0e9f6!important;color:#28476f!important}
+:root[data-docscan-theme="light"] :is(.dlib-card-top span,.dlib-card h3,.dlib-card p strong,.dlib-dialog label) {color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] :is(.dlib-card small,.dlib-card p,.dlib-heading p,.dlib-empty) {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .dlib-actions {border-top-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] :is(.dlib-heading button,.dlib-card button,.dlib-actions a,.dlib-dialog button:not([class*="danger"])) {background:#eef3fb!important;color:#28466b!important;border-color:#cbd8e9!important}
+:root[data-docscan-theme="light"] .dlib-toolbar label {background:#fff!important;border-color:#c9d6e7!important;color:#405a7a!important}
+:root[data-docscan-theme="light"] .dlib-toolbar input {background:transparent!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .dlib-toolbar span {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] :is(.dlib-dialog select,.dlib-dialog textarea) {background:#fff!important;color:var(--scan-v2-ink)!important;border-color:#c9d6e7!important;color-scheme:light}
+/* 3. Person contract lifecycle: V1 incorrectly made .rs-main white while the
+      parent .rs-item remained dark. Set the actual ROW background, not content. */
+:root[data-docscan-theme="light"] .rs-person {background:#fff!important;border-color:var(--scan-v2-line)!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .rs-heading strong,
+:root[data-docscan-theme="light"] .rs-main strong {color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] :is(.rs-muted,.rs-main small,.rs-main .rs-tag) {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .rs-item {background:#f7f9fc!important;border-color:var(--scan-v2-line)!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .rs-item:hover {background:#edf2fa!important;border-color:#a8bfdc!important}
+:root[data-docscan-theme="light"] .rs-main {background:transparent!important;border:0!important;box-shadow:none!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .rs-main>svg {color:#4166a5!important}
+:root[data-docscan-theme="light"] .rs-main .rs-tag--complete {color:#146e52!important}
+:root[data-docscan-theme="light"] .rs-main .rs-demo-badge {color:#8b5414!important}
+:root[data-docscan-theme="light"] .rs-group {background:#fff!important;color:#314a6a!important;border-color:#cdd9e8!important}
+:root[data-docscan-theme="light"] .rs-group span {background:#e6edf6!important;color:#2c4567!important}
+:root[data-docscan-theme="light"] :is(.rs-group:hover,.rs-group.active,.rs-group[aria-selected="true"]) {background:#e6efff!important;color:#204a9a!important;border-color:#96b4ec!important}
+:root[data-docscan-theme="light"] :is(.rs-group.active span,.rs-group[aria-selected="true"] span) {background:#315caa!important;color:#fff!important}
+:root[data-docscan-theme="light"] :is(.rs-empty,.rs-share) {background:#f7f9fc!important;color:var(--scan-v2-text)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] :is(.rs-share strong,.rs-dialog .rs-dialog-contract) {color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .rs-share p {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .rs-share small {color:#80530b!important}
+:root[data-docscan-theme="light"] .rs-dialog {background:#fff!important;color:var(--scan-v2-ink)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .rs-dialog-head button {background:#edf2f9!important;color:var(--scan-v2-text)!important;border-color:#cbd8e9!important}
+:root[data-docscan-theme="light"] .rs-dialog>p {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .rs-dialog-actions button:not(.primary):not(.danger) {background:#edf2f9!important;color:#294768!important;border-color:#cbd8e9!important}
+:root[data-docscan-theme="light"] .rs-error {background:#fff0f3!important;color:#962f48!important;border-color:#e5bac4!important}
+:root[data-docscan-theme="light"] .rs-actions .rs-delete,
+:root[data-docscan-theme="light"] .rs-dialog-actions button.danger {background:#fff0f3!important;color:#a12b44!important;border-color:#ddacb9!important}
+:root[data-docscan-theme="light"] .rs-dialog-actions button.primary {background:#416bd7!important;color:#fff!important}
+/* 4. Batch Import: original nested stats have white text (#e6efff) that
+      becomes practically invisible when a light parent overrides the panel. */
+:root[data-docscan-theme="light"] .batch-page :is(.batch-stat,.batch-list-panel,.batch-inspector,.batch-grouping) {background:#fff!important;color:var(--scan-v2-text)!important;border-color:var(--scan-v2-line)!important;box-shadow:0 6px 20px rgba(23,45,72,.045)}
+:root[data-docscan-theme="light"] .batch-page .batch-grid-summary .batch-stat {background:#f7f9fc!important}
+:root[data-docscan-theme="light"] .batch-page .batch-stat strong {color:#172c47!important}
+:root[data-docscan-theme="light"] .batch-page .batch-stat span {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-auto-counters>div {background:#f8fafc!important;border-color:var(--scan-v2-line)!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-auto-counters b {color:#152a44!important;font-weight:800!important}
+:root[data-docscan-theme="light"] .batch-page .batch-auto-counters span {color:#4b617a!important}
+:root[data-docscan-theme="light"] .batch-page .batch-grouping-head :is(h2,h3) {color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-list-top,.batch-inspector-head,.batch-select-all,.batch-commit-bar,.batch-ocr) {background:#fff!important;color:var(--scan-v2-text)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-list-top h2,.batch-inspector-head h2,.batch-empty h2,.batch-editor h3,.batch-group-creator h3) {color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-list-top p,.batch-select-all,.batch-item-sub,.batch-commit-bar div,.batch-grouping-head p,.batch-group-safe,.batch-auto-counters span) {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-drop {background:#f8fafc!important;border-color:#b8c9df!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-drop-icon,.batch-status) {background:#e8eef8!important;color:#33517a!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-drop-foot,.batch-drop p,.batch-drop h2) {color:var(--scan-v2-text)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-item {background:#fff!important;color:var(--scan-v2-ink)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-item.selected {background:#eaf1fc!important;box-shadow:inset 3px 0 #557ac5}
+:root[data-docscan-theme="light"] .batch-page .batch-item-open {color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-group-creator>div {background:#f7f9fc!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-match,.batch-alert) {background:#eef7f6!important;border-color:#b8dcd5!important;color:#225d57!important}
+:root[data-docscan-theme="light"] .batch-page .batch-match :is(strong,p) {color:#255e5a!important}
+:root[data-docscan-theme="light"] .batch-page :is(.batch-uncertain,.batch-alert.batch-uncertain) {background:#fff2e7!important;color:#875223!important;border-color:#eed1b2!important}
+:root[data-docscan-theme="light"] .batch-page .batch-warnings,
+:root[data-docscan-theme="light"] .batch-page .batch-auto-warning {background:#fff4e5!important;border:1px solid #ebcda6!important;color:#80531a!important}
+:root[data-docscan-theme="light"] .batch-page .batch-ocr pre {background:#f0f4fa!important;color:#2a405b!important}
+:root[data-docscan-theme="light"] .batch-page .batch-optional-fields {border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-optional-fields summary {color:#315a91!important}
+:root[data-docscan-theme="light"] .batch-page .batch-owner-chip {background:#f7f9fc!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .batch-page .batch-owner-chip a {color:#2c589f!important}
+/* 5. Management + irreversible actions: clean warning treatment, not an
+      unreadable white warning panel framed with a dark navy rectangle. */
+:root[data-docscan-theme="light"] .cascade-client-block,
+:root[data-docscan-theme="light"] .cascade-settings-card {background:#fff!important;color:var(--scan-v2-ink)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .cascade-client-block {background:#fffaf9!important;border-color:#efd6d8!important}
+:root[data-docscan-theme="light"] .cascade-client-intro {background:transparent!important;color:var(--scan-v2-text)!important}
+:root[data-docscan-theme="light"] .cascade-client-intro strong {color:#933a45!important}
+:root[data-docscan-theme="light"] .cascade-client-intro p {color:#4b596b!important}
+:root[data-docscan-theme="light"] .cascade-client-locked {color:#4a5d73!important}
+:root[data-docscan-theme="light"] .cascade-client-locked a {color:#2b5595!important}
+:root[data-docscan-theme="light"] .cascade-client-button {background:#fff0f2!important;color:#96374a!important;border-color:#e3b5be!important}
+:root[data-docscan-theme="light"] .cascade-settings-row {background:#f7f9fc!important;color:var(--scan-v2-ink)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .cascade-settings-row small,
+:root[data-docscan-theme="light"] .cascade-settings-footnote {color:var(--scan-v2-muted)!important}
+:root[data-docscan-theme="light"] .cascade-modal {background:#fff!important;color:var(--scan-v2-ink)!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .cascade-modal-stats span {background:#f3f6fa!important;border-color:var(--scan-v2-line)!important;color:var(--scan-v2-text)!important}
+:root[data-docscan-theme="light"] .cascade-modal-close,
+:root[data-docscan-theme="light"] .cascade-modal-actions button:not(:last-child) {background:#edf2f9!important;color:var(--scan-v2-text)!important;border-color:#cbd8e9!important}
+:root[data-docscan-theme="light"] .cascade-modal-warning {background:#fff0f1!important;color:#96394a!important;border-color:#e6b9c1!important}
+/* 6. Template library: polish blue-heavy tabs and nested counters. */
+:root[data-docscan-theme="light"] .docscan-template-library :is(.dtl-item,.dtl-new-tile) {background:#f8fafc!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-modes {background:#f1f4f8!important;border-color:var(--scan-v2-line)!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-modes button.active {background:#e5edf9!important;color:#244d92!important;border-color:#b3c7e4!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-modes span {background:#e5eaf2!important;color:#253d5b!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-button.primary {background:#4268d2!important;color:#fff!important;border-color:#4268d2!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-refresh {background:#f1f4f8!important;color:#2e4869!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-filter label {background:#fff!important;color:#506583!important;border-color:#cbd8e9!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-filter input {background:transparent!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-filter select {background:#fff!important;color:var(--scan-v2-ink)!important}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-trash {background:#fff0f1!important;color:#98334a!important;border-color:#e0b1bf!important}
+/* Minimum clarity for secondary text in affected widgets, not globally. */
+:root[data-docscan-theme="light"] :is(.dossier-count,.dlib-eyebrow,.dtl-eyebrow,.batch-eyebrow) {color:#315993!important}
+
+/* Scanviora AI / Light Theme V3: remaining contrast and modal corrections.
+   Scoped to light; do not modify Dark Theme, PDF, scans or guest signing. */
+:root[data-docscan-theme="light"] {
+  --scan-v3-paper:#ffffff;
+  --scan-v3-wash:#f7f9fc;
+  --scan-v3-text:#1e314c;
+  --scan-v3-muted:#50637e;
+  --scan-v3-stroke:#d1ddea;
+}
+/* Template library delete modal: styles originate in EXTRA_STYLES injected by TSX.
+   Override with light-root specificity; leave confirmation token and behavior alone. */
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog {
+  background:#ffffff!important;
+  color:var(--scan-v3-text)!important;
+  border-color:#cedbea!important;
+  box-shadow:0 28px 70px rgba(15,35,63,.24)!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog h3,
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog-top h3 {
+  color:#1b2d46!important;
+  text-shadow:none!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog p,
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog label {
+  color:#4a5e78!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog label strong {
+  color:#8d3041!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog-warning {
+  background:#fff0ed!important;
+  color:#a6473d!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog .dtl-dialog-name {
+  background:#f2f5fa!important;
+  color:#1d344f!important;
+  border-color:#d4dfeb!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog input {
+  background:#fff!important;
+  color:#172b44!important;
+  border-color:#b8c8df!important;
+  color-scheme:light!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog input::placeholder {
+  color:#63758e!important;
+  opacity:1!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog input:focus-visible {
+  outline:2px solid #4574dc!important;
+  outline-offset:2px!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog .dtl-dialog-error {
+  color:#a42a44!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog-cancel {
+  background:#eef2f8!important;
+  color:#2b435f!important;
+  border-color:#bdccdf!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog-confirm {
+  background:#a03249!important;
+  color:#fff!important;
+  border-color:#a03249!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-dialog-confirm:disabled {
+  opacity:.60!important;
+  cursor:not-allowed;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-trash-tab:not([aria-pressed="true"]) {
+  color:#2b4462!important;
+  background:#eff3f8!important;
+  border-color:#c7d4e5!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-trash-tab span {
+  background:#e0e8f2!important;
+  color:#293f5e!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-trash-icon {
+  background:#fff0f2!important;
+  color:#98344a!important;
+  border-color:#e0b9c3!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-item-trashed {
+  background:#f8fafc!important;
+  border-color:#d5dee9!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-restore {
+  background:#e6f5ef!important;
+  color:#17644c!important;
+  border-color:#b5d8ca!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-notice {
+  background:#eaf7ef!important;
+  color:#145d42!important;
+  border-color:#a9d9bf!important;
+}
+:root[data-docscan-theme="light"] .docscan-template-library .dtl-notice.error {
+  background:#fff0f2!important;
+  color:#9c3046!important;
+  border-color:#ebbec8!important;
+}
+/* Dossier: avoid large navy islands after a successful light conversion. */
+:root[data-docscan-theme="light"] .person-dossier .dossier-signature-empty {
+  background:#f8fafc!important;
+  color:#526c91!important;
+  border-color:#b8cce3!important;
+}
+:root[data-docscan-theme="light"] .person-dossier .dossier-signature-empty h3 {color:#1d3555!important}
+:root[data-docscan-theme="light"] .person-dossier .dossier-signature-empty p {color:#516883!important}
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-trash-item small,
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-trash-actions small {
+  color:#526680!important;
+}
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-trash-item button {
+  background:#edf3fa!important;
+  color:#2d4d75!important;
+  border-color:#c7d7e8!important;
+}
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-confirm {
+  background:#fff!important;
+  color:#243751!important;
+  border-color:#d1dfed!important;
+}
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-confirm-title {color:#983f4b!important}
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-confirm p {color:#4c627c!important}
+:root[data-docscan-theme="light"] .person-dossier .dossier-contract-confirm input {
+  background:#fff!important;
+  color:#172c44!important;
+  border-color:#b7c8e0!important;
+  color-scheme:light!important;
+}
+/* Batch Import: explicit nested titles/values even when component updates add wrappers. */
+:root[data-docscan-theme="light"] .batch-page .batch-auto-counters > div > b,
+:root[data-docscan-theme="light"] .batch-page .batch-auto-counters > div > strong {
+  color:#172d46!important;
+  opacity:1!important;
+}
+:root[data-docscan-theme="light"] .batch-page .batch-auto-counters > div > span,
+:root[data-docscan-theme="light"] .batch-page .batch-stat > span {
+  color:#4c617b!important;
+  opacity:1!important;
+}
+:root[data-docscan-theme="light"] .batch-page .batch-auto-counters > div {
+  background:#fafbfe!important;
+  color:#1a2f49!important;
+  border-color:#d2ddea!important;
+}
+/* Management: remove the remaining dark action strip, keep danger semantics. */
+:root[data-docscan-theme="light"] .cascade-client-block {
+  background:#fffafa!important;
+  color:#1e314b!important;
+  border-color:#e8d9dc!important;
+}
+:root[data-docscan-theme="light"] .cascade-client-intro strong {color:#933b47!important}
+:root[data-docscan-theme="light"] .cascade-client-locked {color:#485e76!important}
+:root[data-docscan-theme="light"] .cascade-modal label {color:#253a54!important}
+:root[data-docscan-theme="light"] .cascade-modal :is(input:not([type="checkbox"]),select) {
+  background:#fff!important;
+  color:#203650!important;
+  border-color:#c3d0e1!important;
+  color-scheme:light!important;
+}
+
+/* Scanviora AI Light Theme V4: PersonTrashManager toolbar and dialogs.
+   The old component CSS used fixed dark values; use neutral surfaces only in light. */
+:root[data-docscan-theme="light"] .ptm-toolbar {background:#f8fafc!important;border-color:#d2deed!important;box-shadow:none!important}
+:root[data-docscan-theme="light"] .ptm-toolbar-label {color:#405672!important}
+:root[data-docscan-theme="light"] .ptm-toolbar-label svg {color:#4468aa!important}
+:root[data-docscan-theme="light"] .ptm-toolbar .ptm-button:not(.ptm-button-danger) {background:#eef3fa!important;color:#23466e!important;border-color:#bfd1e9!important}
+:root[data-docscan-theme="light"] .ptm-toolbar .ptm-button-danger {background:#fff0f2!important;color:#8f3345!important;border-color:#ddaab5!important}
+:root[data-docscan-theme="light"] .ptm-toolbar .ptm-button-danger:hover {background:#ffe2e7!important;color:#79283b!important}
+:root[data-docscan-theme="light"] .ptm-dialog {background:#fff!important;color:#1e324d!important;border-color:#cedceb!important;box-shadow:0 28px 84px rgba(18,37,66,.23)!important}
+:root[data-docscan-theme="light"] .ptm-dialog-top {border-color:#d7e2ee!important}
+:root[data-docscan-theme="light"] .ptm-dialog-top h2 {color:#1e324d!important}
+:root[data-docscan-theme="light"] .ptm-dialog-top p,:root[data-docscan-theme="light"] .ptm-content {color:#475e7b!important}
+:root[data-docscan-theme="light"] .ptm-dialog-symbol {background:#fff0f2!important;color:#9b3549!important}
+:root[data-docscan-theme="light"] .ptm-close {background:#f1f5fa!important;color:#354d6d!important;border-color:#c6d5e7!important}
+:root[data-docscan-theme="light"] .ptm-content label {color:#283f60!important}
+:root[data-docscan-theme="light"] .ptm-content input {background:#fff!important;color:#182d49!important;border-color:#bdcee4!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] .ptm-alert {background:#fff4e9!important;color:#74491f!important;border-color:#e8ceb1!important}
+:root[data-docscan-theme="light"] .ptm-blocked {background:#fff0f2!important;color:#8e3140!important;border-color:#dfb4bc!important}
+:root[data-docscan-theme="light"] .ptm-entry {background:#f8fafc!important;color:#1c334e!important;border-color:#d4e0ee!important}
+:root[data-docscan-theme="light"] .ptm-entry strong {color:#182f4d!important}
+:root[data-docscan-theme="light"] .ptm-entry small {color:#506784!important}
+:root[data-docscan-theme="light"] .ptm-countdown {color:#79521f!important}
+:root[data-docscan-theme="light"] .ptm-expired {color:#9b3549!important}
+:root[data-docscan-theme="light"] .ptm-empty {border-color:#c8d7e9!important;color:#526983!important}
+:root[data-docscan-theme="light"] .ptm-dialog .ptm-button:not(.ptm-button-danger):not(.ptm-restore){background:#eef3fa!important;color:#244366!important;border-color:#c4d4e8!important}
+:root[data-docscan-theme="light"] .ptm-dialog .ptm-button-danger{background:#fff0f2!important;color:#96394e!important;border-color:#e0b1bf!important}
+:root[data-docscan-theme="light"] .ptm-dialog .ptm-restore{background:#e4f5ee!important;color:#17624b!important;border-color:#b4dccd!important}
+:root[data-docscan-theme="light"] .ptm-error{background:#fff0f3!important;color:#952e44!important;border-color:#e6bbc5!important}
+:root[data-docscan-theme="light"] .ptm-success{color:#1d7456!important}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "tenant.workspace_columns",
+    "label": "Add and backfill workspace tenant columns",
+    "summary": "Adds workspaceId columns, safely backfills legacy rows, and installs tenant integrity constraints.",
+    "operationClass": "data",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "person"
+      }
+    },
+    "precheck": [
+      {
+        "description": "tenant migration can run",
+        "sql": "SELECT true AS result",
+        "params": []
+      }
+    ],
+    "execute": [
+      {
+        "description": "add and backfill workspace tenant columns",
+        "sql": "\nALTER TABLE public.person ADD COLUMN IF NOT EXISTS \"workspaceId\" text;\nALTER TABLE public.\"personDocument\" ADD COLUMN IF NOT EXISTS \"workspaceId\" text;\nALTER TABLE public.scan ADD COLUMN IF NOT EXISTS \"workspaceId\" text;\nALTER TABLE public.contract ADD COLUMN IF NOT EXISTS \"workspaceId\" text;\n\nDO $tenant_backfill$\nDECLARE\n  fallback_workspace text;\n  workspace_count integer;\nBEGIN\n  IF EXISTS (SELECT 1 FROM public.person WHERE \"workspaceId\" IS NULL)\n     OR EXISTS (SELECT 1 FROM public.\"personDocument\" WHERE \"workspaceId\" IS NULL)\n     OR EXISTS (SELECT 1 FROM public.scan WHERE \"workspaceId\" IS NULL)\n     OR EXISTS (SELECT 1 FROM public.contract WHERE \"workspaceId\" IS NULL) THEN\n    IF to_regclass('auth.workspace') IS NULL THEN\n      RAISE EXCEPTION 'Cannot backfill workspaceId: auth.workspace is unavailable.';\n    END IF;\n    EXECUTE 'SELECT count(*)::int FROM auth.workspace' INTO workspace_count;\n    IF workspace_count <> 1 THEN\n      RAISE EXCEPTION 'Cannot backfill workspaceId automatically: % workspaces exist. Backfill tenant IDs before applying this migration.', workspace_count;\n    END IF;\n    EXECUTE 'SELECT id::text FROM auth.workspace LIMIT 1' INTO fallback_workspace;\n    UPDATE public.person SET \"workspaceId\"=fallback_workspace WHERE \"workspaceId\" IS NULL;\n    UPDATE public.\"personDocument\" d SET \"workspaceId\"=p.\"workspaceId\" FROM public.person p WHERE d.\"personId\"=p.id AND d.\"workspaceId\" IS NULL;\n    UPDATE public.scan s SET \"workspaceId\"=p.\"workspaceId\" FROM public.person p WHERE s.\"personId\"=p.id AND s.\"workspaceId\" IS NULL;\n    UPDATE public.contract c SET \"workspaceId\"=p.\"workspaceId\" FROM public.person p WHERE c.\"personId\"=p.id AND c.\"workspaceId\" IS NULL;\n  END IF;\nEND\n$tenant_backfill$;\n\nALTER TABLE public.person ALTER COLUMN \"workspaceId\" SET NOT NULL;\nALTER TABLE public.\"personDocument\" ALTER COLUMN \"workspaceId\" SET NOT NULL;\nALTER TABLE public.scan ALTER COLUMN \"workspaceId\" SET NOT NULL;\nALTER TABLE public.contract ALTER COLUMN \"workspaceId\" SET NOT NULL;\n\nALTER TABLE public.\"personDocument\" DROP CONSTRAINT IF EXISTS personDocument_documentType_documentNumber_issuingCountry_key;\n\nCREATE UNIQUE INDEX IF NOT EXISTS scanviora_person_id_workspace_uq ON public.person (id, \"workspaceId\");\nCREATE INDEX IF NOT EXISTS scanviora_person_workspace_idx ON public.person (\"workspaceId\");\nCREATE INDEX IF NOT EXISTS scanviora_persondocument_workspace_idx ON public.\"personDocument\" (\"workspaceId\");\nCREATE INDEX IF NOT EXISTS scanviora_scan_workspace_idx ON public.scan (\"workspaceId\");\nCREATE INDEX IF NOT EXISTS scanviora_contract_workspace_idx ON public.contract (\"workspaceId\");\n\nDO $tenant_unique$\nBEGIN\n  IF NOT EXISTS (\n    SELECT 1 FROM pg_constraint\n     WHERE conname='scanviora_document_tenant_number_uq'\n       AND conrelid='public.\"personDocument\"'::regclass\n  ) THEN\n    ALTER TABLE public.\"personDocument\"\n      ADD CONSTRAINT scanviora_document_tenant_number_uq\n      UNIQUE (\"workspaceId\", \"documentType\", \"documentNumber\", \"issuingCountry\");\n  END IF;\nEND\n$tenant_unique$;\n\nDO $tenant_foreign_keys$\nBEGIN\n  IF to_regclass('auth.workspace') IS NOT NULL THEN\n    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='person_workspaceId_fkey' AND conrelid='public.person'::regclass) THEN\n      ALTER TABLE public.person ADD CONSTRAINT person_workspaceId_fkey FOREIGN KEY (\"workspaceId\") REFERENCES auth.workspace(id) ON DELETE RESTRICT;\n    END IF;\n    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='personDocument_workspaceId_fkey' AND conrelid='public.\"personDocument\"'::regclass) THEN\n      ALTER TABLE public.\"personDocument\" ADD CONSTRAINT personDocument_workspaceId_fkey FOREIGN KEY (\"workspaceId\") REFERENCES auth.workspace(id) ON DELETE RESTRICT;\n    END IF;\n    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scan_workspaceId_fkey' AND conrelid='public.scan'::regclass) THEN\n      ALTER TABLE public.scan ADD CONSTRAINT scan_workspaceId_fkey FOREIGN KEY (\"workspaceId\") REFERENCES auth.workspace(id) ON DELETE RESTRICT;\n    END IF;\n    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='contract_workspaceId_fkey' AND conrelid='public.contract'::regclass) THEN\n      ALTER TABLE public.contract ADD CONSTRAINT contract_workspaceId_fkey FOREIGN KEY (\"workspaceId\") REFERENCES auth.workspace(id) ON DELETE RESTRICT;\n    END IF;\n  END IF;\n\n  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scanviora_document_person_tenant_fk' AND conrelid='public.\"personDocument\"'::regclass) THEN\n    ALTER TABLE public.\"personDocument\" ADD CONSTRAINT scanviora_document_person_tenant_fk FOREIGN KEY (\"personId\", \"workspaceId\") REFERENCES public.person(id, \"workspaceId\") ON DELETE CASCADE;\n  END IF;\n  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scanviora_scan_person_tenant_fk' AND conrelid='public.scan'::regclass) THEN\n    ALTER TABLE public.scan ADD CONSTRAINT scanviora_scan_person_tenant_fk FOREIGN KEY (\"personId\", \"workspaceId\") REFERENCES public.person(id, \"workspaceId\") ON DELETE CASCADE;\n  END IF;\n  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scanviora_contract_person_tenant_fk' AND conrelid='public.contract'::regclass) THEN\n    ALTER TABLE public.contract ADD CONSTRAINT scanviora_contract_person_tenant_fk FOREIGN KEY (\"personId\", \"workspaceId\") REFERENCES public.person(id, \"workspaceId\") ON DELETE CASCADE;\n  END IF;\nEND\n$tenant_foreign_keys$;",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify tenant columns and constraints",
+        "sql": "SELECT (\n            (SELECT count(*) FROM information_schema.columns\n              WHERE table_schema='public'\n                AND table_name IN ('person','personDocument','scan','contract')\n                AND column_name='workspaceId' AND is_nullable='NO') = 4\n            AND EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scanviora_document_tenant_number_uq' AND conrelid='public.\"personDocument\"'::regclass)\n            AND EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scanviora_document_person_tenant_fk' AND conrelid='public.\"personDocument\"'::regclass)\n            AND EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scanviora_scan_person_tenant_fk' AND conrelid='public.scan'::regclass)\n            AND EXISTS (SELECT 1 FROM pg_constraint WHERE conname='scanviora_contract_person_tenant_fk' AND conrelid='public.contract'::regclass)\n          ) AS result",
+        "params": []
+      }
+    ]
+  }
+]

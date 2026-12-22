@@ -1,0 +1,41 @@
+/* Scanviora AI — visual polish for existing DOC SCAN-compatible components.
+   Presentation only: no DOM manipulation, route or data changes. */
+:root {
+  --scanviora-accent: #6996ff;
+  --scanviora-accent-soft: #a9c0ff;
+  --scanviora-ink: #0a1325;
+  --scanviora-outline: rgba(151, 178, 231, .20);
+}
+.sidebar .brand-copy strong {
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+.sidebar .brand-symbol {
+  background: linear-gradient(140deg, #6088ff 0%, #3364d4 100%);
+  box-shadow: 0 7px 24px rgba(41, 85, 190, .20);
+}
+.sidebar .nav-item {
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.sidebar .nav-item-active {
+  box-shadow: inset 2px 0 0 var(--scanviora-accent-soft);
+}
+.sidebar .system-status-dot { box-shadow: 0 0 0 4px rgba(41, 195, 147, .10); }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-item { transition: none; }
+}
+
+/* Final UI consistency: keyboard focus, navigation hierarchy and product wordmark. */
+.sidebar .brand-copy strong { font-size: 18px; color: #f3f7ff; }
+.sidebar .brand-copy span { letter-spacing: .005em; }
+.sidebar .brand-symbol { border: 1px solid rgba(189,208,255,.18); }
+.sidebar .nav-item:focus-visible,
+.sidebar a:focus-visible,
+.rb-workspace a:focus-visible {
+  outline: 2px solid #a5bcff; outline-offset: 3px;
+}
+.sidebar .nav-copy span { line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .brand-symbol { box-shadow: none; }
+}

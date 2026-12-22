@@ -1,0 +1,218 @@
+/* Scanviora AI Studio Light Theme · iframe-safe, cosmetics only.
+   All rules are light-specific. Original four-page Czech .sheet and printed PDF remain untouched. */
+:root[data-docscan-theme="light"] {
+  color-scheme:light;
+  --bg:#f2f6fd;--panel:#fff;--panel2:#edf3ff;--border:#d4e1f1;
+  --text:#1b314e;--muted:#526b87;--blue:#335fd8;--blue2:#315bd0;
+  --green:#0b805d;--orange:#9c640c;--red:#a42c40;
+  --shadow:0 18px 45px rgba(30,52,85,.12)
+}
+:root[data-docscan-theme="light"] body {background:#f3f7fd;color:#1c3453}
+:root[data-docscan-theme="light"] .appbar {background:rgba(255,255,255,.97);border-color:#d9e4f1;box-shadow:0 2px 10px rgba(27,56,105,.035)}
+:root[data-docscan-theme="light"] :is(.brand strong,.appbar .barcenter,.editor h1,.viewer-head h2) {color:#1b3353}
+:root[data-docscan-theme="light"] .brand strong span {color:#385fc5!important}
+:root[data-docscan-theme="light"] :is(.brand small,.barcenter,.description,.viewer-head p,.studio-note,.contract-types-hint,.tinyinfo,.studio-small,.footerhint) {color:#526985}
+:root[data-docscan-theme="light"] .contract-types {background:#fff;color:#28415e;border-color:#d8e2f0}
+:root[data-docscan-theme="light"] .contract-types a {background:#f2f6fd;border-color:#cad9ed;color:#2c5188}
+:root[data-docscan-theme="light"] .contract-types a.selected {background:#4f74e7;color:#fff;border-color:#4f74e7}
+:root[data-docscan-theme="light"] .editor {background:#f8faff;border-color:#d4e1f1;color:#203752}
+:root[data-docscan-theme="light"] .viewer {background:radial-gradient(circle at 78% 0%,rgba(141,172,232,.20),transparent 48%),#edf2f9;color:#1c3453}
+:root[data-docscan-theme="light"] :is(.fieldgroup,.studio-box,.studio-template,.studio-modes,.studio-actionbar,.statusnote,.warningbox,.source-feedback,.manual-edit-card,.issues,.archive-dialog,.ares-dialog,.ds-sign-modal,.dse-modal) {background:#fff;color:#253b59;border-color:#d2e0f1;box-shadow:0 5px 18px rgba(21,50,86,.045)}
+:root[data-docscan-theme="light"] :is(.tabs,.studio-modes) {background:#edf3fd;border-color:#d0deef}
+:root[data-docscan-theme="light"] :is(.tab,.studio-mode) {color:#476081}
+:root[data-docscan-theme="light"] :is(.tab.active,.studio-mode[aria-selected="true"]) {background:#dfeaff;color:#2552b3;border-color:#8ba8e8;box-shadow:0 3px 10px #325b9917}
+:root[data-docscan-theme="light"] :is(.field>span,.checkline,.legal-edit label,.studio-small,.legal-help,.legal-help code,.group-title,.studio-template strong) {color:#2b4462}
+:root[data-docscan-theme="light"] :is(.field input,.field textarea,.field select,#legalPageSelect,.legal-edit textarea,#legalBlockEditor .legal-edit textarea,.archive-search input,.ares-search-row input,.ds-sign-modal input,.ds-sign-modal select) {background:#fff!important;color:#213753!important;border-color:#c4d5eb!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] :is(.field input,.field textarea,.archive-search input)::placeholder {color:#687b94}
+:root[data-docscan-theme="light"] :is(.field input,.field textarea,.field select,.legal-edit textarea,.ds-sign-modal input,.ds-sign-modal select):focus-visible {outline:2px solid #527ef1;outline-offset:1px}
+:root[data-docscan-theme="light"] :is(.btn:not(.primary),.studio-template button,.archive-x,.ares-close,.ds-sign-modal button:not(.ds-primary)) {background:#eaf1ff;color:#2b528a;border-color:#c5d6ed}
+:root[data-docscan-theme="light"] :is(.btn:not(.primary),.studio-template button,.archive-x,.ares-close):hover {background:#dae7ff}
+:root[data-docscan-theme="light"] :is(.btn.primary,.manual-edit-btn,.ds-sign-modal button.ds-primary) {color:#fff;border-color:#6283eb}
+:root[data-docscan-theme="light"] .number {background:#e8efff;color:#2757c3}
+:root[data-docscan-theme="light"] .studio-template small {color:#596d87}
+:root[data-docscan-theme="light"] .studio-note {color:#526985}
+:root[data-docscan-theme="light"] :is(.statusnote p,.statusnote strong,.warningbox) {color:#855513}
+:root[data-docscan-theme="light"] :is(.statusnote,.warningbox) {background:#fff6e6;border-color:#ebd2a5}
+:root[data-docscan-theme="light"] .okbox {background:#e9f8f1;color:#156646;border-color:#aedec8}
+:root[data-docscan-theme="light"] .source-feedback {background:#eff5ff;color:#345477}
+:root[data-docscan-theme="light"] .source-feedback.ok {background:#e8f8ef;color:#14674b;border-color:#b2ddc8}
+:root[data-docscan-theme="light"] .source-feedback.error {background:#fff0ed;color:#993b2a;border-color:#ebc0ad}
+:root[data-docscan-theme="light"] .manual-edit-card {background:#f4f8ff}
+:root[data-docscan-theme="light"] .manual-edit-heading strong {color:#264262}
+:root[data-docscan-theme="light"] .manual-edit-note {color:#526b86}
+:root[data-docscan-theme="light"] .manual-edit-badge {background:#e7efff;color:#2d5cb6;border-color:#bcd0f1}
+:root[data-docscan-theme="light"] .manual-edit-card.is-enabled {background:#e5f8f1;border-color:#9ddbc5}
+:root[data-docscan-theme="light"] .archive-search {background:#fff;border-color:#ccd9e9}
+:root[data-docscan-theme="light"] .archive-person,:root[data-docscan-theme="light"] .ares-company-row {background:#f6f9ff;color:#1e3857;border-color:#d2dfef}
+:root[data-docscan-theme="light"] :is(.archive-person:hover,.ares-company-row:hover) {background:#eaf1ff;border-color:#97b3e7}
+:root[data-docscan-theme="light"] :is(.archive-heading p,.archive-person small,.archive-privacy,.ares-heading p,.ares-company-row small,.ares-inline-status,.ares-mini) {color:#566d8a}
+:root[data-docscan-theme="light"] .ares-badge {color:#2957ae}
+:root[data-docscan-theme="light"] .reviewflag {background:#fff2d9;color:#88580a;border-color:#e3c48e}
+:root[data-docscan-theme="light"] .issues {background:#fff7e9;color:#76531f;border-color:#e9d7b6}
+:root[data-docscan-theme="light"] :is(.docscan-live-panel,.docscan-classic-live-v8 .docscan-live-panel) {background:#fff;color:#243a59;border-color:#ceddf0;box-shadow:0 10px 25px rgba(35,60,95,.09)}
+:root[data-docscan-theme="light"] .docscan-live-panel strong {color:#2b4d80}
+:root[data-docscan-theme="light"] .docscan-live-description {color:#48607e!important}
+:root[data-docscan-theme="light"] .docscan-live-version {color:#617590}
+:root[data-docscan-theme="light"] .docscan-live-count {background:#e8efff;color:#2d5bb4;border-color:#c5d5ef}
+:root[data-docscan-theme="light"] .docscan-live-diff>div {background:#f6f9ff;border-color:#d6e1f0}
+:root[data-docscan-theme="light"] .docscan-live-diff span {color:#526a88}
+:root[data-docscan-theme="light"] .docscan-live-diff del {color:#a33245}
+:root[data-docscan-theme="light"] .docscan-live-diff ins {color:#11724f}
+:root[data-docscan-theme="light"] #legalBlockEditor .legal-edit-heading {color:#345378}
+:root[data-docscan-theme="light"] #legalBlockEditor .legal-edit-feedback {color:#117450}
+:root[data-docscan-theme="light"] #legalBlockEditor .legal-edit-feedback.warn {color:#a33d2a}
+:root[data-docscan-theme="light"] #dsSigningPanel {background:#fff;color:#243b59;border-color:#cadcf1}
+:root[data-docscan-theme="light"] #dsSigningPanel :is(.ds-help,.ds-status,.ds-selected-person span) {color:#566e8b}
+:root[data-docscan-theme="light"] #dsSigningPanel :is(.ds-record,.ds-selected-person) {background:#f4f8ff;border-color:#c9d9ed;color:#243a59}
+:root[data-docscan-theme="light"] #dsSigningPanel .ds-record small {color:#526a87}
+:root[data-docscan-theme="light"] #dsSigningPanel button:not(.ds-primary) {background:#e9f0ff;color:#2b558d;border-color:#bfd3ee}
+:root[data-docscan-theme="light"] .ds-sign-modal :is(p,label) {color:#526b86}
+:root[data-docscan-theme="light"] .ds-sign-modal :is(.ds-result,.ds-person-results button.ds-person-choice) {background:#f3f7ff;color:#223b59;border-color:#d1dfef}
+:root[data-docscan-theme="light"] .ds-sign-modal .ds-error {color:#b03445}
+:root[data-docscan-theme="light"] :is(.dse-modal,.dse-modal p,.dse-modal label) {color:#203a59}
+:root[data-docscan-theme="light"] .viewer .ds-final-preview {background:#fff;border-color:#d2deed;color:#203854}
+:root[data-docscan-theme="light"] #toast {background:#233b5d;color:#fff;border-color:#506fa2}
+/* Documents are INVARIANT; never style the contract text or alter printed output. */
+:root[data-docscan-theme="light"] .sheet {background:#fff!important;color:#14171d!important;color-scheme:light!important}
+:root[data-docscan-theme="light"] .sheet :is(p,li,h2,h3,.sectionline) {color:inherit}
+:root[data-docscan-theme="light"] .sheet .var {color:#234d9b;background:#e6efff}
+:root[data-docscan-theme="light"] .sheet .var.missing {background:#fff0cb;color:#915c0d}
+@media print { :root[data-docscan-theme="light"] .sheet {box-shadow:none!important} }
+
+
+/* Scanviora AI · Contract Studio Light V2. Scoped to iframe document only.
+   Neutral surfaces; buttons are accent-only. Czech A4 contract and print excluded. */
+:root[data-docscan-theme="light"] {
+  --bg:#f5f7fa;
+  --panel:#fff;
+  --panel2:#f5f7fb;
+  --border:#d6e0eb;
+  --text:#1c2f48;
+  --muted:#53647a;
+  --blue:#3e66ce;
+  --blue2:#355cbf;
+  --shadow:0 12px 32px rgba(28,48,78,.075);
+}
+:root[data-docscan-theme="light"] body {background:#f5f7fa;color:#1c2f48}
+:root[data-docscan-theme="light"] .editor {background:#f9fafc;color:#1d3049;border-color:#d9e0ea}
+:root[data-docscan-theme="light"] .viewer {background:#f3f6fa;color:#1d3049}
+:root[data-docscan-theme="light"] :is(.fieldgroup,.studio-box,.studio-template,.studio-actionbar,.manual-edit-card) {background:#fff;border-color:#d7e0eb;color:#1d3049}
+:root[data-docscan-theme="light"] :is(.studio-modes,.tabs) {background:#eef2f7;border-color:#d5dfeb}
+:root[data-docscan-theme="light"] :is(.tab.active,.studio-mode[aria-selected="true"]) {background:#e3ecf9;color:#254d96;border-color:#a8bee1}
+:root[data-docscan-theme="light"] :is(.btn:not(.primary),.studio-template button,.archive-x) {background:#eef2f8;color:#294361;border-color:#cad7e7}
+:root[data-docscan-theme="light"] :is(.docscan-live-panel,.docscan-classic-live-v8 .docscan-live-panel) {background:#fff;color:#1d3049;border-color:#d7e0eb}
+:root[data-docscan-theme="light"] .docscan-live-count {background:#e5ecf5;color:#315a98;border-color:#cedbeb}
+:root[data-docscan-theme="light"] #dsSigningPanel {background:#fff;color:#1d3049;border-color:#ced9e8}
+:root[data-docscan-theme="light"] #dsSigningPanel .ds-record {background:#f6f8fb;color:#1d3049;border-color:#d2dfed}
+:root[data-docscan-theme="light"] #dsSigningPanel button:not(.ds-primary) {background:#eef3fa;color:#2c4a70;border-color:#cbd9ea}
+/* Intentional: no .sheet, [contenteditable], signature image, canvas or print styling. */
+
+/* Scanviora AI Studio Light Theme V3: no dark panels in the editor workflow.
+   All selectors require light theme; paper/print and guest signing excluded. */
+:root[data-docscan-theme="light"] #dsSigningPanel,
+:root[data-docscan-theme="light"] #dsEmployerPanel {
+  background:#ffffff!important;
+  color:#1d3049!important;
+  border:1px solid #d0ddea!important;
+  box-shadow:0 5px 17px rgba(31,52,80,.05)!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel .ds-title,
+:root[data-docscan-theme="light"] #dsEmployerPanel :is(strong,.dse-head) {
+  color:#1a304d!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel :is(.ds-help,.ds-status),
+:root[data-docscan-theme="light"] #dsEmployerPanel p {
+  color:#4d627c!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel :is(.ds-sign-progress,.ds-selected-person,.ds-record),
+:root[data-docscan-theme="light"] #dsEmployerPanel .dse-head {
+  background:#f4f7fb!important;
+  color:#29425f!important;
+  border-color:#d5dfeb!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel .ds-sign-progress.ds-complete {
+  background:#e7f6ed!important;
+  color:#186648!important;
+  border-color:#b0dbc4!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel :is(.ds-sign-progress,.ds-selected-person span,.ds-record small) {
+  color:#4e6480!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel .ds-small-refresh,
+:root[data-docscan-theme="light"] #dsSigningPanel .ds-new-revision {
+  background:#edf2f9!important;
+  color:#2d517e!important;
+  border-color:#bfcfe3!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel button:not(.ds-primary),
+:root[data-docscan-theme="light"] #dsEmployerPanel button:not(#dseFinish):not(.dse-primary) {
+  background:#eaf0f8!important;
+  color:#2b476c!important;
+  border-color:#c7d5e6!important;
+}
+:root[data-docscan-theme="light"] #dsSigningPanel button.ds-primary,
+:root[data-docscan-theme="light"] #dsEmployerPanel button.dse-primary {
+  background:#416bd7!important;
+  color:#fff!important;
+  border-color:#416bd7!important;
+}
+:root[data-docscan-theme="light"] #dsEmployerPanel #dseFinish:not(:disabled) {
+  background:#167451!important;
+  color:#fff!important;
+  border-color:#167451!important;
+}
+:root[data-docscan-theme="light"] :is(#dsSigningPanel,#dsEmployerPanel) button:disabled {
+  opacity:.56!important;
+  cursor:not-allowed!important;
+}
+/* Dialog content and nested controls: all prior dark literals become readable. */
+:root[data-docscan-theme="light"] :is(.ds-sign-modal,.dse-modal) {
+  background:#ffffff!important;
+  color:#20354f!important;
+  border-color:#ccd9e8!important;
+}
+:root[data-docscan-theme="light"] :is(.ds-sign-modal,.dse-modal) :is(h2,h3,strong,label) {
+  color:#1e334e!important;
+}
+:root[data-docscan-theme="light"] :is(.ds-sign-modal,.dse-modal) :is(p,small) {
+  color:#50647f!important;
+}
+:root[data-docscan-theme="light"] :is(.ds-sign-modal,.dse-modal) :is(input:not([type="checkbox"]),select) {
+  color:#1b304a!important;
+  background:#fff!important;
+  border-color:#becde0!important;
+  color-scheme:light!important;
+}
+:root[data-docscan-theme="light"] .ds-sign-modal :is(.ds-friendly-link,.ds-result,.ds-person-choice,.ds-missing-list button),
+:root[data-docscan-theme="light"] .dse-modal .dse-delete {
+  background:#f3f6fb!important;
+  border-color:#d1dce9!important;
+  color:#203956!important;
+}
+:root[data-docscan-theme="light"] .ds-sign-modal .ds-friendly-link-top small,
+:root[data-docscan-theme="light"] .ds-sign-modal .ds-friendly-hint {
+  color:#536984!important;
+}
+:root[data-docscan-theme="light"] .ds-sign-modal .ds-friendly-actions :is(button,a):not(.ds-primary),
+:root[data-docscan-theme="light"] .ds-sign-modal button:not(.ds-primary),
+:root[data-docscan-theme="light"] .dse-modal button:not(.dse-primary):not(.dse-danger) {
+  background:#eaf0f8!important;
+  color:#2a4669!important;
+  border-color:#c8d6e7!important;
+}
+:root[data-docscan-theme="light"] .ds-sign-modal button.ds-primary,
+:root[data-docscan-theme="light"] .dse-modal button.dse-primary {
+  background:#416bd7!important;
+  color:#fff!important;
+  border-color:#416bd7!important;
+}
+:root[data-docscan-theme="light"] .dse-modal button.dse-danger {
+  background:#fff0f2!important;
+  color:#993349!important;
+  border-color:#dfb4bf!important;
+}
+:root[data-docscan-theme="light"] .dse-modal .dse-error,
+:root[data-docscan-theme="light"] .ds-sign-modal .ds-error {
+  color:#a53244!important;
+}
+/* Images/canvas and .sheet remain untouched to protect drawn signature and PDF. */

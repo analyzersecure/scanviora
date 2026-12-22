@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; frame-src blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Scanviora AI · Просмотр и подпись договора</title>
+  <link rel="stylesheet" href="/remote-sign.css">
+  <link rel="stylesheet" href="/scanviora-i18n.css">
+<script defer src="/scanviora-studio-catalog.js?v=3"></script>
+<script defer src="/scanviora-i18n.js?v=3"></script>
+<script defer src="/remote-sign.js?v=4"></script>
+<script defer src="/remote-sign-i18n-v4.js?v=4"></script>
+  <link rel="stylesheet" href="/scanviora-brand.css">
+</head>
+<body>
+  <main class="guest-container">
+    <header class="guest-header"><span class="brand-icon">⌗</span><div><strong>Scanviora AI</strong><small>Защищённый просмотр документа</small></div><span class="lock">🔒</span></header>
+    <div id="loading" class="guest-card guest-message" role="status">Подключаем защищённый документ…</div>
+    <section id="documentPanel" class="guest-card" hidden>
+      <div class="guest-brow"><span>ДОКУМЕНТ</span><span id="modeTag" class="mode-tag"></span></div>
+      <h1 id="documentTitle">Договор</h1>
+      <div class="guest-facts"><div><span>Получатель</span><strong id="signerName">—</strong></div><div><span>Ссылка действует до</span><strong id="expiresAt">—</strong></div></div>
+      <div id="demoNotice" class="guest-demo" role="note" hidden><strong>ТЕСТОВОЕ ПОДПИСАНИЕ</strong><span>Договор с водяным знаком TEST ONLY. Подпись создана для проверки работы, не для юридического использования.</span></div>
+      <p class="guest-note">Прочитайте документ полностью, особенно персональные данные и условия. Редактировать его по этой ссылке нельзя.</p>
+      <div class="pdfbar"><strong>Предварительный просмотр PDF</strong><a id="openPdf" target="_blank" rel="noreferrer" download="scanviora-preview.pdf">Открыть или скачать PDF ↗</a></div>
+      <iframe id="pdfFrame" class="pdf-viewer" title="Договор для ознакомления"></iframe>
+      <button id="jumpToSignature" class="jump-signature" type="button" hidden>Я ознакомился(-ась) с документом · перейти к подписи ↓</button>
+      <p class="guest-note small">Если предпросмотр не открывается в браузере телефона, используйте кнопку «Открыть или скачать PDF».</p>
+      <div id="signingArea" class="guest-signing" hidden>
+        <div class="guest-signhead"><h2>Подпись сотрудника</h2><p>Нарисуйте подпись пальцем, мышью или стилусом. Можно стереть и повторить.</p></div>
+        <div class="signature-box"><canvas id="signatureCanvas" aria-label="Поле для рисования подписи"></canvas><span class="signhint">Подпись здесь</span></div>
+        <div class="ink-actions"><button type="button" id="clearSignature" class="ghost">Очистить подпись</button></div>
+        <label class="guest-label" for="typedName">Подтвердите имя получателя</label>
+        <input id="typedName" autocomplete="name" spellcheck="false" placeholder="Точно как указано выше">
+        <label class="consent"><input type="checkbox" id="acceptSignature"><span>Я ознакомился(-ась) с документом, согласен(-на) подписать именно эту версию и подтверждаю, что подпись нарисована мной.</span></label>
+        <button id="submitSignature" type="button" class="main-button" disabled>Подписать и отправить</button>
+        <p class="guest-note small">Нажатие создаёт подписанный PDF на стороне отправителя. Изображение подписи отдельно не сохраняется.</p>
+      </div>
+      <div id="previewOnly" class="preview-only" hidden>✓ Документ доступен только для ознакомления. Подписать его по этой ссылке нельзя.</div>
+      <p id="actionError" class="guest-error" role="alert" hidden></p>
+    </section>
+    <section id="completed" class="guest-card guest-completed" hidden><div class="success-icon">✓</div><h1>Подпись отправлена</h1><p>Документ подписан. Одноразовая ссылка закрыта. Подписанный PDF доступен оператору Scanviora AI.</p><small id="signedAt"></small></section>
+    <footer class="guest-footer">Scanviora AI · Разовая сессия. Не пересылайте ссылку третьим лицам.</footer>
+  </main>
+</body>
+</html>

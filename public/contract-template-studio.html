@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanviora AI · Редактор DPP</title>
+<style>
+:root{--bg:#0a1120;--panel:#131f34;--panel2:#1b2b45;--border:#2c3d58;--text:#f2f6ff;--muted:#9eaeca;--blue:#6188ff;--blue2:#a5baff;--green:#49d6ad;--orange:#fbc77c;--red:#ff9c91;--shadow:0 32px 70px rgba(0,0,0,.23)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--blue2)}
+.appbar{height:72px;position:sticky;z-index:40;top:0;background:rgba(12,19,34,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:14px}.brand{display:flex;align-items:center;gap:11px;min-width:220px}.mark{width:41px;height:41px;background:linear-gradient(145deg,#6589ff,#3b66e2);color:white;border-radius:12px;display:grid;place-items:center;box-shadow:0 10px 30px #3765e644;font-size:23px}.brand strong{font-size:15px;letter-spacing:.05em}.brand small{display:block;color:var(--muted);font-size:11px}.barcenter{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px #ffc97a77}.actions{display:flex;align-items:center;gap:8px}.btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:10px 14px;border-radius:10px;font-weight:600;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-1px);background:#293f60}.btn.primary{background:linear-gradient(115deg,#496ef0,#7698ff);border-color:#7898ff;color:#fff;box-shadow:0 8px 24px #456ef033}.btn.subtle{background:transparent}.mobileToolbar{display:none}
+.workspace{display:grid;grid-template-columns:minmax(340px,425px) 1fr;max-width:1920px;margin:0 auto;min-height:calc(100vh - 72px)}.editor{border-right:1px solid var(--border);background:#101b2f;padding:28px 23px 50px;overflow:visible}.eyebrow{color:var(--blue2);font-size:11px;font-weight:800;letter-spacing:.13em}.editor h1{font-size:27px;letter-spacing:-.04em;line-height:1.15;margin:10px 0 9px}.description{color:var(--muted);font-size:13px;margin:0 0 18px}.statusnote{display:flex;gap:9px;background:rgba(251,199,124,.09);border:1px solid #9d7445;border-radius:12px;padding:12px;margin:18px 0}.statusnote p{margin:0;font-size:12px;color:#e8cfa8}.statusnote strong{color:#ffe2ad}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;background:#0b162a;border:1px solid var(--border);border-radius:13px;margin:20px 0}.tab{border:0;color:var(--muted);border-radius:10px;background:transparent;font-size:12px;font-weight:700;padding:11px 5px}.tab.active{color:white;background:#2b4168;box-shadow:0 4px 12px #060d194d}.formpage{display:none}.formpage.active{display:block}.fieldgroup{border:1px solid var(--border);border-radius:16px;background:var(--panel);padding:18px;margin-bottom:14px}.group-title{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;margin:0 0 14px}.number{background:#2d426c;color:#b7ccff;border-radius:9px;min-width:24px;height:24px;display:grid;place-items:center;font-size:11px}.field{display:block;margin-bottom:12px}.field:last-child{margin-bottom:0}.field>span{display:block;color:#c8d5ea;font-weight:600;font-size:12px;margin-bottom:5px}.field small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.field input,.field select,.field textarea{width:100%;background:#0b1629;border:1px solid #344761;border-radius:10px;outline:0;color:#f2f6ff;padding:10px 11px;min-height:42px;transition:border-color .15s,box-shadow .15s}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#89a5ff;box-shadow:0 0 0 3px #6a8fff25}.field input::placeholder,.field textarea::placeholder{color:#647794}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tinyinfo{font-size:12px;color:var(--muted)}.checkline{display:flex;align-items:start;gap:9px;color:#dce8fc;font-size:12px;cursor:pointer;margin:9px 0}.checkline input{accent-color:#668cff;width:17px;height:17px}.warningbox{background:#372c25;border:1px solid #866343;padding:13px 14px;border-radius:12px;margin:8px 0 12px;color:#ffe0b1;font-size:12px}.warningbox strong{display:block;margin-bottom:5px}.warningbox p{margin:4px 0}.okbox{color:#9ce8d0;background:#123a37;border-color:#32745f}.footerhint{color:#8b9eba;font-size:11px;margin:16px 0}
+.viewer{background:radial-gradient(circle at 70% 0,#273b6242,transparent 45%),#0a1220;padding:25px 30px 60px;min-width:0}.viewer-head{max-width:920px;margin:0 auto 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}.viewer-head h2{font-size:18px;margin:0 0 4px}.viewer-head p{font-size:12px;color:var(--muted);margin:0}.reviewflag{border:1px solid #816339;background:#3b2b1f;color:#f7d29c;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700}.docstack{max-width:840px;margin:auto;display:flex;flex-direction:column;gap:20px}.sheet{width:100%;min-height:1090px;background:#fff;color:#14171d;border-radius:3px;box-shadow:var(--shadow);padding:74px 78px 72px;font:14px/1.56 'Times New Roman',Georgia,serif;position:relative;overflow:hidden}.sheet p{margin:0 0 11px;text-align:justify}.sheet h2{font-size:16px;font-family:'Times New Roman',serif;text-align:center;margin:0 0 30px;font-weight:700;letter-spacing:.015em}.sheet h3{font-size:15px;font-weight:bold;margin:12px 0 8px}.sheet .party{margin:14px 0 18px}.sheet .party p{margin:0 0 7px}.sheet .center{text-align:center}.sheet .indent{margin-left:32px}.sheet .sectionline{display:grid;grid-template-columns:28px 1fr;align-items:baseline;gap:2px;margin:10px 0 3px}.sheet .sectionline>*{margin:0}.sheet .para{margin-left:31px}.sheet .smallfont{font-size:13.5px}.page-footer{position:absolute;bottom:22px;left:77px;right:77px;display:flex;justify-content:space-between;border-top:1px solid #e1e6ee;padding-top:10px;color:#9aa3b1;font:10px/1.4 Arial,sans-serif}.var{padding:0 2px;color:#234d9b;background:#e6efff;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:700}.var.missing{background:#fff0cb;color:#915c0d;border-bottom:1px dashed #cd933a}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:75px 0 0;text-align:center}.signature-line{border-top:1px solid #222;padding-top:9px;font-size:14px}.signature-label{font:11px Arial,sans-serif;color:#778293;margin-top:5px}.sig-space{height:48px}.signbox-note{margin-top:20px;font:11px Arial,sans-serif;color:#9da5af;text-align:center}.sheet .tight p{margin-bottom:7px}.issues{background:#15253d;border:1px solid var(--border);padding:14px;border-radius:13px;margin:18px 0;color:#d6e5ff;font-size:12px}.issues ul{padding-left:17px;margin:9px 0 0}.issues li{margin:7px 0}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:#193d37;color:#91e5c8;font-size:11px;padding:5px 10px}.printOnly{display:none}#toast{position:fixed;bottom:20px;right:20px;background:#253956;border:1px solid #5274a2;color:white;border-radius:12px;padding:12px 16px;z-index:50;box-shadow:var(--shadow);display:none;font-size:13px;max-width:320px}
+@media(max-width:1100px){.workspace{grid-template-columns:minmax(300px,360px) 1fr}.viewer{padding:18px}.sheet{padding:45px;min-height:940px;font-size:12.5px}.sheet h2{font-size:14px}.page-footer{left:45px;right:45px}}@media(max-width:790px){.appbar{padding:10px 15px}.barcenter{display:none}.appbar{height:auto;flex-wrap:wrap}.workspace{display:block}.editor{border-right:0}.viewer{padding:18px 12px}.docstack{max-width:620px}.sheet{padding:38px 30px;min-height:880px}.page-footer{left:30px;right:30px}.actions .btn{padding:9px}.brand{min-width:0}.viewer-head{display:block}.viewer-head .reviewflag{display:inline-flex;margin-top:10px}}
+@media print{ @page{size:A4;margin:0}body{background:#fff!important;color:#000!important}.appbar,.editor,.viewer-head,.issues,#toast{display:none!important}.workspace,.viewer,.docstack{display:block!important;padding:0!important;background:#fff!important;max-width:none!important;margin:0!important}.sheet{width:210mm;height:297mm;min-height:297mm;box-shadow:none;border:none;border-radius:0;padding:18mm 20mm 17mm;margin:0;break-after:page;page-break-after:always;font-size:11.3pt;line-height:1.45;overflow:visible}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet p{margin-bottom:7px}.sheet .tight p{margin-bottom:6px}.sheet h2{font-size:13pt}.sheet h3{font-size:12pt}.page-footer{display:none}.var{background:none!important;color:#111!important;padding:0;border:0!important}.var.missing{color:#ad6714!important}.signbox-note{color:#777!important}.printOnly{display:block!important}.sheet .para{margin-left:22px}.sheet .sectionline{grid-template-columns:20px 1fr}.sheet:before{content:"NÁVRH · K PRÁVNÍMU OVĚŘENÍ";position:absolute;top:7mm;right:20mm;font:8.5pt Arial,sans-serif;letter-spacing:.09em;color:#a65f42} }
+
+/* Contract Template Studio modes: existing 4-page DPP renderer is preserved. */
+.studio-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:20px 0;background:#0b162a;padding:6px;border:1px solid #344761;border-radius:14px}
+.studio-mode{background:transparent;border:1px solid transparent;color:#a7b9d7;padding:11px 5px;border-radius:10px;cursor:pointer;font-weight:750;font-size:12px;line-height:1.4}
+.studio-mode[aria-selected=true]{background:#2a426b;color:#fff;border-color:#5475b2;box-shadow:0 8px 22px #050b184d}
+.studio-note{font-size:12px;color:#aabbd7;margin:6px 0 10px;line-height:1.5}
+#mineContent,#fullContent{display:none}
+.studio-my #quickContent,.studio-full #quickContent{display:none}
+.studio-my #mineContent,.studio-full #fullContent{display:block}
+.studio-box{border:1px solid #354962;background:#17263e;padding:15px;border-radius:14px;margin:12px 0}
+.studio-box h3{margin:0 0 8px;font-size:16px}
+.studio-template{background:#0f1b31;border:1px solid #344762;padding:12px;border-radius:11px;margin-top:9px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.studio-template strong{font-size:14px}.studio-template small{display:block;color:#9eafc7;font-size:11px;margin-top:4px}
+.studio-template button{font-size:12px;border:1px solid #536e9d;background:#263d63;color:#edf4ff;padding:9px 12px;border-radius:9px;cursor:pointer}
+#studioMessage{font-size:12px;min-height:19px;margin:8px 0;color:#facd8c}
+.studio-actionbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.studio-actionbar .btn{flex:1;min-width:120px}
+#legalPageSelect{width:100%;padding:11px;background:#0d1a2f;border:1px solid #536683;color:white;border-radius:10px;margin:10px 0}
+.legal-edit{margin:10px 0 14px}.legal-edit label{font-size:11px;color:#aec3e5;display:block;font-weight:700;margin-bottom:5px}.legal-edit textarea{width:100%;min-height:96px;resize:vertical;background:#0c1a2e;color:#f0f6ff;border:1px solid #405573;border-radius:10px;padding:12px;line-height:1.55;font-size:12px}
+.legal-edit textarea:focus{outline:2px solid #7195ff}.legal-help{color:#9eafc7;font-size:12px;line-height:1.6}.legal-help code{color:#c4d3ff}
+.studio-small{color:#c5d2e9;font-size:12px;line-height:1.6}.studio-footer-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.studio-footer-actions button{flex:1}
+@media(max-width:640px){.studio-modes{grid-template-columns:1fr}.studio-mode{padding:10px}}
+
+/* OCR-first contract employee form */
+.ocr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ocr-actions .btn{font-size:11px;padding:12px 8px;white-space:normal;text-align:center}
+.ocr-actions .scan-link{grid-column:1/-1;text-decoration:none;display:block;text-align:center}
+.source-feedback{font-size:12px;color:#b9cae9;line-height:1.6;background:#0c182c;border:1px solid #304769;border-radius:10px;padding:10px 12px;margin:8px 0 12px}
+.source-feedback.ok{color:#91eac7;background:#11332f;border-color:#28654f}
+.source-feedback.error{color:#ffc7ab;background:#36251f;border-color:#855d42}
+/* Scanviora AI: Manual OCR correction control */
+.manual-edit-card{margin:14px 0 18px;padding:15px;background:linear-gradient(155deg,#1a2c48,#112038);border:1px solid #465f88;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.20)}
+.manual-edit-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.manual-edit-heading strong{color:#e4edff;font-size:12px;letter-spacing:.02em}
+.manual-edit-badge{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:5px 9px;color:#bad1ff;background:#22385c;border:1px solid #46679d;font-size:10px;font-weight:800;white-space:nowrap}
+.manual-edit-btn{width:100%;min-height:68px;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 15px;border-radius:14px;border:1px solid #779aff;background:linear-gradient(125deg,#3458a3,#4e77e5);color:#fff;box-shadow:0 8px 24px #325fbb40;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.manual-edit-btn:hover{transform:translateY(-2px);border-color:#c1d2ff;box-shadow:0 12px 30px #3e66d260}
+.manual-edit-btn:focus-visible{outline:3px solid #d4e0ff;outline-offset:3px}
+.manual-edit-icon{width:40px;height:40px;border-radius:12px;background:#ffffff25;flex-shrink:0;display:grid;place-items:center;font-size:22px}
+.manual-edit-copy{display:flex;flex:1;flex-direction:column;min-width:0;gap:2px}
+.manual-edit-copy strong{font-size:13px;line-height:1.35;color:#fff}
+.manual-edit-copy small{font-size:11px;color:#dbe6ff;line-height:1.45}
+.manual-edit-indicator{display:flex;flex:0 0 28px;width:28px;height:28px;align-items:center;justify-content:center;font-size:18px;color:#fff;border-radius:9px;background:#ffffff22}
+.manual-edit-note{margin:11px 0 0;color:#b1c3df;font-size:11px;line-height:1.55}
+.manual-edit-card.is-enabled{border-color:#369c82;background:linear-gradient(155deg,#193d3c,#112c32)}
+.manual-edit-btn[aria-pressed="true"]{background:linear-gradient(125deg,#176b62,#198f75);border-color:#68dcc1;box-shadow:0 8px 26px #0c99753d}
+.manual-edit-card.is-enabled .manual-edit-badge{background:#16463d;border-color:#338e78;color:#a6f7dd}
+@media(max-width:540px){.manual-edit-heading{align-items:flex-start;flex-direction:column}.manual-edit-btn{padding:12px}.manual-edit-copy strong{font-size:12px}}
+
+.employee-fields .field input[readonly],.employee-fields .field textarea[readonly]{background:#121e32;border-color:#2a3851;color:#deebfc;cursor:default}
+.employee-fields.locked .field input,.employee-fields.locked .field textarea{pointer-events:none}
+.archive-modal[hidden]{display:none!important}.archive-modal{position:fixed;z-index:250;inset:0;display:grid;place-items:center;padding:18px}
+.archive-backdrop{position:absolute;inset:0;background:#020714b9;backdrop-filter:blur(7px)}
+.archive-dialog{position:relative;width:min(610px,100%);max-height:85vh;display:flex;flex-direction:column;padding:24px;background:#14233a;border:1px solid #425b82;border-radius:22px;box-shadow:0 26px 100px #0008;color:#eff5ff}
+.archive-heading{display:flex;align-items:start;justify-content:space-between;gap:16px}.archive-heading h2{margin:0;font-size:21px}.archive-heading p{margin:7px 0 16px;color:#9bb0d2;font-size:12px}.archive-x{border:1px solid #496083;background:#213451;color:white;border-radius:10px;font-size:22px;width:38px;height:38px;cursor:pointer}
+.archive-search{display:flex;align-items:center;gap:9px;padding:0 13px;border:1px solid #496083;background:#0d182b;border-radius:12px}
+.archive-search input{width:100%;padding:13px 0;background:transparent;border:0;outline:0;color:#f4f7ff}
+.archive-result{overflow-y:auto;min-height:95px;max-height:48vh;padding-top:12px}.archive-person{display:flex;gap:14px;justify-content:space-between;align-items:center;width:100%;background:#192d48;border:1px solid #2c486d;border-radius:12px;color:#fff;margin:7px 0;padding:13px;text-align:left;cursor:pointer}.archive-person:hover,.archive-person:focus-visible{background:#263e61;border-color:#7192e6;outline:none}.archive-person strong{display:block;font-size:13px;word-break:break-word}.archive-person small{display:block;font-size:11px;color:#aebfda;margin-top:4px}.archive-person .archive-arrow{color:#99b5ff;font-size:18px}.archive-privacy{font-size:11px;color:#91a8c9;border-top:1px solid #304665;padding-top:12px;margin:8px 0 0}
+@media(max-width:520px){.ocr-actions{grid-template-columns:1fr}.ocr-actions .scan-link{grid-column:auto}.archive-dialog{padding:17px}}
+
+/* ARES company chooser — isolated from existing OCR, PDF and template modes. */
+.ares-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 13px}
+.ares-toolbar .btn{flex:1;min-width:128px}
+.ares-inline-status{color:#adc7ec;font-size:12px;line-height:1.45;margin:0 0 14px}
+.ares-inline-status.error{color:#ffb6a9}.ares-inline-status.ok{color:#94e5c7}
+.ares-modal[hidden]{display:none!important}.ares-modal{position:fixed;inset:0;z-index:180;display:grid;place-items:center;padding:16px}
+.ares-modal-backdrop{position:absolute;inset:0;background:#030913bd;backdrop-filter:blur(4px)}
+.ares-dialog{position:relative;width:min(720px,100%);max-height:min(90vh,790px);display:flex;flex-direction:column;gap:12px;background:#15243c;border:1px solid #4a6389;border-radius:20px;box-shadow:0 30px 100px #000a;padding:23px}
+.ares-heading{display:flex;justify-content:space-between;align-items:start;gap:15px}
+.ares-heading h2{margin:0;font-size:20px}.ares-heading p{font-size:12px;color:#a4b8d5;margin:4px 0 0}
+.ares-close{border:1px solid #446185;background:#243955;color:#fff;font-size:21px;width:38px;height:38px;border-radius:10px}
+.ares-search-row{display:flex;gap:8px}.ares-search-row input{min-width:0;flex:1;padding:12px 13px;border-radius:11px;background:#0b1729;border:1px solid #435b7c;color:#f8fbff;outline:0}
+.ares-search-row input:focus-visible{border-color:#86abff}.ares-results{overflow-y:auto;min-height:90px;max-height:45vh;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.ares-company-row{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#1d3150;color:#f2f7ff;border:1px solid #354f73;padding:12px 13px;border-radius:12px;cursor:pointer}
+.ares-company-row:hover,.ares-company-row:focus-visible{background:#2b4266;border-color:#88a7fa;outline:0}.ares-company-row strong{display:block;font-size:13px}.ares-company-row small{display:block;color:#b0c1db;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.ares-badge{flex-shrink:0;color:#a9c1ff;font-weight:750;font-size:11px}
+.ares-mini{font-size:11px;color:#9cadcb;line-height:1.45;margin:0}.ares-mini a{color:#a9c7ff}
+.ares-saved-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px}.ares-saved-title strong{font-size:12px}.ares-saved-list{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+@media(max-width:540px){.ares-dialog{padding:15px}.ares-search-row{flex-wrap:wrap}.ares-search-row input{flex-basis:100%}.ares-search-row .btn{width:100%}}
+
+.contract-types{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:#14233c;border-bottom:1px solid #354a6b;color:#c6d6ef;font-size:12px}
+.contract-types a{padding:9px 12px;color:#bcd2fd;border:1px solid #415c84;border-radius:10px;text-decoration:none}
+.contract-types a.selected{background:#416bd7;color:#fff;border-color:#7097ff;font-weight:800}
+.contract-types-hint{font-size:11px;color:#8ba7ca}.hpp-only{display:none}.docscan-type-hpp .hpp-only{display:block}.docscan-type-hpp .dpp-only{display:none}
+.docscan-type-hpp .sheet{overflow:visible}.docscan-type-hpp .sheet .signatures{margin-top:75px}
+@media print{.contract-types{display:none!important}}
+</style>
+<link rel="stylesheet" href="/scanviora-studio-light.css">
+<script>
+/* Follow the same-origin app theme; watch only the parent's theme ATTRIBUTE. */
+(function(){
+  var observer;
+  function apply(){
+    var mode = 'dark';
+    try {
+      var parentMode = window.parent !== window && window.parent.document.documentElement.getAttribute('data-docscan-theme');
+      var saved = window.localStorage.getItem('docscan.ui.theme.v1');
+      mode = parentMode === 'light' || parentMode === 'dark' ? parentMode : (saved === 'light' ? 'light' : 'dark');
+    } catch (_) { /* standalone preview defaults to dark */ }
+    if(document.documentElement.getAttribute('data-docscan-theme') !== mode){
+      document.documentElement.setAttribute('data-docscan-theme',mode);
+      document.documentElement.style.colorScheme=mode;
+    }
+  }
+  apply();
+  try {
+    if(window.parent !== window && window.parent.location.origin === window.location.origin){
+      observer=new MutationObserver(apply);
+      observer.observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-docscan-theme']});
+    }
+  } catch (_) {}
+  window.addEventListener('storage',apply);
+  window.addEventListener('pagehide',function(){if(observer) observer.disconnect();window.removeEventListener('storage',apply)});
+})();
+</script>
+<link rel="stylesheet" href="/studio-live-edit.css">
+<link rel="stylesheet" href="/docscan-signing-studio.css">
+<link rel="stylesheet" href="/docscan-employer-signature.css">
+  <link rel="stylesheet" href="/scanviora-brand.css">
+  <link rel="stylesheet" href="/studio-save-modal.css?v=1">
+<!-- SCANVIORA_BRAND_V1 -->
+<link rel="stylesheet" href="/branding/scanviora-brand.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/branding/scanviora-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/branding/scanviora-180.png">
+<link rel="manifest" href="/branding/scanviora.webmanifest">
+<meta name="theme-color" content="#0a1e3f">
+</head>
+<body>
+<header class="appbar"><div class="brand"><div class="mark">⌗</div><div><strong>Scanviora AI <span style="color:#92afff">STUDIO</span></strong><small>Contract Template Editor · DPP</small></div></div><div class="barcenter"><span class="dot"></span> Шаблон из загруженного PDF · рабочий черновик</div><div class="actions"><button class="btn subtle" id="exportTemplate">↓ Шаблон JSON</button><button class="btn subtle" id="importTemplate">↑ Открыть JSON</button><button class="btn primary" id="printPdf">⎙ Печать / PDF</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></header>
+<nav class="contract-types" aria-label="Тип трудового договора">
+  <strong>Тип договора</strong>
+  <a href="/contract-templates?contractType=DPP" target="_top" data-contract-option="DPP">DPP · Dohoda o provedení práce</a>
+  <a href="/contract-templates?contractType=HPP" target="_top" data-contract-option="HPP">HPP · Pracovní smlouva</a>
+  <span class="contract-types-hint">HPP использует тот же редактор и модуль подписания</span>
+</nav>
+<main class="workspace">
+<aside class="editor">
+  <div class="eyebrow">01 / УТВЕРЖДАЕМ ФИРМЕННЫЙ ШАБЛОН</div><h1>Редактор договора DPP</h1><p class="description">Реальный договор на основе полученного PDF. Изменяй поля — справа сразу обновляется полный текст.</p>
+  
+  <div class="studio-modes" role="tablist" aria-label="Режим конструктора">
+ <button class="studio-mode" data-studio-mode="mine" aria-selected="false" type="button">Мои шаблоны</button>
+ <button class="studio-mode" data-studio-mode="quick" aria-selected="true" type="button">Быстрая редакция</button>
+ <button class="studio-mode" data-studio-mode="full" aria-selected="false" type="button">Полная редакция</button>
+</div><p id="activeTemplateLabel" class="studio-note">Образец DPP · изменения ещё не сохранены на сервере</p>
+<div id="studioMessage" role="status" aria-live="polite"></div>
+<div id="quickContent">
+<div class="tabs" role="tablist"><button class="tab active" data-tab="firm">Компания</button><button class="tab" data-tab="worker">Сотрудник</button><button class="tab" data-tab="terms">Условия</button></div>
+  <section class="formpage active" data-page="firm">
+   <div class="fieldgroup"><div class="group-title"><span class="number">01</span>Реквизиты компании</div>
+    <div class="ares-toolbar"><button type="button" class="btn primary" id="openAresCompany">⌕ Найти в ARES</button><button type="button" class="btn" id="showSavedCompanies">▤ Мои компании</button></div>
+    <div id="aresInlineStatus" class="ares-inline-status" role="status">Выбери фирму из официального реестра. Название, IČO и Sídlo заполнятся автоматически.</div>
+    <label class="field"><span>Název · Название компании</span><input data-input="employerName" value="" autocomplete="off"></label>
+    <label class="field"><span>Sídlo · Адрес компании</span><textarea data-input="employerAddress"></textarea></label>
+    <label class="field"><span>IČO · Регистрационный номер</span><input data-input="employerIco" value=""></label>
+    <label class="field"><span>Zastoupená · ФИО представителя</span><input data-input="representativeName" value=""></label>
+    <label class="field"><span>Должность представителя (творительный падеж)</span><input data-input="representativeTitle" value=""></label>
+    <button type="button" id="saveEmployerProfile" class="btn" style="width:100%">★ Сохранить компанию для следующих договоров</button>
+   </div><div class="tinyinfo">Эти поля будут храниться в профиле компании. При создании нового договора они подставятся автоматически.</div>
+  </section>
+  <section class="formpage" data-page="worker">
+   <div class="fieldgroup"><div class="group-title"><span class="number">02</span>Данные сотрудника</div>
+   <div class="ocr-actions" aria-label="Подставить данные из Scanviora AI">
+      <button class="btn primary" type="button" id="loadCurrentOCR">✦ Из AI-распознавания</button>
+      <button class="btn" type="button" id="chooseSavedPerson">▤ Выбрать из архива</button>
+      <a class="btn scan-link" href="/new" target="_top" id="scanForContract">⌗ Сканировать новый</a>
+   </div>
+   <div class="source-feedback" id="employeeSourceFeedback" role="status" aria-live="polite">Выберите источник данных. Ручной ввод не требуется.</div>
+   <div class="manual-edit-card" id="manualEditCard">
+      <div class="manual-edit-heading">
+        <strong>Ручной ввод данных</strong>
+        <span class="manual-edit-badge" id="manualEditBadge">● ЗАБЛОКИРОВАН</span>
+      </div>
+      <button class="manual-edit-btn" id="manualEmployeeToggle" type="button" aria-pressed="false" aria-controls="employeeFields">
+        <span class="manual-edit-icon" id="manualEditIcon" aria-hidden="true">✎</span>
+        <span class="manual-edit-copy">
+          <strong id="manualEditButtonTitle">Разблокировать редактирование</strong>
+          <small id="manualEditButtonSubtitle">Исправить данные распознавания вручную</small>
+        </span>
+        <span class="manual-edit-indicator" id="manualEditIndicator" aria-hidden="true">→</span>
+      </button>
+      <p class="manual-edit-note" id="manualEditStatus" role="status">Поля сотрудника защищены от случайных изменений.</p>
+    </div>
+   <div class="employee-fields" id="employeeFields">
+     <div class="twocol"><label class="field"><span>Jméno · Имя</span><input data-input="firstName" placeholder="Имя из AI-распознавания"></label><label class="field"><span>Příjmení · Фамилия</span><input data-input="lastName" placeholder="Фамилия из AI-распознавания"></label></div>
+     <label class="field"><span>Отчество / второе имя (необязательно)</span><input data-input="middleName" placeholder="Только если подтверждено"></label>
+     <label class="field"><span>Datum narození · Дата рождения</span><input data-input="birthDate" type="date"></label>
+     <label class="field"><span>Bydliště · Адрес проживания</span><textarea data-input="employeeAddress" placeholder="Адрес из карточки сотрудника (если подтверждён)"></textarea></label>
+     <label class="field"><span>Rodné číslo (необязательно)</span><input data-input="rodneCis" placeholder="Ввод вручную при наличии основания"></label>
+   </div></div><div class="tinyinfo">ФИО и дата рождения берутся из подтверждённых данных. Адрес подставляется только при наличии в источнике.</div>
+  </section>
+  <section class="formpage" data-page="terms">
+   <div class="fieldgroup"><div class="group-title"><span class="number">03</span>Предмет и условия договора</div>
+     <label class="field"><span>Předmět práce · Выполняемая работа</span><textarea data-input="workDescription"></textarea></label>
+     <label class="field"><span>Místo výkonu práce · Место работы</span><input data-input="workLocation" value=""></label>
+     <div class="twocol"><label class="field"><span>Начало срока DPP</span><input type="date" data-input="startDate"></label><label class="field"><span>Окончание срока DPP</span><input type="date" data-input="endDate"></label></div>
+     <label class="checkline"><input type="checkbox" data-input="indefinite"><span>Договор на неопределённый срок (если юридически согласовано)</span></label>
+   </div>
+   <div class="fieldgroup"><div class="group-title"><span class="number">04</span>Оплата и рабочее время</div>
+     <div class="twocol"><label class="field"><span>Оклад Kč / месяц</span><input type="number" min="0" step="100" data-input="rewardAmount" value=""></label><label class="field"><span>Часов / месяц</span><input type="number" min="1" step="1" data-input="hoursPerMonth" value=""></label></div>
+     <label class="field"><span>Сумма прописью по-чешски</span><input data-input="rewardWords" value=""><small>Пока ручная проверка: при изменении суммы текст прописью следует обновить.</small></label>
+     <div class="hpp-only field"><label class="field"><span>Испытательный срок (месяцев, 0 = без него)</span><input data-input="probationMonths" type="number" min="0" max="8" value="0"></label><label class="checkline"><input data-input="isManager" type="checkbox"><span>Vedoucí zaměstnanec (руководитель)</span></label></div>
+     <label class="field dpp-only"><span>Срок уведомления в пункте 6 · дней</span><input data-input="terminationDays" type="number" min="1" max="90" value="15"/><small>В пункте 8.1 исходного PDF стоит 30 дней. Согласуй оба пункта перед утверждением.</small></label>
+   <label class="field"><span>Выплата не позднее (число месяца)</span><input type="number" min="1" max="28" data-input="payDay" value=""></label>
+   </div>
+   <div class="fieldgroup"><div class="group-title"><span class="number">05</span>Дата и место оформления</div>
+     <div class="twocol"><label class="field"><span>Город подписания</span><input data-input="signCity" value=""></label><label class="field"><span>Дата оформления</span><input type="date" data-input="signDate"></label></div>
+   </div>
+  </section>
+  <div class="issues" aria-live="polite"><strong>Контроль перед утверждением</strong><div id="validationSummary"></div><ul id="issueList"></ul></div>
+  <button class="btn" id="exportDraft" style="width:100%;margin-top:12px">↓ Скачать заполненные данные JSON</button>
+  <p class="footerhint">Данные не отправляются на сервер и не сохраняются автоматически. Экспорт с данными сотрудника содержит персональную информацию: хранить локально и защищённо.</p>
+</div>
+<section id="mineContent" aria-label="Мои шаблоны">
+ <div class="studio-box"><h3>Сохранённые шаблоны DPP</h3><p class="studio-small">Здесь сохраняются фирменные шаблоны и их версии. Персональные данные сотрудника не записываются в шаблон. Пока все версии — черновики для юридической проверки.</p>
+ <button id="refreshTemplates" class="btn" type="button">↻ Обновить список</button><div id="templateList"></div></div>
+ <button id="newTemplate" class="btn primary" type="button" style="width:100%">+ Новый шаблон на основе DPP</button>
+</section>
+<section id="fullContent" aria-label="Полная редакция">
+ <div class="studio-box"><h3>Полная редакция юридического текста</h3><p class="legal-help">Редактируй текст пунктов слева. Автоматически заполняемые значения показаны обычным текстом и защищены от случайной замены. Чтобы изменить их, используй «Быструю редакцию».</p>
+ <label for="legalPageSelect" class="studio-small">Страница договора</label><select id="legalPageSelect"><option value="1">Страница 1 — условия и работа</option><option value="2">Страница 2 — конфиденциальность</option><option value="3">Страница 3 — персональные данные</option><option value="4">Страница 4 — подписи</option></select>
+ <div id="legalBlockEditor"></div><button id="addLegalParagraph" type="button" class="btn">+ Добавить новый пункт в страницу</button></div>
+ <p class="studio-small">Полная редакция требует дополнительной проверки. В этой версии блоки изменяются по тексту; сложные таблицы и перестановка разделов будут добавлены позднее.</p>
+</section>
+<div class="studio-footer-actions"><button id="saveAsTemplate" class="btn primary" type="button">✚ Сохранить в «Мои шаблоны»</button><button id="saveRevision" class="btn" type="button">↻ Сохранить новую версию</button></div>
+<p class="footerhint">Шаблоны сохраняются локально на сервере Scanviora AI и остаются черновиками. Для утверждения и реального подписания потребуется юридическая проверка и разграничение прав. Данные сотрудников хранятся только в рабочей форме, не в шаблоне.</p>
+</aside>
+<div class="archive-modal" id="savedPersonModal" hidden>
+ <div class="archive-backdrop" data-close-person></div>
+ <div class="archive-dialog" role="dialog" aria-modal="true" aria-labelledby="archiveDialogTitle">
+  <div class="archive-heading"><div><h2 id="archiveDialogTitle">Выбрать клиента из Scanviora AI</h2><p>Подтверждённые документы из History / Контрагенты</p></div><button type="button" class="archive-x" id="closePersonModal" aria-label="Закрыть">×</button></div>
+  <label class="archive-search"><span>⌕</span><input id="personSearch" type="search" placeholder="Поиск по имени или номеру документа..." autocomplete="off" /></label>
+  <div class="archive-result" id="personList" aria-live="polite">Нажми «Выбрать из архива», чтобы загрузить клиентов.</div>
+  <p class="archive-privacy">Используются только подтверждённые данные Scanviora AI. Паспортные фотографии, MRZ и номера документов не копируются в шаблон.</p>
+ </div>
+</div>
+<div class="ares-modal" id="aresCompanyModal" hidden>
+  <div class="ares-modal-backdrop" data-close-ares></div>
+  <section class="ares-dialog" role="dialog" aria-modal="true" aria-labelledby="aresTitle">
+    <div class="ares-heading"><div><h2 id="aresTitle">Компании Чехии · ARES</h2><p>Официальный реестр Минфина ЧР · поиск названия или IČO</p></div><button class="ares-close" type="button" id="closeAresCompany" aria-label="Закрыть">×</button></div>
+    <div class="ares-search-row"><input id="aresCompanyQuery" type="search" autocomplete="off" placeholder="Название фирмы или 8 цифр IČO" aria-label="Поиск компании"/><button class="btn primary" id="aresSearchButton" type="button">Найти</button></div>
+    <div class="ares-inline-status" id="aresSearchStatus" role="status" aria-live="polite">Введите хотя бы три символа названия или IČO.</div>
+    <div id="aresCompanyResults" class="ares-results"></div>
+    <div class="ares-saved-title"><strong>Мои сохранённые компании</strong><button class="btn" type="button" id="aresRefreshSaved">↻ Обновить</button></div>
+    <div class="ares-saved-list" id="aresSavedCompanies"></div>
+    <p class="ares-mini">ARES предоставляет информационные сведения. Представителя и полномочие подписи подтвердите отдельно. <a href="https://ares.gov.cz/" target="_blank" rel="noopener noreferrer">ARES ↗</a></p>
+  </section>
+</div>
+<section class="viewer"><div class="viewer-head"><div><div class="eyebrow">LIVE PREVIEW · 4 СТРАНИЦЫ A4</div><h2>Dohoda o provedení práce</h2><p>Изменения слева отображаются здесь мгновенно. Документ остаётся на чешском языке.</p></div></div>
+<div class="docstack">
+<article class="sheet" id="page1">
+<h2>DOHODA O PROVEDENÍ PRÁCE</h2>
+<div class="party">
+ <p><b>Název:</b> <span class="var" data-bind="employerName"></span></p><p><b>Sídlo:</b> <span class="var" data-bind="employerAddress"></span></p><p><b>IČ:</b> <span class="var" data-bind="employerIco"></span></p>
+ <p>Zastoupená <span class="var" data-bind="representativeName"></span>, <span class="var" data-bind="representativeTitle"></span></p><p><b>(„Zaměstnavatel“)</b></p>
+ <p><b>a</b></p><p><b>Jméno:</b> <span class="var" data-bind="employeeFullName"></span><span id="rclabel">, <b>Rč.</b> <span class="var" data-bind="rodneCis"></span></span></p><p><b>Bydliště:</b> <span class="var" data-bind="employeeAddress"></span></p><p><b>Datum narození:</b> <span class="var" data-bind="birthDate"></span></p><p><b>(„Zaměstnanec“)</b></p>
+</div>
+<p class="center"><b>uzavírají tuto dohodu:</b></p>
+<div class="sectionline"><span>1.</span><h3>Předmět Dohody</h3></div>
+<p class="para">1. Zaměstnanec se zavazuje, že na základě této dohody bude pro Zaměstnavatele vykonávat následující práci: <span class="var" data-bind="workDescription"></span>.</p>
+<p class="para"><strong>1.2 Doba trvání dohody:</strong> <span class="var" data-bind="contractPeriod"></span>.</p>
+<div class="sectionline"><span>2.</span><h3>Odměna.</h3></div>
+<p class="para">2.1 Smluvní strany se dohodly, že Zaměstnanci za sjednanou a řádně vykonanou práci dle této Dohody přísluší odměna ve výši <span class="var" data-bind="rewardFormat"></span> Kč (slovy: <span class="var" data-bind="rewardWords"></span>) paušálně za každý odpracovaný měsíc, a Zaměstnavatel se zavazuje tuto odměnu Zaměstnanci vyplácet podle podmínek uvedených v této Dohodě.</p>
+<p class="para">2.2 Zaměstnavatel bude Zaměstnanci odměnu vyplácet nejpozději do <span class="var" data-bind="payDay"></span>. dne měsíce, který následuje po měsíci, ve kterém Zaměstnanci vznikl nárok na odměnu dle této Dohody.</p>
+<p class="para">2.3 Odměna bude Zaměstnanci placena bankovním převodem na příslušný účet Zaměstnance nebo v hotovosti, s čímž Zaměstnanec vyslovuje souhlas.</p>
+<div class="sectionline"><span>3.</span><p>Počet hodin činí: Sjednaný rozsah práce činí <span class="var" data-bind="hoursPerMonth"></span> hodin měsíčně, přičemž rozsah práce nesmí překročit 300 hodin v kalendářním roce.</p></div>
+<div class="sectionline"><span>4.</span><h3>Místo Výkonu práce</h3></div>
+<p class="para">4.1 Smluvní strany se dohodly, že místem výkonu práce je <span class="var" data-bind="workLocation"></span>.</p>
+<div class="sectionline"><span>5.</span><p>Při své práci bude zaměstnanec dodržovat předpisy k zajištění bezpečnosti a ochrany zdraví při práci a vnitřní předpisy Zaměstnavatele, s nimiž bude seznámen.</p></div>
+<div class="page-footer"><span>Scanviora AI · Návrh pracovního dokumentu</span><span>01 / 04</span></div>
+</article>
+<article class="sheet" id="page2">
+<div class="sectionline"><span>6.</span><p>Tuto dohodu je možné ukončit výpovědí z jakéhokoliv důvodu nebo bez uvedení důvodu s <b><span class="var" data-bind="terminationDays">15</span> denní</b> výpovědní dobou, která začíná již dnem, ve kterém byla výpověď doručena druhé smluvní straně.</p></div>
+<div class="sectionline"><span>7.</span><h3>Mlčenlivost</h3></div>
+<p class="para">7.1 Zaměstnanec bere na vědomí, že veškeré skutečnosti uvedené v této Dohodě či spojené s touto Dohodou či skutečnosti či informace či know-how, které se doví v souvislosti s plněním povinností dle této Dohody, považují za důvěrné a za předmět obchodního tajemství Zaměstnavatele s veškerými právními důsledky s tím spojenými a plnou právní ochranou, kterou tyto údaje požívají. Zaměstnanec je plně srozuměn s tím, že obchodní tajemství, se kterým bude seznámen, není oprávněn sdělit, zpřístupnit, využit pro sebe nebo pro jiný subjekt, ať již půjde o subjekt v konkurenčním postavení vůči Zaměstnavateli či jinou osobu, a to jak po dobu trvání této Dohody, tak po jejím skončení.</p>
+<div class="sectionline"><span>8.</span><h3>Ostatní ujednání</h3></div>
+<p class="para">8.1 Dohodu je možné ukončit výpovědí z jakéhokoliv důvodu nebo bez uvedení důvodu s <b>třicetidenní</b> výpovědní dobou, která začíná běžet dnem, ve kterém byla výpověď doručena druhé smluvní straně.</p>
+<p class="para">8.2 Zaměstnanec má povinnost při výkonu práce dodržovat předpisy, které se týkají zajištění bezpečnosti a ochrany zdraví při práci, protipožární ochrany a při své práci počínat tak, aby nezavdal příčinu ke vzniku požáru, upozornit svého nadřízeného na možnost vzniku škody a v případě potřeby přispět k jejímu odvrácení. Zaměstnanec prohlašuje, že byl s těmito předpisy Zaměstnavatelem seznámen při podpisu této Dohody.</p>
+<p class="para">8.3 Zaměstnanec se zavazuje zachovat mlčenlivost vůči třetím osobám o všech záležitostech Zaměstnavatele pokud nedostane jiný pokyn. Nedodržení mlčenlivosti může být chápáno jako hrubé porušení pracovní kázně.</p>
+<p class="para">8.4 Práva a povinnosti Smluvních stran se řídí ustanoveními zákoníku práce a dalšími obecně právními předpisy.</p>
+<p class="para">8.5 Zaměstnanec potvrzuje, že byl seznámen s právy a povinnostmi vyplývajícími z této Dohody, jakož i dalšími podmínkami, za kterých má práci vykonávat. Porušení povinností z této Dohody znamená hrubé porušení pracovní kázně.</p>
+<p class="para">8.6 Na požádání Zaměstnavatele a kdykoliv po ukončení této Dohody se Zaměstnanec zavazuje vrátit Zaměstnavateli veškeré zapůjčené nástroje, další prostředky, poznámky, dokumenty včetně elektronických nebo jiných úložných médií, obsahujících informace o činnosti Zaměstnavatele, a to se všemi kopiemi. Vytváření kopií se přísně zakazuje.</p>
+<div class="page-footer"><span>Scanviora AI · Návrh pracovního dokumentu</span><span>02 / 04</span></div>
+</article>
+<article class="sheet" id="page3"><h2>Souhlas se zpracováním osobních údajů Zaměstnance<br>ze strany Zaměstnavatele</h2>
+<div class="tight">
+<p>1. Zaměstnanec souhlasí, aby Zaměstnavatel zpracovával (automatizovaně nebo jinými prostředky) osobní údaje Zaměstnance na základě nařízení Evropského Parlamentu a Rady (EU) 2016/679 ze dne 27. dubna 2016 o ochraně fyzických osob v souvislosti se zpracováním osobních údajů a o volném pohybu těchto údajů a o zrušení směrnice 95/46/ES (dále jen „nařízení GDPR“) a zákona č. 110/2019 Sb., o zpracování osobních údajů (dále jen „zákon o zpracování osobních údajů“), které mu Zaměstnanec poskytl či poskytne za účelem a v rozsahu nutném pro výkon zaměstnání, pro pravidelné osobní ohodnocování zaměstnanců, řešení případných sporů vzniklých v souvislosti se zaměstnáním a pro případné budoucí opětovné zaměstnání u Zaměstnavatele. Zaměstnanec uděluje souhlas na dobu trvání pracovního poměru k Zaměstnavateli a dále na dobu tří let po skončení pracovního poměru k Zaměstnavateli.</p>
+<p>2. Zaměstnavatel je oprávněn předávat osobní údaje Zaměstnance třetím osobám a do jiných států za podmínek nařízení GDPR a zákona o zpracování osobních údajů. K takovému předávání osobních údajů Zaměstnance je Zaměstnavatel oprávněn pouze za účelem a v rozsahu uvedeném výše, případně stanoví-li takovou povinnost právní předpis. Zaměstnavatel bude Zaměstnance o předání jeho osobních údajů podle tohoto odstavce informovat, nestanoví-li právní předpisy jinak.</p>
+<p>3. Zaměstnanec má právo na přístup k osobním údajům a na opravu osobních údajů. V případě, že Zaměstnanec zjistí nebo se domnívá, že Zaměstnavatel provádí zpracování jeho osobních údajů v rozporu s ochranou soukromého a osobního života Zaměstnance nebo v rozporu s nařízením GDPR a zákonem o zpracování osobních údajů (zejména jsou-li osobní údaje nepřesné), může požádat Zaměstnavatele o nápravu.</p>
+</div>
+<p style="margin-top:35px">– Tato dohoda byla sepsána ve dvou vyhotoveních, z nichž jeden převzal zaměstnavatel a druhé zaměstnanec.</p>
+<p>– Dohoda nabývá platnosti a účinnosti v okamžiku jejího podpisu všemi Smluvními stranami.</p>
+<div class="page-footer"><span>Scanviora AI · Návrh pracovního dokumentu</span><span>03 / 04</span></div>
+</article>
+<article class="sheet" id="page4"><p>– Smluvní strany si tuto Dohodu přečetly, souhlasí s jejím obsahem a prohlašují, že je ujednána svobodně.</p>
+<p style="margin-top:35px;font-weight:700">V <span class="var" data-bind="signCity"></span> dne: <span class="var" data-bind="signDate"></span></p>
+<div class="signatures"><div><div class="sig-space"></div><div class="signature-line">Zaměstnavatel</div><div class="signature-label" data-bind="representativeName"></div></div><div><div class="sig-space"></div><div class="signature-line">Zaměstnanec</div><div class="signature-label" data-bind="employeeFullName"></div></div></div>
+<div class="signbox-note">Prostor pro podpis. Digitální podepisování bude přidáno v samostatném modulu.</div>
+<div class="page-footer"><span>Scanviora AI · Návrh pracovního dokumentu</span><span>04 / 04</span></div>
+</article>
+</div>
+<div class="issues" style="max-width:840px;margin:22px auto"><strong>Примечание к верности исходнику</strong><ul><li>Сохранены структура и нумерация договора из твоего PDF. Мелкие опечатки вычитаны в отдельных местах.</li><li>Добавлено поле срока действия DPP (пункт 1.2) — его нет в исходном PDF, но оно необходимо для соответствия требованиям MPSV.</li><li>Пункты 6 и 8.1 намеренно оставлены с различающимися сроками, чтобы конфликт не был скрыт.</li><li>Раздел GDPR пока воспроизведён как в источнике и требует отдельного решения компании.</li><li>Подписи — только пустые места, без имитации электронного подписания.</li></ul></div>
+</section>
+</main><div id="toast" role="status"></div>
+<link rel="stylesheet" href="/scanviora-i18n.css">
+<script defer src="/scanviora-studio-catalog.js?v=3"></script>
+<script defer src="/scanviora-i18n.js?v=3"></script>
+<script src="/docscan-contract-types.js"></script>
+<script>
+(()=>{
+ 'use strict';
+ const fields = ['employerName','employerAddress','employerIco','representativeName','representativeTitle','firstName','lastName','middleName','birthDate','employeeAddress','rodneCis','workDescription','workLocation','startDate','endDate','indefinite','rewardAmount','rewardWords','hoursPerMonth','payDay','signCity','signDate','terminationDays','probationMonths','isManager'];
+ const form = Object.fromEntries([...document.querySelectorAll('[data-input]')].map(el=>[el.dataset.input,el]));
+ const isoToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};form.signDate.value=isoToday();
+ const get=()=>Object.fromEntries(fields.map(k=>[k,form[k].type==='checkbox'?form[k].checked:form[k].value]));
+ const csDate=v=>{if(!v||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v))return '';const [y,m,d]=v.split('-');return d+'.'+m+'.'+y};
+ const display=(val,placeholder='nevyplněno')=>String(val??'').trim()||'['+placeholder+']';
+ const bind=(key,value,placeholder)=>{document.querySelectorAll(`[data-bind="${key}"]`).forEach(el=>{el.textContent=display(value,placeholder);el.classList.toggle('missing',!String(value??'').trim())})};
+ const toast=s=>{const el=document.getElementById('toast');el.textContent=s;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',3000)};
+ function validate(o){const issues=[];const isHpp=window.DOCSCAN_CONTRACT_TYPE==='HPP';
+   if(!o.firstName.trim()||!o.lastName.trim())issues.push('Укажите имя и фамилию сотрудника.');
+   if(!o.birthDate)issues.push('Укажите дату рождения сотрудника.');
+   if(!o.employeeAddress.trim())issues.push('Укажите подтверждённый адрес сотрудника.');
+   if(isHpp && !o.startDate)issues.push('Для HPP обязательна дата начала трудовых отношений.');
+   if(!isHpp&&!o.indefinite&&(!o.startDate||!o.endDate))issues.push('Укажите срок действия DPP: начало и окончание.');
+   if(isHpp&&!o.indefinite&&!o.endDate)issues.push('Для HPP на dobu určitou укажите дату окончания.');
+   if(o.startDate&&o.endDate&&o.startDate>o.endDate&&!o.indefinite)issues.push('Дата окончания договора раньше даты начала.');
+   if(!o.workDescription.trim())issues.push('Укажите предмет работы.');
+   if(!(Number(o.rewardAmount)>0))issues.push('Укажите сумму вознаграждения.');
+   if(!(Number(o.hoursPerMonth)>0))issues.push('Укажите количество рабочих часов.');
+   if(!isHpp&&Number(o.hoursPerMonth)>300)issues.push('Часы за месяц превышают годовой лимит DPP 300 часов.');
+   if(isHpp && Number(o.probationMonths)> (o.isManager?8:4))issues.push('Проверить максимальную zkušební dobu для HPP.');
+   if(!o.rewardWords.trim())issues.push('Сумма прописью обязательна для существующей формулировки.');
+   if(!isHpp)issues.push('Юридическое замечание: в исходном DPP пункт 6 — 15 дней, пункт 8.1 — 30 дней.');
+   if(!isHpp)issues.push('Юридическое замечание: отдельная страница GDPR требует проверки правового основания обработки.');
+   document.getElementById('validationSummary').textContent=issues.length+' замечаний · утверждение недоступно';
+   document.getElementById('issueList').replaceChildren(...issues.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));
+ }
+ function render(){let o=get();for(let k of ['employerName','employerAddress','employerIco','representativeName','representativeTitle','employeeAddress','rodneCis','workDescription','workLocation','rewardWords','hoursPerMonth','payDay','signCity','terminationDays','probationMonths'])bind(k,o[k],friendlyFields[k]||'nevyplněno');bind('employeeFullName',[o.firstName,o.middleName,o.lastName].filter(Boolean).join(' '),'Údaje zaměstnance');bind('birthDate',csDate(o.birthDate),'Datum narození');bind('signDate',csDate(o.signDate),'Datum');bind('startDate',csDate(o.startDate),'datum nástupu');bind('endDate',csDate(o.endDate),'datum ukončení');bind('probationText',Number(o.probationMonths)>0?Number(o.probationMonths)+' měsíců':'není sjednána','—');bind('rewardFormat',o.rewardAmount.trim()?Number(o.rewardAmount).toLocaleString('cs-CZ'):'','Částka');let period=window.DOCSCAN_CONTRACT_TYPE==='HPP'?(o.indefinite?'na dobu neurčitou':o.endDate?'na dobu určitou do '+csDate(o.endDate):''):o.indefinite?'na dobu neurčitou':o.startDate&&o.endDate?'od '+csDate(o.startDate)+' do '+csDate(o.endDate):'';bind('contractPeriod',period,'Uveďte dobu trvání dohody');if(document.getElementById('rclabel'))document.getElementById('rclabel').style.display=o.rodneCis.trim()?'inline':'none';form.endDate.disabled=o.indefinite;form.startDate.disabled=window.DOCSCAN_CONTRACT_TYPE==='HPP'?false:o.indefinite;validate(o)}
+ Object.values(form).forEach(el=>{el.addEventListener('input',render);el.addEventListener('change',render)});
+ document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===btn.dataset.tab))}));
+ const download=(obj,name)=>{const b=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const a=document.createElement('a');const url=URL.createObjectURL(b);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+ document.getElementById('exportTemplate').addEventListener('click',()=>{const o=get();let data={format:'docscan.dpp.template.v1',templateId:'scanviora-dpp-template',status:'draft_unapproved',source:'user_supplied_pdf',company:{employerName:o.employerName,employerAddress:o.employerAddress,employerIco:o.employerIco,representativeName:o.representativeName,representativeTitle:o.representativeTitle},defaults:{workDescription:o.workDescription,workLocation:o.workLocation,rewardAmount:o.rewardAmount,rewardWords:o.rewardWords,hoursPerMonth:o.hoursPerMonth,payDay:o.payDay,signCity:o.signCity},legalReviewRequired:true};download(data,'DOC_SCAN_DPP_company_template.json');toast('Скачан шаблон без персональных данных сотрудника')});
+ document.getElementById('exportDraft').addEventListener('click',()=>{if(!confirm('В JSON попадут персональные данные сотрудника. Сохранить локально?'))return;download({format:'docscan.dpp.instance.v1',status:'draft_unapproved',values:get()},'DOC_SCAN_DPP_draft_personal_data.json')});
+ document.getElementById('importTemplate').addEventListener('click',()=>document.getElementById('importFile').click());
+ document.getElementById('importFile').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Файл слишком большой');const data=JSON.parse(await f.text());if(!['docscan.dpp.template.v1','docscan.dpp.instance.v1'].includes(data.format))throw Error('Неподдерживаемый формат Scanviora AI');const values=data.format==='docscan.dpp.instance.v1'?data.values:{...data.company,...data.defaults};for(const k of fields){if(k in values&&form[k]){if(form[k].type==='checkbox')form[k].checked=Boolean(values[k]);else form[k].value=String(values[k])}}render();toast('Данные загружены в редактор')}catch(err){toast('Ошибка импорта: '+err.message)}finally{e.target.value=''}});
+ document.getElementById('printPdf').addEventListener('click',()=>{if(!confirm('Это НЕутверждённый шаблон с юридическими замечаниями. Открыть печать / сохранить PDF как черновик?'))return;window.print()});
+
+ const TYPE=window.DOCSCAN_CONTRACT_TYPE||'DPP';
+ const NEW_TEMPLATE_TYPE=window.DOCSCAN_TEMPLATE_TYPE||TYPE;
+ const API = '/api/workspace/contract-templates'; // SCANVIORA_C2_SAME_ORIGIN
+ const mark = text => { const el = document.getElementById('studioMessage'); el.textContent = text; };
+ const modes = [...document.querySelectorAll('[data-studio-mode]')];
+ let currentTemplateId = null, currentVersion = 0, currentType = NEW_TEMPLATE_TYPE, currentName = NEW_TEMPLATE_TYPE+' · новый шаблон';
+ const companyKeys = ['employerName','employerAddress','employerIco','representativeName','representativeTitle'];
+ const personalKeys = ['firstName','lastName','middleName','birthDate','employeeAddress','rodneCis'];
+ const tokenPattern = /\{\{([a-zA-Z][a-zA-Z0-9]*)\}\}/g;
+  const friendlyFields = {employerName:'Název společnosti',employerAddress:'Adresa společnosti',employerIco:'IČO společnosti',representativeName:'Zástupce společnosti',representativeTitle:'Funkce zástupce',employeeFullName:'Údaje zaměstnance',birthDate:'Datum narození',employeeAddress:'Adresa zaměstnance',rodneCis:'Rodné číslo',workDescription:'Druh práce',workLocation:'Místo výkonu práce',contractPeriod:'Doba trvání dohody',rewardFormat:'Výše odměny',rewardWords:'Částka slovy',hoursPerMonth:'Počet hodin',payDay:'Den výplaty',signCity:'Místo podpisu',signDate:'Datum podpisu',terminationDays:'Výpovědní doba',startDate:'Datum začátku',endDate:'Datum ukončení',probationMonths:'Zkušební doba'};
+ const legalNodes = [];
+ const addedClauses = [];
+ const originalDefaultValues = get();
+ for(let page=1;page<=4;page++){
+   const root=document.querySelector('#page'+page); let count=0;
+   root.querySelectorAll('p,h2,h3').forEach(el=>{
+     if(el.closest('.page-footer,.signatures,.signbox-note'))return;
+     count++;
+     const id='p'+page+'_'+count;
+     el.dataset.legalId=id; legalNodes.push({id,page,el});
+   });
+ }
+ function toTokens(el) {
+   return [...el.childNodes].map(n=>{
+     if(n.nodeType===3)return n.textContent;
+     if(n.nodeType!==1)return '';
+     if(n.hasAttribute('data-bind'))return '{{'+n.getAttribute('data-bind')+'}}';
+     return toTokens(n);
+   }).join('');
+ }
+ const baselineText=Object.fromEntries(legalNodes.map(n=>[n.id,toTokens(n.el)]));
+ const baselineHtml=Object.fromEntries(legalNodes.map(n=>[n.id,n.el.innerHTML]));
+  let editText={...baselineText};
+  // UI-only rendering: values visible to employees, tokens retained in JSON and signed snapshots.
+  function currentBindingValue(key){
+    const o=get();
+    const full=[o.firstName,o.middleName,o.lastName].filter(Boolean).join(' ');
+    let value;
+    if(key==='employeeFullName')value=full;
+    else if(key==='probationText')value=Number(o.probationMonths)>0?o.probationMonths+' měsíců':'není sjednána';
+    else if(['birthDate','signDate','startDate','endDate'].includes(key))value=csDate(o[key]);
+    else if(key==='rewardFormat')value=o.rewardAmount!==''?Number(o.rewardAmount).toLocaleString('cs-CZ'):'';
+    else if(key==='contractPeriod')value=window.DOCSCAN_CONTRACT_TYPE==='HPP'?(o.indefinite?'na dobu neurčitou':(o.endDate?'na dobu určitou do '+csDate(o.endDate):'')):(o.indefinite?'na dobu neurčitou':(o.startDate&&o.endDate?'od '+csDate(o.startDate)+' do '+csDate(o.endDate):''));
+    else value=o[key];
+    return String(value??'').trim() || '['+(friendlyFields[key]||'Поле без настройки')+']';
+  }
+  function humanLegalText(source){
+    return String(source??'').replace(tokenPattern,(_whole,key)=>currentBindingValue(key));
+  }
+  function templateLegalText(human,previous){
+    // Protected variable slots must remain in their original order and exactly one occurrence.
+    // Other words can be freely edited. If a slot is modified, reject instead of serializing PII.
+    let result='',cursor=0,found;
+    const pattern=/\{\{([a-zA-Z][a-zA-Z0-9]*)\}\}/g;
+    while((found=pattern.exec(String(previous??'')))){
+      const label=currentBindingValue(found[1]);
+      const at=human.indexOf(label,cursor);
+      if(at<0)return null;
+      result+=human.slice(cursor,at)+found[0];cursor=at+label.length;
+    }
+    return result+human.slice(cursor);
+  }
+ function fillTokens(el,str){
+   const frag=document.createDocumentFragment();let at=0;tokenPattern.lastIndex=0;
+   for(const match of str.matchAll(tokenPattern)){
+     if(match.index>at)frag.append(document.createTextNode(str.slice(at,match.index)));
+     const token=match[1];
+     if(['employerName','employerAddress','employerIco','representativeName','representativeTitle','employeeFullName','birthDate','employeeAddress','rodneCis','workDescription','workLocation','contractPeriod','rewardFormat','rewardWords','hoursPerMonth','payDay','signCity','signDate','terminationDays','startDate','endDate','probationText','probationMonths'].includes(token)){
+       const span=document.createElement('span');span.className='var';span.dataset.bind=token;frag.append(span);
+     }else frag.append(document.createTextNode('[Поле без настройки]'));
+     at=match.index+match[0].length;
+   }
+   if(at<str.length)frag.append(document.createTextNode(str.slice(at)));
+   el.replaceChildren(frag);
+ }
+ function applyLegalChanges(){
+   for(const n of legalNodes){if((editText[n.id]??baselineText[n.id])===baselineText[n.id])n.el.innerHTML=baselineHtml[n.id];else fillTokens(n.el,editText[n.id]??baselineText[n.id]);n.el.style.display=(editText[n.id]??'').trim()?'':'none'}
+   document.querySelectorAll('[data-added-clause]').forEach(n=>n.remove());
+   for(const item of addedClauses){
+     const page=document.querySelector('#page'+item.page),p=document.createElement('p');p.setAttribute('data-added-clause',item.id);
+     fillTokens(p,item.content);
+     const footer=page.querySelector('.page-footer');page.insertBefore(p,footer);
+   }
+   render();
+ }
+ function showMode(mode){
+   const editor=document.querySelector('.editor');editor.classList.remove('studio-my','studio-full');
+   if(mode==='mine')editor.classList.add('studio-my');if(mode==='full')editor.classList.add('studio-full');
+   modes.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.studioMode===mode)));
+   if(mode==='mine')refreshTemplates();if(mode==='full')drawLegalEditor();
+ }
+ modes.forEach(b=>b.addEventListener('click',()=>showMode(b.dataset.studioMode)));
+  function drawLegalEditor(){
+    const p=Number(document.getElementById('legalPageSelect').value);
+    const container=document.getElementById('legalBlockEditor');container.replaceChildren();
+    const addEntry=(id,source,isAdded=false)=>{
+      const section=document.createElement('div');section.className='legal-edit';
+      section.dataset.entryId=id;section.dataset.page=String(p);
+      const title=document.createElement('label');title.className='legal-edit-heading';
+      const visible=document.createElement('span');visible.className='legal-edit-title';
+      const short=String(source).replace(/\{\{[^}]+\}\}/g,'').trim();
+      visible.textContent=isAdded?'Новый пункт':(short.slice(0,70)||'Пункт договора');
+      // Older signing drafts locate blocks via the label text. Retain IDs for that
+      // integration without showing them to operators or assistive technologies.
+      const technical=document.createElement('span');technical.className='studio-technical-id';
+      technical.setAttribute('aria-hidden','true');
+      technical.textContent=isAdded?'Добавленный пункт':'Блок '+id+' — Текст пункта';
+      title.append(visible,technical);
+      const textarea=document.createElement('textarea');textarea.value=humanLegalText(source);
+      textarea.dataset.entryId=id;textarea.dataset.canonical=source;
+      textarea.setAttribute('aria-label',isAdded?'Текст нового пункта':visible.textContent);
+      const hint=document.createElement('small');hint.className='legal-edit-feedback';
+      hint.textContent='';
+      textarea.addEventListener('input',event=>{
+        const current=isAdded?(addedClauses.find(a=>a.id===id)?.content??''):(editText[id]??'');
+        const canonical=event.isTrusted?templateLegalText(textarea.value,current):textarea.value;
+        if(canonical===null){
+          textarea.value=humanLegalText(current);
+          hint.textContent='Автозаполняемые данные меняются в «Быстрой редакции». Связь сохранена.';
+          hint.classList.add('warn');
+          return;
+        }
+        textarea.dataset.canonical=canonical;
+        if(!event.isTrusted)textarea.value=humanLegalText(canonical);
+        hint.textContent='';hint.classList.remove('warn');
+        if(isAdded){const clause=addedClauses.find(a=>a.id===id);if(clause)clause.content=canonical;}
+        else editText[id]=canonical;
+        applyLegalChanges();
+        // The display text stays readable; no tokens appear in the editor.
+      });
+      section.append(title,textarea,hint);
+      if(isAdded){
+        const remove=document.createElement('button');remove.type='button';remove.className='btn legal-remove';remove.textContent='Удалить добавленный пункт';
+        remove.addEventListener('click',()=>{const i=addedClauses.findIndex(x=>x.id===id);if(i>=0)addedClauses.splice(i,1);applyLegalChanges();drawLegalEditor();});
+        section.append(remove);
+      }
+      container.append(section);
+    };
+    for(const item of legalNodes.filter(x=>x.page===p))addEntry(item.id,editText[item.id]??'',false);
+    for(const item of addedClauses.filter(x=>x.page===p))addEntry(item.id,item.content,true);
+  }
+ document.getElementById('legalPageSelect').addEventListener('change',drawLegalEditor);
+ document.getElementById('addLegalParagraph').addEventListener('click',()=>{
+   const page=Number(document.getElementById('legalPageSelect').value);
+   addedClauses.push({page,id:'add_'+Math.random().toString(36).slice(2,12),content:'Nové ustanovení — upravte text.'});
+   applyLegalChanges();drawLegalEditor();
+ });
+ const valuesForTemplate=()=>Object.fromEntries(Object.entries(get()).filter(([k])=>!personalKeys.includes(k)&&k!=='signDate'));
+ const payload=()=>({type:currentType,name:currentName,values:valuesForTemplate(),legalEdits:editText,addedClauses});
+ async function call(url,options={}){
+   const response=await fetch(url,{...options,credentials:'include',headers:{'Content-Type':'application/json',...(options.headers||{})},cache:'no-store'});
+   const data=await response.json().catch(()=>({error:'Invalid server response'}));
+   if(!response.ok||!data.success)throw new Error(data.error||'API error '+response.status);
+   return data;
+ }
+ const label=()=>{document.getElementById('activeTemplateLabel').textContent=(currentTemplateId?currentName+' · версия '+currentVersion:currentType+' · новый образец')+' · юридическая проверка обязательна'};
+ async function saveAs(){
+   const name=await studioAskTemplateName(currentName);if(name===null)return;
+   currentName=name.trim();try{mark('Сохраняем...');const d=await call(API,{method:'POST',body:JSON.stringify(payload())});currentTemplateId=d.template.id;currentVersion=d.template.version;label();mark('Сохранено в «Мои шаблоны»: версия '+currentVersion+' · черновик');}
+   catch(e){mark('Не удалось сохранить: '+e.message)}
+ }
+ async function saveVersion(){
+   if(!currentTemplateId){mark('Сначала сохрани как новый шаблон.');return}
+   try{mark('Сохраняем новую версию...');const d=await call(API+'/'+encodeURIComponent(currentTemplateId)+'/revisions',{method:'POST',body:JSON.stringify({...payload(),baseVersion:currentVersion})});currentVersion=d.template.version;label();mark('Создана версия '+currentVersion+'. Предыдущие версии сохранены.');}
+   catch(e){mark('Не удалось сохранить версию: '+e.message)}
+ }
+ document.getElementById('saveAsTemplate').addEventListener('click',saveAs);
+ document.getElementById('saveRevision').addEventListener('click',saveVersion);
+ async function refreshTemplates(){
+   const list=document.getElementById('templateList');list.textContent='Загружаем шаблоны...';
+   try{const d=await call(API);list.replaceChildren();
+     if(!d.templates.length){list.textContent='Пока сохранённых шаблонов нет. Нажми «Сохранить в Мои шаблоны».';return}
+     for(const t of d.templates.filter(t=>TYPE==='DPP'?(['DPP','CUSTOM_DPP'].includes(t.type||'DPP')):(t.type===TYPE))){
+       const row=document.createElement('div');row.className='studio-template';
+       const box=document.createElement('div'), title=document.createElement('strong'),sub=document.createElement('small'),button=document.createElement('button');
+       title.textContent=t.name;sub.textContent=(t.type||TYPE)+' · версия '+t.version+' · черновик · '+new Date(t.updatedAt).toLocaleDateString('ru-RU');button.textContent='Открыть';
+       box.append(title,sub);row.append(box,button);list.append(row);
+       button.addEventListener('click',()=>loadTemplate(t.id));
+     }
+   }catch(e){list.textContent='Сервер шаблонов недоступен. '+e.message+' — проверь подключение backend.'}
+ }
+ document.getElementById('refreshTemplates').addEventListener('click',refreshTemplates);
+ async function loadTemplate(id){
+   try{const d=await call(API+'/'+encodeURIComponent(id));const t=d.template,rev=t.revision;
+     if(TYPE==='HPP' ? t.type!=='HPP' : !['DPP','CUSTOM_DPP'].includes(t.type||'DPP'))throw Error('Шаблон другого типа договора');
+     currentTemplateId=id;currentName=t.name;currentVersion=t.version;currentType=t.type||TYPE;
+     for(const [k,v] of Object.entries({...rev.company,...rev.defaults}))if(form[k]){
+       if(form[k].type==='checkbox')form[k].checked=Boolean(v);else form[k].value=String(v);
+     }
+     // Never retain a previous employee's personal data when switching templates.
+     for(const k of personalKeys)if(form[k])form[k].value='';
+     form.signDate.value=isoToday();
+     editText={...baselineText,...rev.legalEdits};addedClauses.splice(0,addedClauses.length,...rev.addedClauses);
+     applyLegalChanges();label();showMode(c2RequestedMode==='full'?'full':'quick');mark('Открыт '+currentName+' · версия '+currentVersion+'. Данные сотрудника очищены.');
+   }catch(e){mark('Не удалось открыть: '+e.message)}
+ }
+ // The catalog passes templateId in the Studio URL; restore the saved revision on entry.
+ let c2TemplateQuery=location.search;try{if(window.parent!==window&&window.parent.location.origin===location.origin)c2TemplateQuery=window.parent.location.search;}catch{}
+ const c2Parameters=new URLSearchParams(c2TemplateQuery);
+ const c2RequestedMode=['quick','full','mine'].includes(c2Parameters.get('mode'))?c2Parameters.get('mode'):'quick';
+ const c2OpenTemplateId=c2Parameters.get('templateId');
+ if(c2OpenTemplateId && /^[0-9a-f-]{36}$/i.test(c2OpenTemplateId)) setTimeout(()=>void loadTemplate(c2OpenTemplateId),250);
+ else showMode(c2RequestedMode);
+ document.getElementById('newTemplate').addEventListener('click',()=>{
+   currentTemplateId=null;currentVersion=0;currentType=NEW_TEMPLATE_TYPE;currentName=NEW_TEMPLATE_TYPE+' · новый шаблон';
+   for(const [k,v] of Object.entries(originalDefaultValues))if(form[k]){if(form[k].type==='checkbox')form[k].checked=Boolean(v);else form[k].value=String(v)}
+   for(const k of personalKeys)if(form[k])form[k].value='';form.signDate.value=isoToday();
+   editText={...baselineText};addedClauses.length=0;applyLegalChanges();label();showMode('quick');mark('Создан новый черновик на основе формы '+NEW_TEMPLATE_TYPE+'.');
+ });
+
+ // V2: OCR/Archive first. No automatic creation of fake person data.
+ const employeeFields=['firstName','lastName','middleName','birthDate','employeeAddress','rodneCis'];
+ let manualEmployeeMode=false;
+ function lockEmployeeFields(){
+   document.getElementById('employeeFields').classList.toggle('locked',!manualEmployeeMode);
+   for(const key of employeeFields)form[key].readOnly=!manualEmployeeMode;
+    const toggle=document.getElementById('manualEmployeeToggle');
+    toggle.setAttribute('aria-pressed',String(manualEmployeeMode));
+    document.getElementById('manualEditCard').classList.toggle('is-enabled',manualEmployeeMode);
+    document.getElementById('manualEditBadge').textContent=manualEmployeeMode?'● РАЗБЛОКИРОВАН':'● ЗАБЛОКИРОВАН';
+    document.getElementById('manualEditIcon').textContent=manualEmployeeMode?'✓':'✎';
+    document.getElementById('manualEditIndicator').textContent=manualEmployeeMode?'✓':'→';
+    document.getElementById('manualEditButtonTitle').textContent=manualEmployeeMode?'Завершить ручное редактирование':'Разблокировать редактирование';
+    document.getElementById('manualEditButtonSubtitle').textContent=manualEmployeeMode?'Нажми, чтобы снова защитить поля':'Исправить данные распознавания вручную';
+    document.getElementById('manualEditStatus').textContent=manualEmployeeMode?'Ручное редактирование включено: можно исправить поля сотрудника.':'Поля сотрудника защищены от случайных изменений.';
+ }
+ lockEmployeeFields();
+ document.getElementById('manualEmployeeToggle').addEventListener('click',()=>{manualEmployeeMode=!manualEmployeeMode;lockEmployeeFields()});
+ function sourceFeedback(text,kind=''){
+   const el=document.getElementById('employeeSourceFeedback');el.textContent=text;el.className='source-feedback '+kind;
+ }
+ // Preserve only confirmed Latin-script spelling; don't invent transliteration.
+ function latinValue(value){
+   const raw=String(value??'').trim();if(!raw)return '';
+   const segments=raw.split(/[\/|]/).map(s=>s.trim()).filter(Boolean);
+   const latin=segments.find(s=>/[a-zA-ZÀ-ž]/.test(s)&&!/[\u0400-\u052F]/.test(s));
+   return (latin||'').slice(0,120);
+ }
+ function dateInput(value){
+   const raw=String(value??'').trim();
+   if(/^\d{4}-\d{2}-\d{2}/.test(raw))return raw.slice(0,10);
+   const m=raw.match(/^(\d{2})[./-](\d{2})[./-](\d{4})$/);
+   return m?m[3]+'-'+m[2]+'-'+m[1]:'';
+ }
+ function applyPerson(data,{label:origin='Scanviora AI'}={}){
+   const firstName=latinValue(data.firstName),lastName=latinValue(data.lastName);
+   if(!firstName||!lastName){sourceFeedback('Источник не содержит подтверждённых имён латиницей. Выбери другой документ или проверь OCR.','error');return false}
+   form.firstName.value=firstName;form.lastName.value=lastName;
+   form.middleName.value=latinValue(data.middleName);
+   form.birthDate.value=dateInput(data.birthDate);
+   // Address is not in ordinary passport OCR. Do not populate from guesses.
+   form.employeeAddress.value=String(data.employeeAddress??data.address??'').trim().slice(0,400);
+   // A generic personalNumber is not necessarily a Czech rodné číslo.
+   form.rodneCis.value=String(data.rodneCis??'').trim().slice(0,20);
+    const selectedPersonId=String(data.personId??data.id??'').trim();
+    const hasSelectedPerson=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(selectedPersonId);
+   render();switchWorkerTab();
+   sourceFeedback('Загружено: '+firstName+' '+lastName+' · '+origin+(form.employeeAddress.value?'':' · адрес в источнике отсутствует'), 'ok');
+    if(hasSelectedPerson)window.dispatchEvent(new CustomEvent('docscan:studio:person-selected',{detail:{personId:selectedPersonId,firstName,lastName}}));
+   return true;
+ }
+ function switchWorkerTab(){
+   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='worker'));
+   document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='worker'));
+   showMode('quick');
+ }
+ const currentButton=document.getElementById('loadCurrentOCR');
+ let waitingContext=false;
+ currentButton.addEventListener('click',()=>{
+   if(waitingContext)return;
+   if(window.parent===window){sourceFeedback('Открой конструктор через Scanviora AI, чтобы получить данные текущего распознавания. Архив доступен отдельно.','error');return}
+   waitingContext=true;currentButton.disabled=true;sourceFeedback('Запрашиваем данные распознавания…');
+   window.parent.postMessage({type:'docscan:studio:request-current'},window.location.origin);
+   setTimeout(()=>{if(waitingContext){waitingContext=false;currentButton.disabled=false;sourceFeedback('Текущее распознавание недоступно. Выбери подтверждённого клиента из архива.','error')}},5500);
+ });
+ window.addEventListener('message',e=>{
+   if(e.origin!==window.location.origin||e.source!==window.parent||!e.data||e.data.type!=='docscan:studio:current')return;
+   waitingContext=false;currentButton.disabled=false;
+   if(!e.data.person){sourceFeedback('В текущей сессии нет распознанного документа. Используй архив или новое сканирование.','error');return}
+   applyPerson(e.data.person,{label:e.data.source==='confirmed'?'подтверждённая карточка': 'текущее AI-распознавание (проверь данные)'});
+ });
+ const modal=document.getElementById('savedPersonModal'),archiveList=document.getElementById('personList'),search=document.getElementById('personSearch');
+ let savedPeople=[];
+ function closeModal(){modal.hidden=true;search.value=''}
+ document.getElementById('closePersonModal').addEventListener('click',closeModal);
+ modal.querySelector('[data-close-person]').addEventListener('click',closeModal);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
+ // SCANVIORA_C1B_WORKSPACE_PICKER_V1: authenticated workspace-only archive selection.
+ const peopleApi='/api/workspace/people';
+ async function workspaceJson(url){
+   const r=await fetch(url,{credentials:'include',cache:'no-store'});
+   const data=await r.json().catch(()=>null);
+   if(!r.ok)throw new Error(data?.code||data?.error||('HTTP '+r.status));
+   return data;
+ }
+ async function fetchSavedPeople(){
+   archiveList.textContent='Загружаем подтверждённых клиентов…';
+   const json=await workspaceJson(peopleApi);
+   if(!Array.isArray(json.people))throw new Error('Некорректный ответ workspace');
+   savedPeople=json.people.filter(p=>p&&typeof p.id==='string').map(p=>({
+      personId:p.id,firstName:p.firstName||'',lastName:p.lastName||'',birthDate:p.birthDate||'',
+      documentNumber:'',documentType:''
+   }));
+   renderSavedPeople();
+ }
+ async function selectSavedPerson(p){
+   try{
+     const data=await workspaceJson('/api/workspace/dossier/'+encodeURIComponent(p.personId));
+     if(!data.person)throw new Error('Карточка не найдена');
+     if(applyPerson({...data.person,personId:p.personId},{label:'подтверждённая карточка Scanviora AI'}))closeModal();
+   }catch(e){archiveList.textContent='Не удалось получить данные: '+e.message;}
+ }
+ function renderSavedPeople(){
+   const query=search.value.trim().toLocaleLowerCase();
+   const items=savedPeople.filter(p=>[p.firstName,p.lastName,p.personId].join(' ').toLocaleLowerCase().includes(query));
+   archiveList.replaceChildren();
+   if(!items.length){archiveList.textContent=savedPeople.length?'Ничего не найдено. Попробуй другой запрос.':'В текущем workspace нет клиентов.';return}
+   for(const p of items.slice(0,75)){
+     const row=document.createElement('button');row.type='button';row.className='archive-person';
+     const content=document.createElement('span'),title=document.createElement('strong'),desc=document.createElement('small'),arrow=document.createElement('span');
+     title.textContent=[latinValue(p.firstName),latinValue(p.lastName)].filter(Boolean).join(' ')||'Клиент';
+     desc.textContent=p.personId;arrow.className='archive-arrow';arrow.textContent='↗';content.append(title,desc);row.append(content,arrow);
+     row.addEventListener('click',()=>{void selectSavedPerson(p)});archiveList.append(row);
+   }
+ }
+ document.getElementById('chooseSavedPerson').addEventListener('click',()=>{modal.hidden=false;search.focus();void fetchSavedPeople().catch(err=>{archiveList.textContent='Не удалось загрузить архив: '+err.message})});
+ search.addEventListener('input',renderSavedPeople);
+ const routeParams=new URLSearchParams(window.location.search),selectedPerson=routeParams.get('personId'),selectedScan=routeParams.get('scanId');
+ if(selectedPerson){
+   void workspaceJson('/api/workspace/dossier/'+encodeURIComponent(selectedPerson)).then(data=>{
+     if(data.person)applyPerson({...data.person,personId:selectedPerson},{label:'выбранная карточка'});
+   }).catch(()=>sourceFeedback('Не удалось загрузить выбранного клиента.','error'));
+ }
+ // scanId-only handoff deliberately not guessed: ownership must be resolved server-side.
+ // ARES integration V1 — fixed upstream via local Fastify API; no credential or browser-side ARES calls.
+ const ARES_BASE=''; // SCANVIORA_WORKSPACE_COMPAT_P0: same-origin workspace proxy
+ const aresModal=document.getElementById('aresCompanyModal');
+ const aresQuery=document.getElementById('aresCompanyQuery');
+ const aresResults=document.getElementById('aresCompanyResults');
+ const aresSaved=document.getElementById('aresSavedCompanies');
+ const aresInline=document.getElementById('aresInlineStatus');
+ const aresStatus=document.getElementById('aresSearchStatus');
+ let lastAresIco='';let aresRequestId=0;let debounceTimer;
+ function aresMessage(text,kind='') { aresInline.textContent=text;aresInline.className='ares-inline-status '+kind; }
+ function openAres(savedOnly=false){aresModal.hidden=false;void loadSavedEmployers();aresResults.replaceChildren();aresStatus.textContent=savedOnly?'Выберите компанию из списка ниже.':'Найдите компанию по названию или IČO.';if(!savedOnly)aresQuery.focus()}
+ function closeAres(){aresModal.hidden=true;aresQuery.value='';aresRequestId++}
+ document.getElementById('openAresCompany').addEventListener('click',()=>openAres(false));
+ document.getElementById('showSavedCompanies').addEventListener('click',()=>openAres(true));
+ document.getElementById('closeAresCompany').addEventListener('click',closeAres);
+ aresModal.querySelector('[data-close-ares]').addEventListener('click',closeAres);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!aresModal.hidden)closeAres()});
+ function rowForCompany(c,{saved=false}={}){
+   const button=document.createElement('button');button.type='button';button.className='ares-company-row';
+   const content=document.createElement('span'),title=document.createElement('strong'),sub=document.createElement('small'),ico=document.createElement('span');
+   title.textContent=c.legalName||'Неизвестная компания';sub.textContent=c.registeredAddress||'Адрес отсутствует в ARES';
+   ico.className='ares-badge';ico.textContent='IČO '+c.ico;
+   content.append(title,sub);button.append(content,ico);
+   button.addEventListener('click',()=>{void chooseEmployer(c,{saved})});
+   return button;
+ }
+ function applyEmployer(c,{saved=false}={}){
+   if(!/^\d{8}$/.test(String(c.ico??''))||!String(c.legalName??'').trim())throw Error('Нет проверяемых реквизитов фирмы');
+   form.employerName.value=c.legalName;form.employerAddress.value=c.registeredAddress||'';form.employerIco.value=c.ico;
+     // Only use representative data returned for this exact IČO. Never carry over the previous company.
+     form.representativeName.value=c.representativeName||'';
+     form.representativeTitle.value=c.representativeTitle||'';
+   lastAresIco=c.ico;render();
+   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab==='firm'));
+   document.querySelectorAll('[data-page]').forEach(p=>p.classList.toggle('active',p.dataset.page==='firm'));
+   showMode('quick');closeAres();
+   aresMessage('✓ '+c.legalName+' · '+c.ico+' · реквизиты из '+(saved?'«Мои компании»':'ARES')+'. Проверь подписанта; он не назначается автоматически.','ok');
+ }
+ async function chooseEmployer(c,{saved=false}={}){
+   aresStatus.textContent='Загружаем точные реквизиты…';
+   try{
+      if(saved&&(c.representativeName||c.representativeTitle)){applyEmployer(c,{saved:true});return;}
+     const r=await fetch(ARES_BASE+'/api/workspace/ares/search?q='+encodeURIComponent(c.ico),{cache:'no-store'});
+     const json=await r.json();if(!r.ok||!json.success)throw Error(json.error||'Не удалось загрузить компанию');
+      const official=json.company || json.results?.[0];
+      if(!official)throw Error('ARES не вернул реквизиты компании');
+      applyEmployer({...official,
+        representativeName:official.representativeName||c.representativeName||'',
+        representativeTitle:official.representativeTitle||c.representativeTitle||''},{saved});
+   }catch(e){aresStatus.textContent='Ошибка: '+e.message}
+ }
+ async function searchARES(){
+   const q=aresQuery.value.trim();clearTimeout(debounceTimer);const id=++aresRequestId;
+   if(q.length<3){aresStatus.textContent='Введите не менее трёх символов.';aresResults.replaceChildren();return}
+   aresStatus.textContent='Ищем в официальном ARES…';aresResults.replaceChildren();
+   try{
+     const r=await fetch(ARES_BASE+'/api/workspace/ares/search?q='+encodeURIComponent(q),{cache:'no-store'});
+     const d=await r.json();if(id!==aresRequestId||aresModal.hidden)return;
+     if(!r.ok||!d.success)throw Error(d.error||'Поиск недоступен');
+     aresStatus.textContent='Найдено: '+d.total+' · показано '+d.results.length;
+     if(!d.results.length){aresStatus.textContent='Совпадений нет. Попробуйте другое название или IČO.';return}
+     for(const c of d.results)aresResults.append(rowForCompany(c));
+   }catch(e){if(id===aresRequestId&&!aresModal.hidden)aresStatus.textContent='Ошибка поиска: '+e.message}
+ }
+ document.getElementById('aresSearchButton').addEventListener('click',searchARES);
+ aresQuery.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void searchARES()}});
+ aresQuery.addEventListener('input',()=>{clearTimeout(debounceTimer);if(aresQuery.value.trim().length>=3)debounceTimer=setTimeout(searchARES,650)});
+ async function loadSavedEmployers(){
+   aresSaved.textContent='Загружаем компании…';
+   try{const r=await fetch(ARES_BASE+'/api/workspace/employer-profiles',{cache:'no-store'});const d=await r.json();
+     if(!r.ok||!d.success)throw Error(d.error||'Справочник недоступен');
+     if(aresModal.hidden)return;
+     aresSaved.replaceChildren();if(!d.companies.length){aresSaved.textContent='Пока нет сохранённых компаний.';return}
+     for(const c of d.companies)aresSaved.append(rowForCompany(c,{saved:true}));
+   }catch(e){aresSaved.textContent='Не удалось загрузить сохранённые компании: '+e.message}
+ }
+ document.getElementById('aresRefreshSaved').addEventListener('click',loadSavedEmployers);
+ document.getElementById('saveEmployerProfile').addEventListener('click',async()=>{
+   const ico=form.employerIco.value.trim();
+   if(!/^\d{8}$/.test(ico)){aresMessage('Сначала выбери компанию в ARES по IČO.','error');return}
+   if(lastAresIco!==ico&&!confirm('Реквизиты изменены после выбора в ARES. Сервер повторно проверит их. Продолжить?'))return;
+   try{
+     aresMessage('Проверяем реквизиты и сохраняем профиль…');
+     const r=await fetch(ARES_BASE+'/api/workspace/employer-profiles',{
+       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ico,representativeName:form.representativeName.value.trim(),representativeTitle:form.representativeTitle.value.trim()})
+     });const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Не удалось сохранить');
+     // Source fields are returned from ARES, not from form input.
+     form.employerName.value=d.company.legalName;form.employerAddress.value=d.company.registeredAddress;render();lastAresIco=ico;
+     aresMessage('✓ Компания сохранена в «Мои компании»: '+d.company.legalName+'. Подписанта подтверждайте отдельно.','ok');
+   }catch(e){aresMessage('Не удалось сохранить компанию: '+e.message,'error')}
+ });
+
+ label();
+ render();
+ if(c2OpenTemplateId) showMode(c2RequestedMode==='full'?'full':'quick');
+})();
+</script>
+
+  <script defer src="/studio-save-modal.js?v=1"></script>
+  <script defer src="/studio-live-edit.js?v=3"></script>
+  <script defer src="/docscan-signing-studio.js?v=5"></script>
+<script defer src="/docscan-employer-signature.js?v=3"></script>
+</body></html>

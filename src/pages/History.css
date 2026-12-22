@@ -1,0 +1,270 @@
+.history-page {
+  max-width: 1400px;
+}
+
+.history-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 28px;
+}
+
+.history-header h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -0.04em;
+}
+
+.history-header p {
+  margin: 11px 0 0;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.history-counters {
+  display: flex;
+  gap: 10px;
+}
+
+.history-counter {
+  min-width: 110px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 15px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.history-counter > svg {
+  color: var(--blue);
+}
+
+.history-counter div {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-counter strong {
+  font-size: 16px;
+}
+
+.history-counter span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.history-search {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 17px;
+  margin-bottom: 18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.025);
+}
+
+.history-search svg {
+  flex-shrink: 0;
+  color: #8994a6;
+}
+
+.history-search input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.history-search input::placeholder {
+  color: #a0a9b8;
+}
+
+.history-list {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.03);
+}
+
+.history-person-card {
+  width: 100%;
+  min-height: 96px;
+  display: grid;
+  grid-template-columns:
+    48px
+    minmax(250px, 1.7fr)
+    minmax(90px, 0.45fr)
+    minmax(90px, 0.45fr)
+    minmax(170px, auto)
+    24px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  text-align: left;
+  background: #fff;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #edf0f4;
+  transition: background-color 130ms ease;
+}
+
+.history-person-card:last-child {
+  border-bottom: 0;
+}
+
+.history-person-card:hover {
+  background: #f8faff;
+}
+
+.history-person-card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.history-avatar {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5579e8;
+  background: #eef3ff;
+  border-radius: 13px;
+}
+
+.history-person-main,
+.history-data {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-person-main > strong {
+  overflow: hidden;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-person-id,
+.history-document-summary {
+  overflow: hidden;
+  color: #8894a7;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-document-summary {
+  margin-top: 2px;
+  color: #647188;
+}
+
+.history-data span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.history-data strong {
+  color: #25314a;
+  font-size: 15px;
+}
+
+.history-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #7c8797;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.history-person-card > svg {
+  color: #b0b8c5;
+}
+
+.history-empty {
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+}
+
+.history-empty-icon {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 17px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 18px;
+}
+
+.history-empty h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.history-empty p {
+  max-width: 520px;
+  margin: 9px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.history-retry {
+  margin-top: 18px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .history-list {
+    overflow-x: auto;
+  }
+
+  .history-person-card {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 700px) {
+  .history-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-counters {
+    width: 100%;
+  }
+
+  .history-counter {
+    flex: 1;
+  }
+}

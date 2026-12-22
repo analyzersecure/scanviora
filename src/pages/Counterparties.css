@@ -1,0 +1,266 @@
+.counterparties-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 46px 70px;
+}
+
+.counterparties-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.counterparties-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: #5579e8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.counterparties-header h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+
+.counterparties-header p {
+  margin: 10px 0 0;
+  color: #7b8799;
+  font-size: 14px;
+}
+
+.counterparties-scan-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  background: #4f7df3;
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.counterparties-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.counterparties-search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  color: #9aa4b4;
+}
+
+.counterparties-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #455066;
+  font-size: 13px;
+}
+
+.counterparties-status {
+  flex-shrink: 0;
+  color: #8b96a8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.counterparties-list {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(30, 51, 88, 0.04);
+}
+
+.counterparty-card {
+  width: 100%;
+  min-height: 100px;
+  display: grid;
+  grid-template-columns:
+    50px
+    minmax(260px, 1.7fr)
+    minmax(90px, 0.4fr)
+    minmax(90px, 0.4fr)
+    minmax(180px, 0.8fr)
+    auto;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 20px;
+  cursor: pointer;
+  text-align: left;
+  background: #fff;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.counterparty-card:last-child {
+  border-bottom: 0;
+}
+
+.counterparty-card:hover {
+  background: #f8faff;
+}
+
+.counterparty-avatar {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #eef3ff;
+  border-radius: 14px;
+  color: #5579e8;
+}
+
+.counterparty-main,
+.counterparty-stat,
+.counterparty-last {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.counterparty-main > strong {
+  overflow: hidden;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.counterparty-person-id,
+.counterparty-document-summary {
+  overflow: hidden;
+  color: #8b96a8;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.counterparty-document-summary {
+  color: #66738a;
+}
+
+.counterparty-stat span,
+.counterparty-last span {
+  color: #96a0b1;
+  font-size: 10px;
+}
+
+.counterparty-stat strong {
+  color: #24314a;
+  font-size: 16px;
+}
+
+.counterparty-last strong {
+  color: #556278;
+  font-size: 11px;
+}
+
+.counterparty-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #5579e8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.counterparties-empty {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 30px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 22px;
+}
+
+.counterparties-empty-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  background: #eef3ff;
+  border-radius: 20px;
+  color: #5579e8;
+}
+
+.counterparties-empty h2 {
+  margin: 0;
+  color: #202c42;
+  font-size: 23px;
+}
+
+.counterparties-empty > p {
+  max-width: 520px;
+  margin: 12px 0 0;
+  color: #8490a3;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.counterparties-retry {
+  margin-top: 22px;
+  padding: 11px 16px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 11px;
+  background: #edf3ff;
+  color: #4f72cf;
+  font-weight: 800;
+}
+
+@media (max-width: 1050px) {
+  .counterparties-list {
+    overflow-x: auto;
+  }
+
+  .counterparty-card {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 800px) {
+  .counterparties-page {
+    padding: 32px 22px 50px;
+  }
+
+  .counterparties-header,
+  .counterparties-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .counterparties-scan-button {
+    justify-content: center;
+  }
+}

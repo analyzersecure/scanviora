@@ -1,0 +1,577 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.person",
+    "label": "Create table \"person\"",
+    "summary": "Creates table \"person\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "person"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"person\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"person\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"person\"",
+        "sql": "CREATE TABLE \"public\".\"person\" (\n  \"birthDate\" date,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"firstName\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"lastName\" text NOT NULL,\n  \"nationality\" text,\n  \"sex\" text,\n  \"updatedAt\" timestamptz NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"person\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"person\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.personDocument",
+    "label": "Create table \"personDocument\"",
+    "summary": "Creates table \"personDocument\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "personDocument"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"personDocument\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"personDocument\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"personDocument\"",
+        "sql": "CREATE TABLE \"public\".\"personDocument\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"documentNumber\" text NOT NULL,\n  \"documentType\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"issueDate\" date,\n  \"issuingCountry\" text,\n  \"mrz\" text,\n  \"personId\" text NOT NULL,\n  \"updatedAt\" timestamptz NOT NULL,\n  \"validUntil\" date,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"personDocument\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"personDocument\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.scan",
+    "label": "Create table \"scan\"",
+    "summary": "Creates table \"scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"scan\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"scan\"",
+        "sql": "CREATE TABLE \"public\".\"scan\" (\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"extractedData\" json,\n  \"filePath\" text,\n  \"id\" text NOT NULL,\n  \"mimeType\" text,\n  \"ocrConfidence\" float8,\n  \"ocrProvider\" text,\n  \"originalFileName\" text NOT NULL,\n  \"personDocumentId\" text,\n  \"personId\" text NOT NULL,\n  \"rawOcrText\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"scan\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.personDocument.personDocument_documentType_documentNumber_issuingCountry_key",
+    "label": "Add unique constraint on \"personDocument\" (documentType, documentNumber, issuingCountry)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "personDocument_documentType_documentNumber_issuingCountry_key",
+        "table": "personDocument"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"personDocument_documentType_documentNumber_issuingCountry_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "personDocument_documentType_documentNumber_issuingCountry_key",
+          "public",
+          "\"public\".\"personDocument\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"personDocument_documentType_documentNumber_issuingCountry_key\"",
+        "sql": "ALTER TABLE \"public\".\"personDocument\" ADD CONSTRAINT \"personDocument_documentType_documentNumber_issuingCountry_key\" UNIQUE (\"documentType\", \"documentNumber\", \"issuingCountry\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"personDocument_documentType_documentNumber_issuingCountry_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "personDocument_documentType_documentNumber_issuingCountry_key",
+          "public",
+          "\"public\".\"personDocument\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.person.person_birthDate_idx_45b256f9",
+    "label": "Create index \"person_birthDate_idx_45b256f9\" on \"person\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "person_birthDate_idx_45b256f9",
+        "table": "person"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"person_birthDate_idx_45b256f9\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"person_birthDate_idx_45b256f9\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"person_birthDate_idx_45b256f9\"",
+        "sql": "CREATE INDEX \"person_birthDate_idx_45b256f9\" ON \"public\".\"person\" (\"birthDate\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"person_birthDate_idx_45b256f9\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"person_birthDate_idx_45b256f9\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.person.person_lastName_firstName_idx_3659da4b",
+    "label": "Create index \"person_lastName_firstName_idx_3659da4b\" on \"person\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "person_lastName_firstName_idx_3659da4b",
+        "table": "person"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"person_lastName_firstName_idx_3659da4b\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"person_lastName_firstName_idx_3659da4b\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"person_lastName_firstName_idx_3659da4b\"",
+        "sql": "CREATE INDEX \"person_lastName_firstName_idx_3659da4b\" ON \"public\".\"person\" (\"lastName\", \"firstName\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"person_lastName_firstName_idx_3659da4b\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"person_lastName_firstName_idx_3659da4b\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.personDocument.personDocument_documentNumber_idx_91de015f",
+    "label": "Create index \"personDocument_documentNumber_idx_91de015f\" on \"personDocument\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "personDocument_documentNumber_idx_91de015f",
+        "table": "personDocument"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"personDocument_documentNumber_idx_91de015f\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"personDocument_documentNumber_idx_91de015f\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"personDocument_documentNumber_idx_91de015f\"",
+        "sql": "CREATE INDEX \"personDocument_documentNumber_idx_91de015f\" ON \"public\".\"personDocument\" (\"documentNumber\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"personDocument_documentNumber_idx_91de015f\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"personDocument_documentNumber_idx_91de015f\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.personDocument.personDocument_personId_idx_e5e06b80",
+    "label": "Create index \"personDocument_personId_idx_e5e06b80\" on \"personDocument\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "personDocument_personId_idx_e5e06b80",
+        "table": "personDocument"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"personDocument_personId_idx_e5e06b80\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"personDocument_personId_idx_e5e06b80\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"personDocument_personId_idx_e5e06b80\"",
+        "sql": "CREATE INDEX \"personDocument_personId_idx_e5e06b80\" ON \"public\".\"personDocument\" (\"personId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"personDocument_personId_idx_e5e06b80\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"personDocument_personId_idx_e5e06b80\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.scan.scan_createdAt_idx_9575dbd7",
+    "label": "Create index \"scan_createdAt_idx_9575dbd7\" on \"scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "scan_createdAt_idx_9575dbd7",
+        "table": "scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"scan_createdAt_idx_9575dbd7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"scan_createdAt_idx_9575dbd7\"",
+        "sql": "CREATE INDEX \"scan_createdAt_idx_9575dbd7\" ON \"public\".\"scan\" (\"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"scan_createdAt_idx_9575dbd7\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.scan.scan_personDocumentId_idx_4efa53d0",
+    "label": "Create index \"scan_personDocumentId_idx_4efa53d0\" on \"scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "scan_personDocumentId_idx_4efa53d0",
+        "table": "scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"scan_personDocumentId_idx_4efa53d0\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan_personDocumentId_idx_4efa53d0\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"scan_personDocumentId_idx_4efa53d0\"",
+        "sql": "CREATE INDEX \"scan_personDocumentId_idx_4efa53d0\" ON \"public\".\"scan\" (\"personDocumentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"scan_personDocumentId_idx_4efa53d0\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan_personDocumentId_idx_4efa53d0\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.scan.scan_personId_idx_e5e06b80",
+    "label": "Create index \"scan_personId_idx_e5e06b80\" on \"scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "scan_personId_idx_e5e06b80",
+        "table": "scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"scan_personId_idx_e5e06b80\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan_personId_idx_e5e06b80\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"scan_personId_idx_e5e06b80\"",
+        "sql": "CREATE INDEX \"scan_personId_idx_e5e06b80\" ON \"public\".\"scan\" (\"personId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"scan_personId_idx_e5e06b80\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scan_personId_idx_e5e06b80\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.personDocument.personDocument_personId_fkey",
+    "label": "Add foreign key \"personDocument_personId_fkey\" on \"personDocument\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "personDocument_personId_fkey",
+        "table": "personDocument"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"personDocument_personId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "personDocument_personId_fkey",
+          "public",
+          "\"public\".\"personDocument\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"personDocument_personId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"personDocument\"\nADD CONSTRAINT \"personDocument_personId_fkey\"\nFOREIGN KEY (\"personId\")\nREFERENCES \"public\".\"person\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"personDocument_personId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "personDocument_personId_fkey",
+          "public",
+          "\"public\".\"personDocument\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.scan.scan_personId_fkey",
+    "label": "Add foreign key \"scan_personId_fkey\" on \"scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "scan_personId_fkey",
+        "table": "scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"scan_personId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "scan_personId_fkey",
+          "public",
+          "\"public\".\"scan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"scan_personId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"scan\"\nADD CONSTRAINT \"scan_personId_fkey\"\nFOREIGN KEY (\"personId\")\nREFERENCES \"public\".\"person\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"scan_personId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "scan_personId_fkey",
+          "public",
+          "\"public\".\"scan\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.scan.scan_personDocumentId_fkey",
+    "label": "Add foreign key \"scan_personDocumentId_fkey\" on \"scan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "scan_personDocumentId_fkey",
+        "table": "scan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"scan_personDocumentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "scan_personDocumentId_fkey",
+          "public",
+          "\"public\".\"scan\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"scan_personDocumentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"scan\"\nADD CONSTRAINT \"scan_personDocumentId_fkey\"\nFOREIGN KEY (\"personDocumentId\")\nREFERENCES \"public\".\"personDocument\" (\"id\")\nON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"scan_personDocumentId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "scan_personDocumentId_fkey",
+          "public",
+          "\"public\".\"scan\""
+        ]
+      }
+    ]
+  }
+]

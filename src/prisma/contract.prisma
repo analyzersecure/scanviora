@@ -1,0 +1,284 @@
+// use prisma-8
+
+model Person {
+  id String @id @default(cuid(2))
+
+  workspaceId String
+
+  firstName String
+  lastName  String
+
+  birthDate   Date?
+  sex         String?
+  nationality String?
+
+  createdAt temporal.createdAt()
+  updatedAt temporal.updatedAt()
+
+  documents PersonDocument[]
+  scans     Scan[]
+  contracts Contract[]
+
+  @@index([lastName, firstName])
+  @@index([birthDate])
+}
+
+model PersonDocument {
+  id String @id @default(cuid(2))
+
+  workspaceId String
+
+  personId String
+
+  person Person @relation(
+    fields: [personId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  documentType   String
+  documentNumber String
+
+  issuingCountry String?
+  issueDate      Date?
+  validUntil     Date?
+
+  mrz String?
+
+  createdAt temporal.createdAt()
+  updatedAt temporal.updatedAt()
+
+  scans Scan[]
+
+  @@unique([
+    workspaceId,
+    documentType,
+    documentNumber,
+    issuingCountry
+  ])
+
+  @@index([personId])
+  @@index([documentNumber])
+  deletedAt TimestamptzString?
+
+}
+
+model Scan {
+  id String @id @default(cuid(2))
+
+  workspaceId String
+
+  personId String
+
+  person Person @relation(
+    fields: [personId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  personDocumentId String?
+
+  personDocument PersonDocument? @relation(
+    fields: [personDocumentId],
+    references: [id],
+    onDelete: SetNull
+  )
+
+  contracts Contract[]
+
+  originalFileName String
+  mimeType         String?
+  filePath         String?
+
+  rawOcrText    String?
+  ocrConfidence Float?
+
+  extractedData Json?
+
+  ocrProvider String?
+
+  createdAt temporal.createdAt()
+
+  @@index([personId])
+  @@index([personDocumentId])
+  @@index([createdAt])
+  deletedAt TimestamptzString?
+
+}
+
+model Contract {
+  id String @id @default(cuid(2))
+
+  workspaceId String
+
+  personId String
+
+  person Person @relation(
+    fields: [personId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  scanId String?
+
+  scan Scan? @relation(
+    fields: [scanId],
+    references: [id],
+    onDelete: SetNull
+  )
+
+  contractType String
+
+  status String @default("draft")
+
+  templateCode    String?
+  templateVersion String?
+
+  data Json?
+
+  outputFilePath String?
+
+  createdAt temporal.createdAt()
+  updatedAt temporal.updatedAt()
+
+  @@index([personId])
+  @@index([scanId])
+  @@index([contractType])
+  @@index([createdAt])
+}
+
+model ScanvioraBatch {
+  id             Uuid             @id
+  workspaceId    String
+  createdBy      String
+  idempotencyKey String
+  status         String           @default("queued")
+  totalFiles     Int              @default(0)
+  createdAt      TimestamptzString
+  updatedAt      TimestamptzString
+  cancelledAt    TimestamptzString?
+
+  @@unique([workspaceId, idempotencyKey])
+  @@index([workspaceId, createdAt], map: "scanviora_batch_workspace_created_idx")
+  @@map("scanviora_batch")
+}
+
+model ScanvioraBatchItem {
+  id                Uuid              @id
+  batchId           Uuid
+  workspaceId       String
+  originalName      String
+  mimeType          String
+  sizeBytes         BigInt
+  sha256            String
+  status            String            @default("queued")
+  progress          Int               @default(0)
+  attempts          Int               @default(0)
+  maxAttempts       Int               @default(3)
+  nextAttemptAt     TimestamptzString
+  startedAt         TimestamptzString?
+  finishedAt        TimestamptzString?
+  lockToken         Uuid?
+  documentType      String?
+  recognition       Json?
+  review            Json?
+  matchCandidates   Json              @default("[]")
+  selectedPersonId  String?
+  groupId           Uuid?
+  duplicateOfItemId Uuid?
+  errorCode         String?
+  errorMessage      String?
+  personId          String?
+  personDocumentId  String?
+  scanId            String?
+  sourceDeletedAt   TimestamptzString?
+  createdAt         TimestamptzString
+  updatedAt         TimestamptzString
+
+  @@unique([batchId, sha256])
+  @@index([workspaceId, status, nextAttemptAt], map: "scanviora_batch_item_workspace_status_idx")
+  @@index([batchId, createdAt], map: "scanviora_batch_item_batch_idx")
+  @@map("scanviora_batch_item")
+}
+
+model ScanvioraBatchGroup {
+  id          Uuid              @id
+  batchId     Uuid
+  workspaceId String
+  kind        String
+  personId    String?
+  firstName   String
+  lastName    String
+  birthDate   Date?
+  confirmed   Boolean           @default(false)
+  createdAt   TimestamptzString
+  updatedAt   TimestamptzString
+
+  @@unique([batchId, id])
+  @@index([workspaceId, batchId], map: "scanviora_batch_group_workspace_idx")
+  @@map("scanviora_batch_group")
+}
+
+model ScanvioraOcrCache {
+  workspaceId String
+  sha256      String
+  mimeType    String
+  documentType String
+  recognition Json
+  provider    String
+  model       String?
+  createdAt   TimestamptzString
+  expiresAt   TimestamptzString
+
+  @@id([workspaceId, sha256])
+  @@index([expiresAt], map: "scanviora_ocr_cache_expiry_idx")
+  @@map("scanviora_ocr_cache")
+}
+
+model ScanvioraImportedFile {
+  workspaceId String
+  sha256      String
+  scanId      String
+  personId    String
+  batchId     Uuid?
+  completedAt TimestamptzString
+
+  @@id([workspaceId, sha256])
+  @@map("scanviora_imported_file")
+}
+
+model ScanvioraGeminiDailyUsage {
+  day          Date
+  workspaceId  String
+  requests     Int    @default(0)
+  inputTokens  BigInt @default(0)
+  outputTokens BigInt @default(0)
+  totalTokens  BigInt @default(0)
+  updatedAt    TimestamptzString
+
+  @@id([day, workspaceId])
+  @@map("scanviora_gemini_daily_usage")
+}
+
+model ScanvioraBatchEvent {
+  id          BigInt             @id @default(autoincrement())
+  workspaceId String
+  batchId     Uuid
+  itemId      Uuid?
+  event       String
+  errorCode   String?
+  createdAt   TimestamptzString
+
+  @@index([workspaceId, createdAt], map: "scanviora_batch_event_workspace_idx")
+  @@map("scanviora_batch_event")
+}
+
+model ScanvioraPersonTrash {
+  personId    String
+  workspaceId String
+  deletedAt   TimestamptzString
+
+  @@id([personId, workspaceId])
+  @@index([workspaceId, deletedAt], map: "scanviora_person_trash_workspace_idx")
+  @@map("scanviora_person_trash")
+}

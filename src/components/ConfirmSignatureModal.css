@@ -1,0 +1,133 @@
+.sig-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 10, 24, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.sig-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #162846 0%, #12213a 100%);
+  border: 1px solid rgba(124, 156, 219, 0.35);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  padding: 28px;
+  color: #f2f6ff;
+  animation: sigModalIn 0.18s ease-out;
+}
+
+@keyframes sigModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sig-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(124, 156, 219, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce8ff;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sig-modal-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sig-modal-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #5f83ff 0%, #4b6fe6 100%);
+  box-shadow: 0 12px 30px rgba(86, 121, 255, 0.3);
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.sig-modal-content h3 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.sig-modal-content p {
+  margin: 0;
+  color: #b9c8e6;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sig-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.sig-btn {
+  min-height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(124, 156, 219, 0.35);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sig-btn-primary {
+  background: linear-gradient(180deg, #6687ff 0%, #5578f5 100%);
+  color: white;
+  box-shadow: 0 10px 24px rgba(91, 126, 255, 0.28);
+}
+
+.sig-btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.sig-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce8ff;
+}
+
+.sig-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 560px) {
+  .sig-modal {
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .sig-modal-content h3 {
+    font-size: 24px;
+  }
+
+  .sig-modal-actions {
+    grid-template-columns: 1fr;
+  }
+}

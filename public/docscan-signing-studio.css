@@ -1,0 +1,70 @@
+/* Scanviora AI — independent remote signing panel in Contract Studio */
+#dsSigningPanel{border:1px solid #455c84;border-radius:16px;background:linear-gradient(135deg,#1a2d4b,#142138);padding:16px;margin:16px 0;color:#e9f0ff}
+#dsSigningPanel .ds-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800}
+#dsSigningPanel .ds-help{color:#a7bddf;font-size:11px;line-height:1.6;margin:8px 0}
+#dsSigningPanel .ds-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0}
+#dsSigningPanel button{border-radius:10px;border:1px solid #5778b0;background:#29446f;color:#ecf2ff;min-height:42px;padding:9px;font-weight:700;font-size:11px;cursor:pointer}
+#dsSigningPanel button.ds-primary{background:#5479ed;border-color:#789bf8;color:white}
+#dsSigningPanel button.ds-wide{grid-column:1/-1}
+#dsSigningPanel .ds-list{display:flex;flex-direction:column;gap:8px;margin-top:15px;max-height:220px;overflow:auto}
+#dsSigningPanel .ds-record{background:#10203a;border:1px solid #334f78;padding:9px;border-radius:9px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+#dsSigningPanel .ds-record strong{font-size:11px;display:block;word-break:break-word}#dsSigningPanel .ds-record small{font-size:10px;color:#adbfdb;display:block}
+#dsSigningPanel .ds-record button{min-height:30px;flex-shrink:0}
+#dsSigningPanel .ds-status{font-size:11px;margin:9px 0;color:#b9cafa;white-space:pre-wrap;overflow-wrap:anywhere}
+.ds-sign-backdrop{position:fixed;z-index:200;inset:0;background:#020714cf;backdrop-filter:blur(8px);display:grid;place-items:center;padding:12px}
+.ds-sign-modal{border:1px solid #506895;border-radius:20px;background:#16253e;color:#eaf2ff;padding:24px;width:min(520px,100%);max-height:95vh;overflow:auto;box-shadow:0 25px 90px #000a}
+.ds-sign-modal h2{margin:0 0 12px;font-size:21px}.ds-sign-modal p{color:#b8c9e7;font-size:12px;line-height:1.6}
+.ds-sign-modal label{display:block;color:#dce8ff;font-weight:600;font-size:12px;margin:13px 0 5px}
+.ds-sign-modal input,.ds-sign-modal select{width:100%;background:#09162a;color:white;border:1px solid #4d6590;border-radius:10px;padding:12px;min-height:43px}
+.ds-sign-modal .ds-inline{display:flex;align-items:center;gap:9px}.ds-sign-modal .ds-inline input{width:17px;height:17px;min-height:0}
+.ds-sign-modal .ds-inline label{margin:0;line-height:1.5}
+.ds-sign-modal .ds-buttons{display:flex;gap:9px;margin-top:18px}.ds-sign-modal button{border:1px solid #506795;border-radius:10px;padding:11px;background:#263e65;color:#eff4ff;cursor:pointer;font-weight:650;flex:1}
+.ds-sign-modal button.ds-primary{background:#5479ed;border-color:#6388f1}.ds-sign-modal button:disabled{opacity:.4}
+.ds-sign-modal .ds-result{margin-top:12px;padding:10px;background:#0c1c32;border-radius:8px;overflow-wrap:anywhere;font-size:12px}
+.ds-sign-modal .ds-result a{color:#a6beff}.ds-sign-modal .ds-error{color:#ffb1a3;font-size:12px}
+[hidden]{display:none!important}
+
+/* Remote Signing V4 — binding, validation, signed PDF */
+#dsSigningPanel .ds-selected-person{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #38557f;border-radius:10px;background:#10233e;margin:11px 0}
+#dsSigningPanel .ds-selected-person span{font-size:11px;color:#cbd9f6;overflow-wrap:anywhere}
+#dsSigningPanel .ds-selected-person button{min-height:34px;flex-shrink:0;background:#4568b7}
+#dsSigningPanel .ds-record-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.ds-sign-modal .ds-person-results{margin-top:12px;max-height:340px;overflow:auto;display:grid;gap:7px}
+.ds-sign-modal button.ds-person-choice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;gap:4px;background:#1f3759;border:1px solid #42628d}
+.ds-sign-modal button.ds-person-choice small{color:#a9c4ed}
+.ds-sign-modal button.ds-person-choice:disabled{opacity:.36;cursor:not-allowed}
+.ds-sign-modal .ds-missing-list{display:grid;gap:7px;max-height:310px;overflow:auto}
+.ds-sign-modal .ds-missing-list button{width:100%;text-align:left;background:#2a3b57;border-color:#665d65;color:#ffe1ca}
+.viewer.ds-signed-display{position:relative;overflow-y:auto!important}
+.viewer.ds-signed-display > :not(.ds-final-preview){display:none!important}
+.viewer .ds-final-preview{display:flex;flex-direction:column;gap:12px;max-width:100%;min-height:82vh;background:#101e32;border:1px solid #455d80;padding:13px;border-radius:12px}
+.viewer .ds-final-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;color:#eff7ff;font:600 12px Arial,sans-serif}
+.viewer .ds-final-toolbar a,.viewer .ds-final-toolbar button{background:#355787;color:#fff;border:1px solid #6486bc;text-decoration:none;border-radius:8px;padding:10px;cursor:pointer;font:600 12px Arial,sans-serif}
+.viewer .ds-final-frame{width:100%;height:calc(100vh - 230px);min-height:590px;border:0;background:white;border-radius:6px}
+@media(max-width:700px){.viewer .ds-final-frame{height:75vh;min-height:400px}}
+
+/* V6: one draft, signatures in original editor, no PDF container */
+#dsSigningPanel .ds-list,#dsSigningPanel .ds-record,.viewer .ds-final-preview{display:none!important}
+.viewer.ds-signed-display > :not(.ds-final-preview){display:initial!important}
+#dsSigningPanel .ds-actions{grid-template-columns:1fr 1fr}
+#dsSigningPanel .ds-sign-progress{padding:9px;border:1px solid #4e6486;background:#12223c;border-radius:9px;color:#bbd0f2;font-size:11px;line-height:1.5}
+#dsSigningPanel .ds-sign-progress.ds-complete{background:#10342f;border-color:#3c9573;color:#a7f5d3}
+#dsSigningPanel .ds-new-revision{width:100%;min-height:31px!important;margin-top:7px;background:transparent!important;border:1px dashed #566e95!important;color:#adc5ff!important}
+.docstack .signatures .sig-space{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.docstack .signatures img.ds-inline-ink{display:block;max-width:95%;max-height:46px;width:auto;height:auto;object-fit:contain;margin:auto;background:transparent}
+
+/* V7: compact status refresh (no PDF lists) */
+#dsSigningPanel .ds-small-refresh{width:100%;min-height:32px;margin-top:7px;padding:6px 10px;border:1px solid #46648c;background:#162b49;color:#bbd0ff;border-radius:8px;font-size:11px;text-align:center;cursor:pointer}
+#dsSigningPanel .ds-small-refresh:hover{background:#25466e;color:#fff}
+
+/* V9 compact, readable link card without exposing long bearer tokens */
+.ds-sign-modal .ds-friendly-link{border:1px solid #5277b6;border-radius:12px;padding:12px;margin:12px 0;background:#0d2341;overflow:hidden}
+.ds-friendly-link-top{display:flex;gap:10px;align-items:center;overflow:hidden}
+.ds-friendly-link-top>span{font-size:22px}
+.ds-friendly-link-top strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.ds-friendly-link-top small{display:block;color:#b3c6e7;font-size:10px;margin-top:3px;overflow-wrap:anywhere}
+.ds-sign-modal .ds-friendly-actions{display:flex;gap:8px;margin-top:12px}
+.ds-sign-modal .ds-friendly-actions button,.ds-sign-modal .ds-friendly-actions a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 10px;border-radius:9px;border:1px solid #6a8dd2;background:#2a4673;color:#fff;font:600 12px Arial;text-decoration:none;flex:1;text-align:center;cursor:pointer}
+.ds-sign-modal .ds-friendly-actions button.ds-primary{background:#4d73e7}
+.ds-sign-modal p.ds-friendly-hint{color:#a5bada;font-size:11px;margin:9px 0 0}
+.ds-sign-modal .ds-link-close{width:100%;margin-top:10px}

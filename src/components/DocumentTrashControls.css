@@ -1,0 +1,19 @@
+.dtrash-panel{margin:16px 0;border:1px solid #355171;border-radius:12px;padding:12px;color:#c6d6ef;background:#112238}
+.dtrash-panel button,.dtrash-danger{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #47658c;background:#203957;color:#e5efff;border-radius:9px;cursor:pointer}
+.dtrash-panel button:hover,.dtrash-danger:hover{background:#2c496a}
+.dtrash-inline{display:inline-flex;flex-direction:column;align-items:start;gap:4px}
+.dtrash-danger{background:#4a2334!important;border-color:#985069!important;color:#ffe9e9!important}
+.dtrash-inline small,.dtrash-error{color:#ffb5b5}.dtrash-content{margin-top:12px}.dtrash-item{display:flex;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid #355171;padding:12px 0;flex-wrap:wrap}
+.dtrash-modal-backdrop{position:fixed;inset:0;z-index:2147483000;background:rgba(4,10,22,.78);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)}
+.dtrash-modal{position:relative;width:min(100%,440px);border:1px solid #446184;border-radius:16px;padding:28px;background:#17263c;color:#f1f6ff;box-shadow:0 18px 80px #000b}
+.dtrash-modal h3{margin:12px 0 10px;font-size:20px;font-weight:700}
+.dtrash-modal p{font-size:14px;line-height:1.6;color:#bed0e8;margin:0 0 20px}
+.dtrash-modal-icon{display:inline-flex;align-items:center;justify-content:center;padding:12px;background:#48293b;color:#ffc7d0;border:1px solid #86526a;border-radius:12px}
+.dtrash-modal-close{position:absolute;right:14px;top:14px;border:0!important;background:transparent!important;color:#b7c9e0!important;cursor:pointer}
+.dtrash-modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.dtrash-modal-actions button{border-radius:9px;padding:10px 18px;font-weight:600;cursor:pointer}
+.dtrash-modal .dtrash-cancel{background:#243b59;color:#e5efff;border:1px solid #456183}
+.dtrash-modal .dtrash-confirm{background:#aa304d;color:#fff;border:1px solid #da6580}
+.dtrash-modal .dtrash-confirm:hover{background:#c53a5b}
+.dtrash-modal button:focus-visible{outline:3px solid #94b8ff;outline-offset:2px}
+.dtrash-modal button:disabled{opacity:.55;cursor:not-allowed}

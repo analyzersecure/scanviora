@@ -1,0 +1,100 @@
+/* Scanviora AI · Person Dossier V1 · additive styles, existing PersonDetails.css preserved */
+.person-dossier{max-width:1440px!important}
+.dossier-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.dossier-topline .person-back{margin:0}
+.dossier-top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.dossier-mini-action,.dossier-link-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:9px 14px;border:1px solid #405676;background:#1c2b42;color:#dce7ff;font-size:12px;font-weight:700;text-decoration:none;border-radius:11px;cursor:pointer;transition:.18s ease}
+.dossier-mini-action:hover,.dossier-link-button:hover{background:#2a4163;color:white;border-color:#6b8feb}
+.dossier-mini-primary{background:#526fee;border-color:#7190fc;color:white;box-shadow:0 5px 20px #527aff24}
+.dossier-hero{gap:18px;align-items:center}
+.dossier-person-info{min-width:0;flex:1}
+.dossier-person-info h1{overflow-wrap:anywhere}
+.dossier-tabs{position:sticky;top:0;z-index:21;display:flex;align-items:center;gap:8px;padding:11px;margin:18px 0 20px;overflow-x:auto;border:1px solid #30425d;border-radius:16px;background:rgba(13,23,39,.96);backdrop-filter:blur(10px);box-shadow:0 13px 29px #03081236;scrollbar-width:thin}
+.dossier-tab{border:1px solid transparent;background:transparent;border-radius:11px;padding:12px 15px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#aebfdb;font-size:13px;font-weight:650;cursor:pointer;transition:background .2s,color .2s,border .2s}
+.dossier-tab:hover{background:#1e304b;color:white}
+.dossier-tab.active{background:#27426d;color:#f5f8ff;border-color:#678de0;box-shadow:0 6px 19px #101b2a5b}
+.dossier-tab span{padding:2px 7px;border-radius:7px;background:#ffffff18;color:#c9dafb;font-size:11px}
+.dossier-intro-row,.dossier-section-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.dossier-intro-row h2,.dossier-section-heading h2{margin:0;font-size:22px;color:#f3f6ff}
+.dossier-intro-row p,.dossier-section-heading p{margin:6px 0 0;font-size:12px;line-height:1.5;color:#a7b7d2}
+.dossier-section-heading strong{font-size:17px;color:#ecf3ff}
+.dossier-section-heading small{display:block;color:#9fafc9;font-size:11px;margin-top:5px}
+.dossier-link-button{background:#1e3353}
+.dossier-panel{padding:23px;border:1px solid #314561;border-radius:18px;background:#18263b;box-shadow:0 8px 30px #0002}
+.dossier-count{padding:7px 12px;background:#293f61;border:1px solid #425f8c;color:#d3e2ff;border-radius:999px;font-size:12px;white-space:nowrap}
+.dossier-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:13px;background:#101e31;border:1px solid #2b425f;border-radius:13px;margin:13px 0 20px}
+.dossier-toolbar label{display:flex;flex-direction:column;gap:6px;min-width:155px;flex:0 1 auto;font-size:11px;color:#a4b8d7}
+.dossier-toolbar label span{white-space:nowrap}
+.dossier-toolbar input,.dossier-toolbar select{outline:none;border:1px solid #425b80;border-radius:9px;background:#1a2d49;min-height:41px;padding:9px 11px;color:#e7effe;font-size:12px;max-width:100%;color-scheme:dark}
+.dossier-toolbar input:focus,.dossier-toolbar select:focus{border-color:#7fa4fa;box-shadow:0 0 0 2px #668df32b}
+.dossier-toolbar label.dossier-search{position:relative;flex:1 1 240px;min-width:180px}
+.dossier-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none;color:#8fa9d7}
+.dossier-search input{padding-left:38px;width:100%}
+.dossier-doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:13px}
+.dossier-doc-card{min-width:0;border:1px solid #344d6b;background:linear-gradient(160deg,#23344d,#1d2e45);border-radius:15px;padding:17px;display:flex;flex-direction:column;min-height:235px}
+.dossier-doc-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dossier-category{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:7px;background:#33547e;color:#bcdcff;font-size:11px;font-weight:800;max-width:100%}
+.dossier-category-visa{background:#373e78;color:#d2d2ff}.dossier-category-passport{background:#244f79;color:#b7e0ff}.dossier-category-residence{background:#285756;color:#b0f1e4}.dossier-category-registration{background:#59435c;color:#ffcdec}.dossier-category-identity{background:#5a4c32;color:#f6deb3}.dossier-category-other{background:#37475c;color:#d3ddec}
+.dossier-expired{color:#ffaaa6;font-size:10px;font-weight:800}
+.dossier-doc-card h3{font-size:19px;color:#f2f6ff;margin:16px 0 5px;word-break:break-all}
+.dossier-doc-raw{font-size:12px;color:#aebbd0;margin:0 0 15px;word-break:break-word}
+.dossier-doc-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px 9px;margin-bottom:16px}
+.dossier-doc-meta span{font-size:11px;color:#92a6c7;line-height:1.4}.dossier-doc-meta b{display:block;color:#e4ebf8;font-size:12px;margin-top:4px;font-weight:650}
+.dossier-doc-actions{border-top:1px solid #42536e;padding-top:13px;margin-top:auto}
+.dossier-doc-actions button,.dossier-scan-tile-content button,.dossier-section-heading button,.dossier-more button{border:0;background:none;color:#a5c4ff;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:750;padding:5px 0}
+.dossier-doc-actions button:hover,.dossier-scan-tile-content button:hover{color:white}
+.dossier-doc-actions span{color:#8c9fbf;font-size:11px}
+.dossier-scan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.dossier-scan-tile{border:1px solid #375171;background:#20324b;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.dossier-scan-preview-btn{height:170px;display:block;background:#101a2b;cursor:pointer;border:0;padding:0;width:100%;overflow:hidden}
+.dossier-scan-preview-btn img{width:100%;height:100%;object-fit:contain;transition:transform .22s}.dossier-scan-preview-btn:hover img{transform:scale(1.04)}
+.dossier-placeholder{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#667e9b;font-size:11px}
+.dossier-scan-tile-content{padding:13px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
+.dossier-scan-tile-content h3{font-size:12px;color:#e9f1ff;margin:0;width:100%;overflow-wrap:anywhere;line-height:1.5}
+.dossier-scan-tile-content small{display:flex;gap:5px;align-items:center;color:#adbfda;font-size:11px}
+.dossier-scan-tile-content button{margin-top:auto}
+.dossier-more{text-align:center;margin:20px auto 0}.dossier-more button{border:1px solid #4d70a7;background:#2b446a;border-radius:10px;padding:12px 18px;color:#dbe9ff}
+.dossier-list-footer{text-align:center;font-size:11px;color:#8398b9;margin:13px 0 0}
+.dossier-empty{border:1px dashed #476181;border-radius:13px;background:#16263b;padding:35px;color:#9ab0cf;text-align:center}
+.dossier-overview-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:17px;margin:18px 0}
+.dossier-overview-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dossier-overview-chips button{display:flex;align-items:center;gap:7px;border:1px solid #365173;border-radius:999px;background:#1e3553;color:#d0e1fc;font-size:12px;padding:8px 12px;cursor:pointer}
+.dossier-overview-chips button:hover{border-color:#769dec;background:#2b466e}
+.dossier-overview-chips b{background:#567bd449;border-radius:999px;padding:3px 7px;font-size:10px}
+.dossier-overview-recent{border:1px solid #304969;background:#16253b;border-radius:15px;padding:17px}
+.dossier-recent-item{width:100%;display:flex;align-items:center;gap:11px;border:0;border-top:1px solid #31415a;background:none;text-align:left;padding:13px 7px;color:#d8e6fb;cursor:pointer}
+.dossier-recent-item:hover{background:#243852}.dossier-recent-item span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.dossier-recent-item small{color:#93a6c5;white-space:nowrap}
+.dossier-signature-empty{display:flex;gap:15px;align-items:flex-start;padding:20px;background:linear-gradient(130deg,#1c3454,#18263d);border:1px dashed #56759e;border-radius:14px;color:#86adf3}
+.dossier-signature-empty h3{margin:0 0 7px;color:#e4edff;font-size:16px}.dossier-signature-empty p{margin:0;max-width:640px;color:#b1c3db;font-size:12px;line-height:1.7}
+.dossier-legacy{margin-top:22px}.dossier-legacy>button{width:100%;display:flex;align-items:center;gap:11px;background:#1b2c44;border:1px solid #385273;border-radius:12px;padding:14px;color:#dce8f9;cursor:pointer;text-align:left;font-size:12px}.dossier-legacy>button span:first-of-type{flex:1;font-weight:700}.dossier-legacy>button b{background:#2e4160;padding:3px 8px;border-radius:7px}
+.dossier-legacy-list{margin-top:10px;max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:6px}.dossier-legacy-row{display:flex;align-items:center;gap:10px;border:1px solid #344965;background:#21334c;color:#d9e8fb;padding:11px 13px;text-decoration:none;border-radius:10px}.dossier-legacy-row:hover{border-color:#7195db}.dossier-legacy-row span{min-width:0;flex:1}.dossier-legacy-row b{display:block;font-size:12px;overflow-wrap:anywhere}.dossier-legacy-row small{display:block;font-size:11px;margin-top:4px;color:#a4b4d1}
+@media(max-width:760px){.dossier-panel{padding:14px}.dossier-hero{align-items:flex-start}.dossier-tabs{margin:10px 0 14px;padding:7px}.dossier-tab{font-size:12px;padding:11px 12px}.dossier-toolbar{padding:9px}.dossier-toolbar label{flex:1 1 145px}.dossier-toolbar label.dossier-search{flex:1 1 100%}.dossier-doc-grid,.dossier-scan-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
+@media(max-width:460px){.dossier-topline{align-items:flex-start}.dossier-top-actions{width:100%}.dossier-mini-action{flex:1}.dossier-doc-meta{grid-template-columns:1fr 1fr}.dossier-recent-item small{display:none}}
+
+/* Legacy Contract Trash V1 — standalone deletion with confirmation */
+.dossier-contract-record{display:flex;gap:8px;align-items:stretch;min-width:0}
+.dossier-contract-record>.dossier-legacy-row{flex:1;min-width:0}
+.dossier-contract-delete{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #83525c;border-radius:10px;background:#402832;color:#ffb9bf;padding:10px 13px;font-weight:650;cursor:pointer}
+.dossier-contract-delete:hover:not(:disabled){border-color:#ed8492;background:#56303b}
+.dossier-contract-delete:disabled{opacity:.35;cursor:not-allowed}
+.dossier-contract-trash-actions{margin-top:15px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.dossier-contract-trash-actions button,.dossier-contract-trash-item button{display:flex;align-items:center;gap:8px;border:1px solid #53719c;border-radius:10px;background:#273c5c;color:#d8e6ff;font-size:12px;padding:9px 14px;cursor:pointer}
+.dossier-contract-trash-actions small,.dossier-contract-trash-item small{color:#b0c2df;font-size:11px}
+.dossier-contract-trash-list{margin-top:14px;display:flex;flex-direction:column;gap:7px;max-height:270px;overflow:auto}
+.dossier-contract-trash-item{background:#1d3049;border:1px solid #3d5477;padding:12px;border-radius:11px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.dossier-contract-trash-item strong{display:block;font-size:12px;word-break:break-all}
+.dossier-contract-trash-item small{display:block;margin-top:5px}
+.dossier-contract-trash-item button:disabled{opacity:.5;cursor:not-allowed}
+.dossier-contract-error{color:#ffc4cb;background:#492630;border:1px solid #a24e59;padding:9px 12px;border-radius:10px;font-size:12px}
+.dossier-contract-confirm-backdrop{position:fixed;z-index:400;inset:0;background:#020716c9;display:grid;place-items:center;padding:16px;backdrop-filter:blur(7px)}
+.dossier-contract-confirm{width:min(500px,100%);padding:25px;border:1px solid #456388;background:#172940;color:#ebf2ff;border-radius:19px;box-shadow:0 25px 75px #0009}
+.dossier-contract-confirm-title{display:flex;align-items:center;gap:12px;color:#ffbec6}.dossier-contract-confirm h3{margin:0;font-size:20px}
+.dossier-contract-confirm p{font-size:13px;line-height:1.6;color:#becde4}.dossier-contract-confirm label{display:block;font-size:12px;color:#dce7fa;margin:15px 0 8px}
+.dossier-contract-confirm input{width:100%;box-sizing:border-box;padding:13px;background:#101d32;border:1px solid #5e7499;border-radius:10px;color:white;font-size:14px}
+.dossier-contract-confirm input:focus-visible{outline:2px solid #83aaff}
+.dossier-contract-confirm-actions{margin-top:18px;display:flex;justify-content:flex-end;gap:9px}
+.dossier-contract-confirm-actions button{cursor:pointer;border-radius:10px;padding:12px 16px;border:1px solid #59739a;background:#233853;color:#e6f0ff;font-weight:650}
+.dossier-contract-confirm-actions button.danger{border-color:#bf636f;background:#a63749;color:white}
+.dossier-contract-confirm-actions button.restore{border-color:#5dad94;background:#216d58;color:white}
+.dossier-contract-confirm-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:620px){.dossier-contract-record{flex-direction:column}.dossier-contract-trash-item{align-items:flex-start;flex-direction:column}}

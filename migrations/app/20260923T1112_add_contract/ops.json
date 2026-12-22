@@ -1,0 +1,281 @@
+[
+  {
+    "id": "table.contract",
+    "label": "Create table \"contract\"",
+    "summary": "Creates table \"contract\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "contract"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"contract\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"contract\"",
+        "sql": "CREATE TABLE \"public\".\"contract\" (\n  \"contractType\" text NOT NULL,\n  \"createdAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"data\" json,\n  \"id\" text NOT NULL,\n  \"outputFilePath\" text,\n  \"personId\" text NOT NULL,\n  \"scanId\" text,\n  \"status\" text DEFAULT 'draft' NOT NULL,\n  \"templateCode\" text,\n  \"templateVersion\" text,\n  \"updatedAt\" timestamptz NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"contract\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.contract.contract_contractType_idx_7af72bd3",
+    "label": "Create index \"contract_contractType_idx_7af72bd3\" on \"contract\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "contract_contractType_idx_7af72bd3",
+        "table": "contract"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"contract_contractType_idx_7af72bd3\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_contractType_idx_7af72bd3\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"contract_contractType_idx_7af72bd3\"",
+        "sql": "CREATE INDEX \"contract_contractType_idx_7af72bd3\" ON \"public\".\"contract\" (\"contractType\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"contract_contractType_idx_7af72bd3\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_contractType_idx_7af72bd3\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.contract.contract_createdAt_idx_9575dbd7",
+    "label": "Create index \"contract_createdAt_idx_9575dbd7\" on \"contract\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "contract_createdAt_idx_9575dbd7",
+        "table": "contract"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"contract_createdAt_idx_9575dbd7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"contract_createdAt_idx_9575dbd7\"",
+        "sql": "CREATE INDEX \"contract_createdAt_idx_9575dbd7\" ON \"public\".\"contract\" (\"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"contract_createdAt_idx_9575dbd7\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_createdAt_idx_9575dbd7\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.contract.contract_personId_idx_e5e06b80",
+    "label": "Create index \"contract_personId_idx_e5e06b80\" on \"contract\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "contract_personId_idx_e5e06b80",
+        "table": "contract"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"contract_personId_idx_e5e06b80\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_personId_idx_e5e06b80\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"contract_personId_idx_e5e06b80\"",
+        "sql": "CREATE INDEX \"contract_personId_idx_e5e06b80\" ON \"public\".\"contract\" (\"personId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"contract_personId_idx_e5e06b80\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_personId_idx_e5e06b80\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.contract.contract_scanId_idx_7c201901",
+    "label": "Create index \"contract_scanId_idx_7c201901\" on \"contract\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "contract_scanId_idx_7c201901",
+        "table": "contract"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"contract_scanId_idx_7c201901\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_scanId_idx_7c201901\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"contract_scanId_idx_7c201901\"",
+        "sql": "CREATE INDEX \"contract_scanId_idx_7c201901\" ON \"public\".\"contract\" (\"scanId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"contract_scanId_idx_7c201901\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contract_scanId_idx_7c201901\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.contract.contract_personId_fkey",
+    "label": "Add foreign key \"contract_personId_fkey\" on \"contract\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "contract_personId_fkey",
+        "table": "contract"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"contract_personId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "contract_personId_fkey",
+          "public",
+          "\"public\".\"contract\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"contract_personId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"contract\"\nADD CONSTRAINT \"contract_personId_fkey\"\nFOREIGN KEY (\"personId\")\nREFERENCES \"public\".\"person\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"contract_personId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "contract_personId_fkey",
+          "public",
+          "\"public\".\"contract\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.contract.contract_scanId_fkey",
+    "label": "Add foreign key \"contract_scanId_fkey\" on \"contract\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "contract_scanId_fkey",
+        "table": "contract"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"contract_scanId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "contract_scanId_fkey",
+          "public",
+          "\"public\".\"contract\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"contract_scanId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"contract\"\nADD CONSTRAINT \"contract_scanId_fkey\"\nFOREIGN KEY (\"scanId\")\nREFERENCES \"public\".\"scan\" (\"id\")\nON DELETE SET NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"contract_scanId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "contract_scanId_fkey",
+          "public",
+          "\"public\".\"contract\""
+        ]
+      }
+    ]
+  }
+]

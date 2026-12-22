@@ -1,0 +1,694 @@
+/* Scanviora AI Dark Theme V1
+   Additive skin. Existing layout and business logic remain untouched.
+   Contract A4 paper, QR images and user-uploaded documents retain original colors.
+*/
+:root[data-docscan-theme="dark"] {
+  color-scheme: dark;
+  --ds-bg: #0d1422;
+  --ds-sidebar: #111a2b;
+  --ds-surface: #172234;
+  --ds-elevated: #1d2a40;
+  --ds-soft: #202e47;
+  --ds-line: #2e3e58;
+  --ds-text: #edf3ff;
+  --ds-muted: #a6b6cf;
+  --ds-subtle: #8799b7;
+  --ds-blue: #86a1ff;
+  --ds-focus: #7595ff;
+  --ds-green: #58d6ab;
+  /* Match the light theme's variable names when legacy pages use them. */
+  --bg: var(--ds-bg);
+  --background: var(--ds-bg);
+  --surface: var(--ds-surface);
+  --panel: var(--ds-surface);
+  --white: var(--ds-surface);
+  --text: var(--ds-text);
+  --text-primary: var(--ds-text);
+  --text-soft: var(--ds-muted);
+  --muted: var(--ds-subtle);
+  --border: var(--ds-line);
+  --line: var(--ds-line);
+  --blue: #7093fa;
+  --blue-dark: #5175e9;
+  --blue-soft: #26395c;
+  --green: #58d6ab;
+  --green-soft: #143b36;
+}
+:root[data-docscan-theme="dark"] body,
+:root[data-docscan-theme="dark"] #root,
+:root[data-docscan-theme="dark"] .app-shell,
+:root[data-docscan-theme="dark"] .main-content { background: var(--ds-bg) !important; color: var(--ds-text); }
+:root[data-docscan-theme="dark"] .sidebar {
+  background: var(--ds-sidebar) !important; border-right: 1px solid var(--ds-line) !important;
+  color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] .brand-copy :is(strong,span),
+:root[data-docscan-theme="dark"] .nav-copy strong,
+:root[data-docscan-theme="dark"] .system-status strong { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.nav-copy span,.system-status span,.brand-copy span) { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .nav-item { color: var(--ds-muted) !important; background: transparent !important; }
+:root[data-docscan-theme="dark"] .nav-item:hover { background: var(--ds-soft) !important; }
+:root[data-docscan-theme="dark"] .nav-item-active,
+:root[data-docscan-theme="dark"] .nav-item[aria-current="page"] { background: #25395d !important; color: var(--ds-blue) !important; }
+:root[data-docscan-theme="dark"] .nav-item-active .nav-copy strong,
+:root[data-docscan-theme="dark"] .nav-item[aria-current="page"] .nav-copy strong { color: #a4b9ff !important; }
+:root[data-docscan-theme="dark"] .system-status { background: var(--ds-surface) !important; border-color: var(--ds-line) !important; }
+
+/* Base typography, controls and focus for every workspace page. */
+:root[data-docscan-theme="dark"] :is(.workspace-home,.new-document-page,.review-page,.history-page,.contracts-page,
+.person-page,.counterparties-page,.cloud-page,.settings-page,.contract-preview-page,.person-result-page,
+.edit-saved-document-page,.page) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .main-content :is(h1,h2,h3,h4) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .main-content :is(p,small,label) { border-color: var(--ds-line); }
+:root[data-docscan-theme="dark"] .main-content :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]) {
+  background-color: var(--ds-sidebar) !important;
+  color: var(--ds-text) !important;
+  border-color: var(--ds-line) !important;
+  accent-color: #829fff;
+}
+:root[data-docscan-theme="dark"] .main-content :is(input,textarea)::placeholder { color: #8397b4 !important; }
+:root[data-docscan-theme="dark"] :is(button,a,input,select,textarea):focus-visible {
+  outline: 2px solid var(--ds-focus); outline-offset: 3px;
+}
+:root[data-docscan-theme="dark"] .main-content :is(p,small,.section-eyebrow,.settings-eyebrow,.cloud-context) { color: var(--ds-muted); }
+:root[data-docscan-theme="dark"] .main-content :is(.section-eyebrow,.settings-eyebrow,.cloud-overline,.cloud-section-kicker,.cloud-details-eyebrow) { color: var(--ds-blue) !important; }
+:root[data-docscan-theme="dark"] .main-content :is(.back-button,.person-back,.cloud-back-link,.settings-text-link) { color: #b2c4fa !important; }
+
+/* Shared white card surfaces across the entire flow. */
+:root[data-docscan-theme="dark"] :is(
+ .workspace-mode-card,.workspace-hint,.workspace-hint-icon,.workspace-flow span,
+ .document-type-card,.document-upload-section,.upload-zone,.document-preview-card,.selected-file-panel,
+ .review-document-panel,.review-form-panel,.review-empty-card,.review-recognition-status,.review-confirmation,
+ .history-counter,.history-search,.history-list,.history-empty,.history-person-group,.history-document-group,
+ .contracts-empty-card,.contract-card,.contract-person-chip,.contract-bottom-bar,
+ .counterparties-toolbar,.counterparties-list,.counterparty-card,.counterparties-empty,
+ .person-hero,.person-info-card,.person-document-card,.person-section,.person-scan-preview-card,.person-scan-preview,
+ .person-contract-card,.person-scan-meta,.person-empty,
+ .contract-preview-person,.preview-sidebar-card,
+ .settings-panel,.settings-mini-card,.settings-command,.settings-mobile-session__facts>div,
+ .settings-mobile-session__empty,.settings-storage-stats,.settings-hero,
+ .cloud-hero,.cloud-connection-card,.cloud-onboarding,.cloud-files-card,.cloud-details-card,
+ .cloud-file-row,.cloud-filter-strip,.cloud-search,.cloud-details-preview,.cloud-google-mark,
+ .mobile-source-card,.mobile-source-panel,.mobile-pair-status,
+ .selected-document-layout,.file-information,.raw-ocr-panel
+ ) { background: var(--ds-surface) !important; border-color: var(--ds-line) !important; box-shadow: none; }
+:root[data-docscan-theme="dark"] :is(
+ .workspace-mode-card:hover,.history-row:hover,.counterparty-card:hover,.cloud-file-row:hover,
+ .mobile-source-card:hover,.contract-card:hover
+ ) { background: var(--ds-elevated) !important; }
+:root[data-docscan-theme="dark"] :is(.document-type-card-selected,.mobile-source-card.active,
+ .contract-card-selected,.cloud-file-row-selected,.cloud-filter-active,.settings-language-option--selected) {
+  background: #253656 !important; border-color: #7393ff !important;
+}
+
+/* Homepage */
+:root[data-docscan-theme="dark"] :is(.workspace-hero-badge,.workspace-mode-label,.workspace-mode-icon,
+ .workspace-hint-icon,.workspace-archive-features span,.workspace-flow span) {
+ background-color: var(--ds-soft) !important; border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .workspace-mode-card::before { opacity: .18; }
+:root[data-docscan-theme="dark"] .workspace-mode-content :is(h2,p),
+:root[data-docscan-theme="dark"] .workspace-hint :is(strong,p) { color: var(--ds-text) !important; }
+
+/* New Document + Android handoff */
+:root[data-docscan-theme="dark"] :is(.document-type-icon,.new-document-title-icon,.upload-icon,
+ .selected-file-success,.file-types span,.mobile-source-card.active,.mobile-qr-container,
+ .review-status-icon,.review-empty-icon,.review-confirm-icon,.document-type-ready) {
+ background: var(--ds-soft) !important; border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .mobile-qr-container { color: var(--ds-text); }
+:root[data-docscan-theme="dark"] .mobile-qr-container img { background: white !important; padding: 7px; border-radius: 6px; }
+:root[data-docscan-theme="dark"] :is(.mobile-source-card,.document-type-card,.document-type-copy strong,
+ .mobile-source-panel,.selected-file-panel,.file-information strong,.document-type-heading h2) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.mobile-source-card small,.document-type-copy p,.mobile-source-panel p,
+ .selected-file-success span,.file-information span,.mobile-pair-status) { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .preview-toolbar,
+:root[data-docscan-theme="dark"] .review-panel-header { background: var(--ds-elevated) !important; border-color: var(--ds-line) !important; }
+:root[data-docscan-theme="dark"] :is(.document-preview,.review-preview) { background: #0a101c !important; }
+:root[data-docscan-theme="dark"] :is(.document-preview img,.review-preview img,.person-scan-preview-image,.person-scan-modal-image) {
+ filter: none !important; background: transparent !important;
+}
+:root[data-docscan-theme="dark"] :is(.review-field,.raw-ocr-text,.review-mrz,.review-form,
+ .review-confirmation,.review-form-header) { border-color: var(--ds-line) !important; }
+:root[data-docscan-theme="dark"] :is(.review-form-panel,.review-form,.review-field label,
+ .review-field-label,.review-field input,.review-field textarea) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.review-demo-note,.review-field-helper,.review-recognition-status small) { color: var(--ds-muted) !important; }
+
+/* People, History, saved scans, contracts */
+:root[data-docscan-theme="dark"] :is(.history-person-group,.history-document-group,.history-scan-row,
+ .history-row,.counterparty-card,.person-document-card,.person-contract-card,.contract-selection) {
+ border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] :is(.history-avatar,.counterparty-avatar,.person-avatar-large,
+ .history-empty-icon,.contracts-empty-icon,.contract-type-icon,.person-contract-icon,.person-scan-image-unavailable) {
+ background: var(--ds-soft) !important; color: #8ea9ff !important;
+}
+:root[data-docscan-theme="dark"] :is(.history-search input,.counterparties-search input,
+ .contracts-search input) { background: transparent !important; }
+:root[data-docscan-theme="dark"] :is(.history-person strong,.history-data strong,.history-counter strong,
+ .history-row strong,.counterparty-main strong,.person-info-item strong,.person-contract-heading,
+ .contract-card h3,.contract-person-chip strong) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.history-person span,.history-data span,.history-counter span,
+ .counterparty-main p,.person-id,.person-contract-created,.person-scan-meta,.history-date) {
+ color: var(--ds-muted) !important;
+}
+:root[data-docscan-theme="dark"] :is(.person-scan-preview-body,.person-scan-preview-details,
+ .history-document-header,.person-document-header,.contract-person-group) { background: var(--ds-surface) !important; }
+:root[data-docscan-theme="dark"] :is(.person-scan-preview-action,.contract-preview-person,
+ .contract-code,.contract-selection,.contract-cards) { border-color: var(--ds-line) !important; }
+
+/* Contracts list: additional V1B grouping classes. */
+:root[data-docscan-theme="dark"] :is([class^="contracts-person"],[class*=" contracts-person"],
+ [class^="contracts-group"],[class*=" contracts-group"],
+ [class^="contract-group"],[class*=" contract-group"],
+ [class^="contracts-filter"],[class*=" contracts-filter"],
+ [class^="contract-archive"],[class*=" contract-archive"]) {
+ border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] :is(.contracts-person-card,.contracts-group-card,
+ .contract-group-card,.contracts-archive-panel,.contracts-list-panel,.contracts-client-row,
+ .contracts-person-row,.contract-archive-panel) { background: var(--ds-surface) !important; }
+
+/* Grouped contract archive (Contracts V1B), recent history and saved document editor. */
+:root[data-docscan-theme="dark"] :is(
+  .saved-contracts-section,.saved-contracts-empty,.contract-client-header,
+  .contract-client-body,.contract-type-line,.contract-archive-filters,
+  .contract-filter-row,.contract-archive-search,.contract-client-list,
+  .contract-page-navigation,.history-person-card,
+  .saved-editor-identity,.saved-editor-preview,.saved-editor-fields,
+  .saved-editor-missing,.saved-editor-note,.saved-editor-locked,
+  .saved-editor-formgrid,.saved-editor-top,.person-scan-preview,
+  .person-scan-preview-body,.person-scan-preview-details
+) { background: var(--ds-surface) !important; border-color: var(--ds-line) !important; }
+:root[data-docscan-theme="dark"] :is(.contract-client-header,.history-person-card,.contract-type-line) {
+  color:var(--ds-text) !important; border-color:var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] :is(.contract-client-header:hover,.contract-type-line:hover,
+  .history-person-card:hover) { background:var(--ds-elevated) !important; }
+:root[data-docscan-theme="dark"] :is(.saved-contracts-empty,.saved-contracts-heading,
+  .contract-client-name,.saved-contract-main,.history-person-main,.saved-editor-head,
+  .saved-editor-fields,.person-info-card) { color:var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.saved-contract-refresh,.contract-mini-action,
+  .contract-archive-action,.saved-editor-cancel,.person-scan-preview-action) {
+  background:var(--ds-elevated) !important; border-color:var(--ds-line) !important;
+  color:var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] :is(.contract-client-avatar,.saved-contract-file,
+  .history-person-card .history-avatar,.saved-editor-preview) { border-color:var(--ds-line) !important; }
+:root[data-docscan-theme="dark"] :is(.saved-editor-error,.contract-save-error) {
+  background:#3b2724 !important; border-color:#805046 !important; color:#ffbdb5 !important;
+}
+
+/* Print preview: dark frame, but NEVER alter paper and PDF appearance. */
+:root[data-docscan-theme="dark"] :is(.document-canvas-wrapper,.document-canvas) {
+ background: #10192a !important; border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .document-paper,
+:root[data-docscan-theme="dark"] .document-paper * {
+ color-scheme: light;
+}
+:root[data-docscan-theme="dark"] .document-paper {
+ background: #fff !important; color: #171717 !important;
+ box-shadow: 0 24px 70px rgba(0,0,0,.32) !important;
+}
+:root[data-docscan-theme="dark"] .document-paper :is(h1,h2,h3,h4,strong) { color: #171717 !important; }
+:root[data-docscan-theme="dark"] .document-paper .paper-document-code { background: #f0f2f5 !important; }
+:root[data-docscan-theme="dark"] .document-paper .document-footer { color: #777 !important; }
+:root[data-docscan-theme="dark"] :is(.preview-sidebar-card,.preview-person-info,.preview-verification,.preview-action.secondary) {
+ background: var(--ds-surface) !important; border-color: var(--ds-line) !important;
+}
+
+/* Cloud Storage: fully dark browse UI, original thumbnails unchanged. */
+:root[data-docscan-theme="dark"] .cloud-page { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .cloud-hero {
+ background: linear-gradient(118deg,#1b2945,#18243a 56%,#25345c) !important;
+}
+:root[data-docscan-theme="dark"] .cloud-art-icon {
+ background: rgba(42,60,101,.85) !important; border-color: #4a5d8e !important;
+}
+:root[data-docscan-theme="dark"] .cloud-halo { background: rgba(110,134,227,.09) !important; }
+:root[data-docscan-theme="dark"] :is(.cloud-file-name-text strong,.cloud-connection-text strong,
+ .cloud-files-empty strong,.cloud-details-empty strong,.cloud-detail-meta strong,
+ .cloud-details-card h3) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.cloud-file-row,.cloud-table-header,.cloud-detail-divider,
+ .cloud-connection-card,.cloud-crumb-part,.cloud-search,.cloud-details-preview) { border-color: var(--ds-line) !important; }
+:root[data-docscan-theme="dark"] .cloud-detail-divider { background: var(--ds-line) !important; }
+:root[data-docscan-theme="dark"] :is(.cloud-file-icon,.cloud-feature-icon,.cloud-details-empty>div,
+ .cloud-onboarding-illustration) { background: var(--ds-soft) !important; }
+:root[data-docscan-theme="dark"] .cloud-secondary-button,
+:root[data-docscan-theme="dark"] .cloud-filter-strip { background: var(--ds-elevated) !important; border-color: var(--ds-line) !important; color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .cloud-filter { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .cloud-filter-active { color: #aec2ff !important; background: #2a416a !important; }
+:root[data-docscan-theme="dark"] .cloud-crumb-part button { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .cloud-crumb-part .cloud-crumb-current { color: var(--ds-blue) !important; }
+:root[data-docscan-theme="dark"] .cloud-open-link { color: white !important; }
+:root[data-docscan-theme="dark"] .cloud-inline-error,
+:root[data-docscan-theme="dark"] .ocr-error-message { background: #3b2724 !important; border-color: #805046 !important; color: #ffbdb5 !important; }
+
+/* Settings (including hard-coded style colors of V2/V3/V4). */
+:root[data-docscan-theme="dark"] .settings-page {
+ --sp-ink: var(--ds-text);
+ --sp-soft: var(--ds-muted);
+ --sp-line: var(--ds-line);
+ --sp-blue: #8da7ff;
+}
+:root[data-docscan-theme="dark"] .settings-hero {
+ background: linear-gradient(110deg,#1d2940,#1b2945 60%,#28365c) !important;
+}
+:root[data-docscan-theme="dark"] :is(.settings-feature__icon,.settings-mini-card__icon,
+ .settings-device-visual,.settings-cloud-icon,.settings-hero__art,
+ .settings-language-option__code,.settings-storage-stats,.settings-mobile-session__empty) {
+ background: var(--ds-soft) !important; color: #9db4ff !important;
+}
+:root[data-docscan-theme="dark"] :is(.settings-command code,.settings-storage-stats strong,
+ .settings-mobile-session__facts strong,.settings-mobile-session__empty strong,
+ .settings-language-option__name) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.settings-button--secondary,.settings-language-option,
+ .settings-button--danger,.settings-command button) {
+ background: var(--ds-elevated) !important; border-color: var(--ds-line) !important; color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] .settings-language-option--selected {
+ background: #2a416a !important; border-color: #88a4ff !important;
+}
+:root[data-docscan-theme="dark"] .settings-button--primary { color: white !important; background: #4b6edb !important; }
+:root[data-docscan-theme="dark"] :is(.settings-feature-row,.settings-info-line,.settings-note,
+ .settings-toolbar p,.settings-command small,.settings-language-note) { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .settings-muted-chip { background: var(--ds-soft) !important; color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .settings-pill--good { color: #71e2ba !important; background: #173e35 !important; }
+:root[data-docscan-theme="dark"] .settings-pill--warn { color: #f5cb87 !important; background: #40321f !important; }
+:root[data-docscan-theme="dark"] .settings-pill--muted,
+:root[data-docscan-theme="dark"] .settings-pill--load { color: #b5c2da !important; background: var(--ds-soft) !important; }
+
+/* Theme selector displayed inside Settings. */
+.settings-theme-options { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:12px; }
+.settings-theme-option { display:flex; position:relative; align-items:center; justify-content:flex-start; gap:12px;
+ font:inherit; font-size:13px; font-weight:750; text-align:left; padding:16px 18px; min-height:70px;
+ cursor:pointer; border-radius:14px; border:1px solid #dfe7f3; color:#304461; background:#f9fbfe;
+ transition:background .15s,border-color .15s,transform .15s; }
+.settings-theme-option:hover { transform:translateY(-1px); border-color:#93aafa; }
+.settings-theme-option--selected { border-color:#587af3; background:#edf3ff; }
+.settings-theme-option > svg:first-child { color:#6685e7; }
+.settings-theme-check { margin-left:auto; color:#5c7be7; }
+.settings-theme-note { margin:15px 0 0; font-size:12px; line-height:1.7; color:#7a8ba5; }
+:root[data-docscan-theme="dark"] .settings-theme-option { background:var(--ds-elevated); border-color:var(--ds-line); color:var(--ds-text); }
+:root[data-docscan-theme="dark"] .settings-theme-option:hover { border-color:#89a6ff; background:#253653; }
+:root[data-docscan-theme="dark"] .settings-theme-option--selected { background:#293f67; border-color:#88a3ff; }
+:root[data-docscan-theme="dark"] .settings-theme-note { color:var(--ds-muted); }
+
+/* PersonDetails dark contrast fix V1A.
+   The previous theme styled section wrappers but missed the inner metadata tiles,
+   which left white rectangles containing low-contrast values.
+   Scope these overrides to the actual person detail page so no other workflow changes.
+*/
+:root[data-docscan-theme="dark"] .person-page .person-scan-preview-header {
+  background: var(--ds-surface) !important;
+  border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .person-page .person-scan-preview-details > div,
+:root[data-docscan-theme="dark"] .person-page .person-info-item {
+  background: var(--ds-elevated) !important;
+  border: 1px solid var(--ds-line) !important;
+  color: var(--ds-text) !important;
+  box-shadow: none !important;
+}
+:root[data-docscan-theme="dark"] .person-page .person-scan-preview-details > div > span,
+:root[data-docscan-theme="dark"] .person-page .person-info-item > span {
+  color: #acbdd7 !important;
+}
+:root[data-docscan-theme="dark"] .person-page .person-scan-preview-details > div > strong,
+:root[data-docscan-theme="dark"] .person-page .person-info-item > strong {
+  color: #f0f5ff !important;
+  overflow-wrap: anywhere;
+}
+:root[data-docscan-theme="dark"] .person-page .person-scan-image-button {
+  background: #101827 !important;
+  border-color: var(--ds-line) !important;
+  color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] .person-page .person-scan-image-button .person-scan-preview-image {
+  filter: none !important;
+  /* Keep exact scan pixels; only the surrounding preview stage becomes dark. */
+}
+:root[data-docscan-theme="dark"] .person-page .person-scan-image-unavailable {
+  background: var(--ds-elevated) !important;
+  color: var(--ds-muted) !important;
+}
+:root[data-docscan-theme="dark"] .person-page .person-scan-preview-card,
+:root[data-docscan-theme="dark"] .person-page .person-info-card,
+:root[data-docscan-theme="dark"] .person-page .person-document-card,
+:root[data-docscan-theme="dark"] .person-page .person-section {
+  border-color: var(--ds-line) !important;
+}
+
+/* No global image inversion; preserve scanned ID images, portraits, logos, PDFs. */
+:root[data-docscan-theme="dark"] :is(img,video,canvas,iframe) { filter:none; }
+:root[data-docscan-theme="dark"] :is(.cloud-primary-button,.mobile-action-link,.upload-button,.continue-button,
+ .review-confirm-button,.preview-action.primary,.preview-action.download) { color:#fff !important; }
+
+@media (max-width:650px) { .settings-theme-options { grid-template-columns:1fr; } }
+@media print {
+  :root[data-docscan-theme="dark"] { color-scheme:light !important; }
+  :root[data-docscan-theme="dark"] body,
+  :root[data-docscan-theme="dark"] #root,
+  :root[data-docscan-theme="dark"] .main-content,
+  :root[data-docscan-theme="dark"] .document-canvas-wrapper,
+  :root[data-docscan-theme="dark"] .document-canvas { background:#fff !important; color:#171717 !important; }
+  :root[data-docscan-theme="dark"] .document-paper { box-shadow:none !important; }
+}
+
+/* ================================================================
+   Scanviora AI DARK THEME V1B — comprehensive contrast corrections.
+   CSS-only update. Does NOT alter OCR, saved data, mobile QR or PDFs.
+   Keep this block AFTER V1A rules. No generic "all divs" overrides.
+   ================================================================ */
+:root[data-docscan-theme="dark"] {
+  --ds-bg: #0b1220;
+  --ds-sidebar: #101b2b;
+  --ds-surface: #182436;
+  --ds-elevated: #223147;
+  --ds-soft: #283a55;
+  --ds-line: #354761;
+  --ds-text: #f6f9ff;
+  --ds-muted: #c4d0e3;
+  --ds-subtle: #a1b2cc;
+  --ds-blue: #a5b8ff;
+  --ds-focus: #91a9ff;
+  --text-secondary: var(--ds-muted);
+  --text-muted: var(--ds-subtle);
+  --color-text: var(--ds-text);
+  --color-muted: var(--ds-muted);
+  --primary-text: var(--ds-text);
+  --card-bg: var(--ds-surface);
+  --card-background: var(--ds-surface);
+}
+
+/* Global readability: never leave near-black headings on navy panels.
+   Exceptions for printable paper are defined at the bottom. */
+:root[data-docscan-theme="dark"] .main-content :is(h1,h2,h3,h4,h5,h6) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .main-content :is(button, a, select) { text-decoration-thickness: from-font; }
+:root[data-docscan-theme="dark"] .main-content :is(input,textarea,select) {
+  caret-color: #f6f9ff !important;
+}
+:root[data-docscan-theme="dark"] .main-content :is(input,textarea,select)::selection,
+:root[data-docscan-theme="dark"] .main-content ::selection { background: #405da1; color: #fff; }
+:root[data-docscan-theme="dark"] .main-content :is(input,select,textarea,button):disabled {
+  cursor: not-allowed;
+}
+
+/* 1. HISTORY — the client names were nearly black on dark row backgrounds. */
+:root[data-docscan-theme="dark"] .history-page :is(
+ .history-person-main, .history-person-main strong, .history-person-main h2,
+ .history-person-main h3, .history-person-card > strong,
+ .history-person-card [class*="name"],
+ .history-person strong, .history-row strong
+) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .history-page :is(
+ .history-person-id, .history-document-summary, .history-person-main small,
+ .history-person-main > span, .history-date, .history-data span
+) { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .history-page :is(.history-person-card,.history-row,.history-search,.history-list) {
+  background: var(--ds-surface) !important;
+  border-color: var(--ds-line) !important;
+  color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] .history-page :is(.history-person-card,.history-row):hover {
+  background: var(--ds-elevated) !important;
+}
+:root[data-docscan-theme="dark"] .history-page .history-person-card :is(svg, .history-avatar) { color: #a5bcff !important; }
+:root[data-docscan-theme="dark"] .history-page .history-search input {
+  background: transparent !important; color: var(--ds-text) !important;
+}
+
+/* 2. SAVED RESULT — the success page had WHITE cards with WHITE titles.
+   Cover the actual result region and common card/panel class families; do not
+   recolor the original image, a PDF frame or a print preview document. */
+:root[data-docscan-theme="dark"] :is(.person-result-page,.person-result,.result-page,.saved-result-page,.document-result-page) :is(
+  [class*="card"], [class*="panel"], [class*="summary"],
+  [class*="details"], [class*="next-step"], [class*="nextStep"],
+  [class*="person-box"], [class*="document-box"], [class*="info-box"]
+) {
+  background-color: var(--ds-surface) !important;
+  border-color: var(--ds-line) !important;
+  color: var(--ds-text) !important;
+  box-shadow: none !important;
+}
+:root[data-docscan-theme="dark"] :is(.person-result-page,.person-result,.result-page,.saved-result-page,.document-result-page) :is(
+  [class*="card"], [class*="panel"], [class*="summary"], [class*="next-step"]
+) :is(h2,h3,h4,strong,[class*="title"],[class*="name"],[class*="value"]) {
+  color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] :is(.person-result-page,.person-result,.result-page,.saved-result-page,.document-result-page) :is(
+  small,label,[class*="label"],[class*="description"],[class*="subtitle"],[class*="caption"]
+) { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] :is(.person-result-page,.person-result,.result-page,.saved-result-page,.document-result-page) :is(
+  [class*="id-box"],[class*="id-card"],[class*="id-field"],[class*="meta"]
+) { background: var(--ds-elevated) !important; border-color: var(--ds-line) !important; color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] :is(.person-result-page,.person-result,.result-page,.saved-result-page,.document-result-page) a:not([class*="button"]) { color: #b6c7ff !important; }
+
+/* 3. REVIEW OCR — a white <pre> inside the dark OCR panel. */
+:root[data-docscan-theme="dark"] .review-page :is(.raw-ocr-panel,.raw-ocr-text,.raw-ocr-empty) {
+  background-color: var(--ds-elevated) !important;
+  border: 1px solid var(--ds-line) !important;
+  color: #ecf3ff !important;
+}
+:root[data-docscan-theme="dark"] .review-page .raw-ocr-text {
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+:root[data-docscan-theme="dark"] .review-page :is(.raw-ocr-header,.raw-ocr-header strong,.review-confirmation-copy strong) {
+  color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] .review-page .review-confirmation-copy :is(span,small,p) {
+  color: var(--ds-muted) !important;
+}
+:root[data-docscan-theme="dark"] .review-page :is(.review-form-panel,.review-form,.review-document-panel,.review-confirmation) {
+  background-color: var(--ds-surface) !important;
+  border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .review-page :is(.review-field-label,.review-field-label label) {
+  color: var(--ds-muted) !important;
+}
+
+/* 4. CONTRACTS archive — keep metadata visible, badges dark, separators subtle. */
+:root[data-docscan-theme="dark"] .contracts-page :is(
+ .saved-contracts-section,.contract-client-card,.contract-client-header,
+ .contract-client-body,.contract-type-line,.contracts-no-person
+) { background: var(--ds-surface) !important; border-color: var(--ds-line) !important; color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .contracts-page :is(
+ .contract-client-name strong,.contract-client-header strong,.saved-contract-main strong,
+ .contract-card h3
+) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .contracts-page :is(
+ .contract-client-name small,.saved-contract-main small,.saved-contracts-heading p,
+ .contract-archive-note,.contract-person-link
+) { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .contracts-page :is(
+ .contract-client-count,.saved-contracts-count,.contract-code
+) { background: var(--ds-soft) !important; color: #d8e2ff !important; border-color: var(--ds-line) !important; }
+:root[data-docscan-theme="dark"] .contracts-page .contract-client-header:hover {
+  background: var(--ds-elevated) !important;
+}
+:root[data-docscan-theme="dark"] .contracts-page :is(.contract-archive-search,.contract-filter-row select) {
+  border-color: var(--ds-line) !important; background: var(--ds-elevated) !important;
+  color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] .contracts-page .saved-contract-state.pending {
+  background: #493720 !important; color: #ffda9a !important;
+}
+
+/* 5. PERSON and saved scan detail metadata. Preserve full image pixels. */
+:root[data-docscan-theme="dark"] .person-page :is(
+ .person-info-item,.person-scan-preview-details > div,.person-document-card,
+ .person-contract-card,.person-scan-meta
+) { background: var(--ds-elevated) !important; border-color: var(--ds-line) !important; color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .person-page :is(.person-info-item,.person-scan-preview-details > div) strong {
+  color: var(--ds-text) !important;
+}
+:root[data-docscan-theme="dark"] .person-page :is(.person-info-item,.person-scan-preview-details > div) span {
+  color: var(--ds-muted) !important;
+}
+
+/* 6. CONTRACT PREVIEW — controls are dark, printed A4 remains white. */
+:root[data-docscan-theme="dark"] .contract-preview-page :is(
+ .preview-sidebar-card,.preview-person-info,.contract-preview-person,
+ .preview-verification,.preview-action.secondary
+) { background: var(--ds-surface) !important; border-color: var(--ds-line) !important; color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .contract-preview-page :is(
+ .contract-preview-person strong,.preview-sidebar-card strong,
+ .preview-person-info strong,.preview-sidebar-card h3
+) { color: var(--ds-text) !important; }
+:root[data-docscan-theme="dark"] .contract-preview-page :is(
+ .contract-preview-person small,.contract-preview-person span,
+ .preview-sidebar-card p,.preview-person-info span
+) { color: var(--ds-muted) !important; }
+:root[data-docscan-theme="dark"] .contract-preview-page .preview-action:disabled {
+  opacity: .62; color: var(--ds-muted) !important;
+}
+
+/* 7. Printed paper: strong ink on white regardless of the UI theme. */
+:root[data-docscan-theme="dark"] .document-paper {
+  background: #fff !important;
+  color: #151b24 !important;
+  color-scheme: light !important;
+}
+:root[data-docscan-theme="dark"] .document-paper :is(
+ p,span,small,label,strong,div,section,h1,h2,h3,h4,li,td,th
+) { color: #20242d !important; }
+:root[data-docscan-theme="dark"] .document-paper :is(
+ .document-footer,.document-paper-subtitle,.paper-hint,.paper-label,
+ [class*="muted"],[class*="helper"]
+) { color: #555d6a !important; }
+:root[data-docscan-theme="dark"] .document-paper :is(input,textarea) {
+  background: #fff !important; color: #20242d !important; border-color: #b8c0cc !important;
+}
+
+/* 8. Scrollbars and focus — soften bright white scroll tracks. */
+:root[data-docscan-theme="dark"] :is(.main-content,.raw-ocr-text,.cloud-browser,.history-list) {
+  scrollbar-color: #526783 #142034;
+}
+:root[data-docscan-theme="dark"] :is(.main-content,.raw-ocr-text,.cloud-browser)::-webkit-scrollbar { width: 9px; height: 9px; }
+:root[data-docscan-theme="dark"] :is(.main-content,.raw-ocr-text,.cloud-browser)::-webkit-scrollbar-track { background: #142034; }
+:root[data-docscan-theme="dark"] :is(.main-content,.raw-ocr-text,.cloud-browser)::-webkit-scrollbar-thumb { background: #526783; border-radius: 10px; }
+
+/* Accessibility: links and buttons remain distinct while disabled controls
+   stay disabled. Never invert documents, camera images, PDFs or QR codes. */
+:root[data-docscan-theme="dark"] .main-content :is(a,button):focus-visible {
+  outline: 2px solid #a8bdff !important;
+  outline-offset: 3px;
+}
+:root[data-docscan-theme="dark"] :is(img,video,canvas,iframe) {
+  filter: none !important;
+}
+
+/* Scanviora AI Dark Theme V1C — People / Counterparties contrast.
+   Addresses bright white search surround, dark document/scans numbers,
+   low contrast IDs and date metadata. Pure CSS: no search/data behavior changes.
+   Keep all changes scoped to People page and dark theme only. */
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-toolbar {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-search {
+  background: var(--ds-elevated) !important;
+  border: 1px solid #3c5272 !important;
+  color: #afc3ee !important;
+  box-shadow: none !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-search:focus-within {
+  border-color: #8aa8ff !important;
+  box-shadow: 0 0 0 3px rgba(115, 147, 255, .15) !important;
+}
+:root[data-docscan-theme="dark"] .main-content .counterparties-page .counterparties-search input {
+  background: transparent !important;
+  color: #f2f6ff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color-scheme: dark;
+}
+:root[data-docscan-theme="dark"] .main-content .counterparties-page .counterparties-search input::placeholder {
+  color: #aabbd5 !important;
+  opacity: 1;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-search > svg {
+  color: #a8bcdf !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-status,
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-header p {
+  color: #b5c5df !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-list {
+  background: var(--ds-surface) !important;
+  border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-card {
+  background: var(--ds-surface) !important;
+  color: var(--ds-text) !important;
+  border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-card:hover,
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-card:focus-visible {
+  background: var(--ds-elevated) !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-main > strong,
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-stat > strong {
+  color: #f4f7ff !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-person-id,
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-document-summary,
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-last > strong {
+  color: #c1cde0 !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-stat > span,
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-last > span {
+  color: #acbed9 !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-open,
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-open svg {
+  color: #a5bcff !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparty-avatar {
+  background: #263b60 !important;
+  color: #b4c7ff !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-empty {
+  background: var(--ds-surface) !important;
+  color: var(--ds-text) !important;
+  border-color: var(--ds-line) !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-empty > p {
+  color: #b5c5df !important;
+}
+:root[data-docscan-theme="dark"] .counterparties-page .counterparties-retry {
+  background: var(--ds-soft) !important;
+  color: #cad7ff !important;
+}
+
+/* SCANVIORA DARK CONTRAST FIX V1 */
+
+/* Безопасная обработка */
+:root[data-docscan-theme="dark"] .safe-label {
+    background: #1b2b45 !important;
+    color: #dce7ff !important;
+    border: 1px solid #40577d !important;
+    opacity: 1 !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+
+:root[data-docscan-theme="dark"] .safe-label svg {
+    color: #91b7ff !important;
+    opacity: 1 !important;
+}
+
+/* Активный пункт меню */
+:root[data-docscan-theme="dark"] .sidebar .nav-item-active,
+:root[data-docscan-theme="dark"] .sidebar .nav-item[aria-current="page"] {
+    background: #29446e !important;
+    color: #ffffff !important;
+}
+
+/* Заголовок */
+:root[data-docscan-theme="dark"] .sidebar .nav-item-active .nav-copy strong,
+:root[data-docscan-theme="dark"] .sidebar .nav-item[aria-current="page"] .nav-copy strong {
+    color: #ffffff !important;
+}
+
+/* Описание */
+:root[data-docscan-theme="dark"] .sidebar .nav-item-active .nav-copy span,
+:root[data-docscan-theme="dark"] .sidebar .nav-item[aria-current="page"] .nav-copy span {
+    color: #c9dbff !important;
+}
+
+/* Иконка */
+:root[data-docscan-theme="dark"] .sidebar .nav-item-active .nav-icon,
+:root[data-docscan-theme="dark"] .sidebar .nav-item[aria-current="page"] .nav-icon {
+    background: #f4f7ff !important;
+    color: #416df0 !important;
+}
+

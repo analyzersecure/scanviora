@@ -1,0 +1,226 @@
+/*
+ * Scanviora AI UI 2.0 — WELCOME MOTION V2
+ * Additive color + animation refinements. Only home hero and cloud hero.
+ * Installed AFTER ui2-polish.css from UI2Polish.tsx.
+ * Original scans, PDF/A4 output, OAuth and document flows are untouched.
+ */
+
+/* 1. Real light mode for the existing React Bits home hero. */
+:root[data-docscan-theme="light"] .rb-workspace {
+  --rb-hero-bg: #f9fbff;
+  --rb-hero-line: #d7e3f5;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero {
+  background: linear-gradient(116deg, #ffffff 0%, #f7faff 45%, #e6eeff 100%) !important;
+  border-color: #d8e4f7 !important;
+  color: #142641 !important;
+  box-shadow: 0 18px 52px rgba(52, 81, 146, 0.09) !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-hero-ambient {
+  opacity: .72;
+  background:
+    radial-gradient(ellipse 43% 68% at 81% 32%, rgba(111, 153, 255, .28), transparent 79%),
+    radial-gradient(ellipse 36% 65% at 13% 110%, rgba(150, 206, 247, .23), transparent 78%);
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-hero-grid {
+  opacity: .22;
+  background-image: linear-gradient(#aac4f5 1px, transparent 1px), linear-gradient(90deg, #aac4f5 1px, transparent 1px);
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero :is(h1,#rb-page-title) {
+  color: #152743 !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero p {
+  color: #546781 !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-eyebrow {
+  color: #466de1 !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-hero-caption {
+  color: #60728f !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-orbit {
+  border-color: rgba(89, 125, 217, .23) !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-document-front {
+  background: linear-gradient(150deg, #ffffff 0%, #dce8ff 100%) !important;
+  border-color: #bbcff3 !important;
+  color: #33549f !important;
+  box-shadow: 0 19px 43px rgba(61, 90, 161, .18) !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-document-front span { color: #33549f !important; }
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-document-line { background: #9cafda !important; }
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-document-back {
+  background: #dfe9ff !important;
+  border-color: #afc4e9 !important;
+  color: #7293d6 !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-floating-badge-one {
+  background: #e1ebff !important;
+  color: #4d6dcc !important;
+  border-color: #c0d4fb !important;
+}
+:root[data-docscan-theme="light"] .rb-workspace .rb-hero .rb-floating-badge-two {
+  background: #d6f5eb !important;
+  color: #207b68 !important;
+  border-color: #b6e2d6 !important;
+}
+/* Dark mode retains the original hero art exactly. SpotlightCards remain active in both modes. */
+
+/* 2. Cloud Storage: a premium, motion-enabled welcome hero in BOTH themes. */
+:root[data-docscan-theme] .cloud-page .cloud-hero.cloud-welcome-motion {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--ui2-line, #dfe7f4);
+  box-shadow: 0 18px 49px rgba(41, 71, 131, .09);
+  transition: border-color .3s ease, box-shadow .3s ease;
+  --cloud-motion-glow: rgba(102, 142, 255, .26);
+}
+:root[data-docscan-theme="light"] .cloud-page .cloud-hero.cloud-welcome-motion {
+  background: linear-gradient(115deg, #ffffff 1%, #f8fbff 48%, #eaf1ff 100%) !important;
+  color: #142641 !important;
+  border-color: #d8e4f7 !important;
+  --cloud-motion-glow: rgba(84, 122, 245, .17);
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-hero.cloud-welcome-motion {
+  background: linear-gradient(116deg, #182741 0%, #15233b 49%, #24395f 100%) !important;
+  color: #f5f8ff !important;
+  border-color: #364d75 !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.15);
+  --cloud-motion-glow: rgba(128, 166, 255, .19);
+}
+:root[data-docscan-theme] .cloud-page .cloud-hero.cloud-welcome-motion :is(.cloud-hero-main,.cloud-hero-art) {
+  position: relative;
+  z-index: 2;
+}
+:root[data-docscan-theme] .cloud-page .cloud-welcome-aurora {
+  position: absolute;
+  inset: -22%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 48% at 78% 40%, var(--cloud-motion-glow), transparent 78%),
+    radial-gradient(ellipse 33% 40% at 35% 90%, rgba(92, 202, 224, .075), transparent 78%);
+  animation: docscan-cloud-aurora 14s ease-in-out infinite alternate;
+}
+:root[data-docscan-theme] .cloud-page .cloud-welcome-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(410px circle at var(--cloud-pointer-x, 78%) var(--cloud-pointer-y, 45%), var(--cloud-motion-glow), transparent 71%);
+  transition: opacity .36s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  :root[data-docscan-theme] .cloud-page .cloud-hero.cloud-welcome-motion:hover .cloud-welcome-spotlight { opacity: .9; }
+  :root[data-docscan-theme] .cloud-page .cloud-hero.cloud-welcome-motion:hover {
+    border-color: #93b3f1 !important;
+    box-shadow: 0 22px 55px rgba(54, 91, 168, .16);
+  }
+}
+:root[data-docscan-theme="light"] .cloud-page .cloud-hero.cloud-welcome-motion h1 { color: #152743 !important; }
+:root[data-docscan-theme="light"] .cloud-page .cloud-hero.cloud-welcome-motion p { color: #596e8b !important; }
+:root[data-docscan-theme="light"] .cloud-page .cloud-hero.cloud-welcome-motion :is(.cloud-overline,.cloud-hero-points span,.cloud-art-caption) {
+  color: #4e72c5 !important;
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-hero.cloud-welcome-motion h1 { color: #f5f8ff !important; }
+:root[data-docscan-theme="dark"] .cloud-page .cloud-hero.cloud-welcome-motion p { color: #bbcbe6 !important; }
+:root[data-docscan-theme="dark"] .cloud-page .cloud-hero.cloud-welcome-motion :is(.cloud-overline,.cloud-hero-points span,.cloud-art-caption) {
+  color: #b5c9ff !important;
+}
+:root[data-docscan-theme] .cloud-page .cloud-welcome-motion .cloud-art-icon {
+  animation: docscan-cloud-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+:root[data-docscan-theme] .cloud-page .cloud-welcome-motion .cloud-halo-one {
+  animation: docscan-cloud-orbit 13s ease-in-out infinite alternate;
+}
+:root[data-docscan-theme] .cloud-page .cloud-welcome-motion .cloud-halo-two {
+  animation: docscan-cloud-orbit 17s ease-in-out infinite alternate-reverse;
+}
+:root[data-docscan-theme="light"] .cloud-page .cloud-welcome-motion .cloud-art-icon {
+  background: rgba(255,255,255,.82) !important;
+  border: 1px solid rgba(183,203,243,.75) !important;
+  box-shadow: 0 21px 53px rgba(55,94,179,.12);
+  color: #5e83e9 !important;
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-welcome-motion .cloud-art-icon {
+  background: rgba(66,90,148,.49) !important;
+  color: #bdd1ff !important;
+  border-color: #536ba5 !important;
+}
+:root[data-docscan-theme="light"] .cloud-page .cloud-welcome-motion .cloud-halo {
+  border-color: rgba(111,148,226,.20) !important;
+  background: rgba(125,158,237,.06) !important;
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-welcome-motion .cloud-halo {
+  border-color: rgba(157,187,255,.20) !important;
+  background: rgba(124,154,238,.07) !important;
+}
+/* Only make small card interactions more fluid; no list/file virtualization changes. */
+:root[data-docscan-theme] .rb-workspace .rb-journey,
+:root[data-docscan-theme] .cloud-page .cloud-connection-card {
+  transition: background-color .28s ease, border-color .28s ease, box-shadow .28s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes docscan-cloud-float { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-10px) rotate(2deg); } }
+@keyframes docscan-cloud-aurora { from { transform: scale(1) translate(-2%, 2%); } to { transform: scale(1.1) translate(3%,-3%); } }
+@keyframes docscan-cloud-orbit { from { transform: translate(-4px, 2px) rotate(-3deg); } to { transform: translate(5px,-3px) rotate(3deg); } }
+@media (prefers-reduced-motion:reduce) {
+  :root[data-docscan-theme] .cloud-page .cloud-welcome-motion :is(.cloud-welcome-aurora,.cloud-art-icon,.cloud-halo),
+  :root[data-docscan-theme] .cloud-page .cloud-welcome-motion * { animation: none !important; transition-duration: 0s !important; }
+  :root[data-docscan-theme] .cloud-page .cloud-welcome-spotlight { opacity: 0 !important; }
+}
+@media (hover:none) {
+  :root[data-docscan-theme] .cloud-page .cloud-welcome-spotlight { display: none; }
+}
+@media print {
+  :root[data-docscan-theme] .cloud-page .cloud-welcome-motion *,
+  :root[data-docscan-theme] .rb-workspace .rb-hero * { animation: none !important; }
+}
+
+
+/* 3. Cloud Storage onboarding: three small feature cards must follow theme.
+   Previously their white #f9fbfe background inherited near-white text in dark mode.
+   Scoped ONLY to the Cloud Storage connection empty state; Drive logic is unchanged. */
+:root[data-docscan-theme="dark"] .cloud-page .cloud-onboarding .cloud-onboarding-features > div {
+  background: #223149 !important;
+  border: 1px solid #385071 !important;
+  color: #f0f5ff !important;
+  box-shadow: 0 8px 24px rgba(4, 12, 28, .15);
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-onboarding .cloud-onboarding-features > div strong {
+  color: #f5f8ff !important;
+  opacity: 1 !important;
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-onboarding .cloud-onboarding-features > div span:not(.cloud-feature-icon) {
+  color: #b9cbe5 !important;
+  opacity: 1 !important;
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-onboarding .cloud-onboarding-features .cloud-feature-icon {
+  color: #acc5ff !important;
+  background: #2c4164 !important;
+  border-color: #455e87 !important;
+}
+:root[data-docscan-theme="dark"] .cloud-page .cloud-onboarding .cloud-onboarding-features .cloud-feature-icon svg {
+  color: #acc5ff !important;
+  stroke: currentColor;
+}
+/* Light mode explicitly retains a white/light card with dark accessible text. */
+:root[data-docscan-theme="light"] .cloud-page .cloud-onboarding .cloud-onboarding-features > div {
+  background: #ffffff !important;
+  border: 1px solid #dfe8f7 !important;
+  color: #172944 !important;
+  box-shadow: 0 7px 22px rgba(46, 79, 143, .045);
+}
+:root[data-docscan-theme="light"] .cloud-page .cloud-onboarding .cloud-onboarding-features > div strong {
+  color: #172944 !important;
+}
+:root[data-docscan-theme="light"] .cloud-page .cloud-onboarding .cloud-onboarding-features > div span:not(.cloud-feature-icon) {
+  color: #627591 !important;
+}
+:root[data-docscan-theme="light"] .cloud-page .cloud-onboarding .cloud-onboarding-features .cloud-feature-icon {
+  color: #5779d8 !important;
+  background: #edf3ff !important;
+}

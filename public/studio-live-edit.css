@@ -1,0 +1,22 @@
+/* Scanviora AI Classic Live Edit V8: sidebar editor, read-only document, red/green comparison. */
+.docscan-classic-live-v8 .docscan-live-panel{position:sticky;top:4px;z-index:28;max-width:840px;margin:0 auto 19px;padding:14px 17px;border:1px solid #4b638a;border-radius:14px;background:#1b2d49;color:#eff5ff;box-shadow:0 13px 33px #0005;font:12px/1.55 Inter,system-ui,sans-serif}
+.docscan-live-panel-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.docscan-live-panel strong{font-size:11px;letter-spacing:.075em;color:#c9dcff}.docscan-live-light{width:9px;height:9px;border-radius:100%;background:#4bdda9;box-shadow:0 0 0 4px #4bdda92a}.docscan-live-count{margin-left:auto;font-size:11px;font-weight:800;background:#29456a;border:1px solid #55729b;color:#bcd3ff;padding:5px 10px;border-radius:50px}.docscan-live-has-changes .docscan-live-light{background:#ed9296;box-shadow:0 0 0 4px #e3575e25}.docscan-live-has-changes .docscan-live-count{color:#ffd0d3;border-color:#914d5c;background:#60323c}
+.docscan-live-description{font:12px/1.55 Inter,system-ui,sans-serif!important;color:#cad9f2!important;text-align:left!important;margin:9px 0!important}.docscan-live-version{display:block;color:#9fb4d4;margin-top:8px;font-size:11px}.docscan-live-diff[hidden]{display:none!important}.docscan-live-diff{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.docscan-live-diff>div{padding:11px 12px;background:#102037;border:1px solid #3c567a;border-radius:10px;min-width:0}.docscan-live-diff span{display:block;color:#afc1df;margin-bottom:5px;font-size:11px}.docscan-live-diff del,.docscan-live-diff ins{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}.docscan-live-diff del{color:#ff9fa9}.docscan-live-diff ins{color:#93e0c5;text-decoration:none}
+/* Never expose internal ids/tokens; signing restoration can still look up the hidden label text. */
+#legalBlockEditor .studio-technical-id{display:none!important}
+#legalBlockEditor .legal-edit{position:relative;margin:10px 0 16px;border-left:3px solid transparent;padding-left:8px}
+#legalBlockEditor .legal-edit:focus-within{border-left-color:#fc9da5;background:#f47f8510;border-radius:3px}
+#legalBlockEditor .legal-edit-heading{display:block;margin-bottom:7px!important;color:#bbcbed;font-weight:700;font-size:11px}
+#legalBlockEditor .legal-edit-title{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#legalBlockEditor .legal-edit textarea{width:100%;font:12px/1.7 Inter,system-ui,sans-serif;color:#f1f5ff;background:#0c1a2e;border:1px solid #405573;border-radius:11px;min-height:95px;resize:vertical;padding:12px}
+#legalBlockEditor .legal-edit textarea:focus{outline:0;border-color:#ffa1a8;box-shadow:0 0 0 3px #dd6f7a29}
+#legalBlockEditor .legal-edit-feedback{display:block;margin-top:6px;min-height:0;color:#92e0c4;font-size:11px;line-height:1.4}
+#legalBlockEditor .legal-edit-feedback.warn{color:#ffb2a3}
+#legalBlockEditor .legal-remove{margin-top:7px;background:#422b3b;border-color:#7b465b;color:#ffd2df}
+.docscan-classic-live-v8 .viewer [data-legal-id],.docscan-classic-live-v8 .viewer [data-added-clause]{scroll-margin-top:150px;transition:background .18s,outline-color .18s;cursor:pointer}
+.docscan-classic-live-v8 .viewer .docscan-live-changed{background:#fff1f1!important;box-shadow:inset 4px 0 #d85b6c;border-radius:3px}
+.docscan-classic-live-v8 .viewer .docscan-live-selected{outline:2px solid #e36e79!important;outline-offset:4px;background:#ffe0e2!important;border-radius:3px}
+.docscan-classic-live-v8 .viewer [data-legal-id],.docscan-classic-live-v8 .viewer [data-added-clause]{user-select:text}
+@media(min-width:791px){.docscan-classic-live-v8 .workspace{height:calc(100dvh - 72px);min-height:0;overflow:hidden}.docscan-classic-live-v8 .editor,.docscan-classic-live-v8 .viewer{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}}
+@media(max-width:790px){.docscan-classic-live-v8 .docscan-live-panel{position:relative}.docscan-live-diff{grid-template-columns:1fr}}
+@media print{.docscan-live-panel{display:none!important}.docscan-classic-live-v8 .workspace,.docscan-classic-live-v8 .viewer,.docscan-classic-live-v8 .editor{height:auto!important;overflow:visible!important}.docscan-classic-live-v8 .viewer .docscan-live-changed,.docscan-classic-live-v8 .viewer .docscan-live-selected{outline:0!important;box-shadow:none!important;background:transparent!important}}

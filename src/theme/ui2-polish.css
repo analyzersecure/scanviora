@@ -1,0 +1,432 @@
+/*
+  Scanviora AI UI 2.0 — FINAL UNIFIED WORKSPACE
+  ADDITIVE layer loaded via UI2Polish.tsx. Works WITH existing dark.css,
+  DashboardReactBits.css and all functional page styles.
+  Covers both theme modes. Does not change any generated document or scanned image.
+*/
+:root[data-docscan-theme="light"] {
+  --ui2-bg: #f5f7fc;
+  --ui2-sidebar: #ffffff;
+  --ui2-surface: #ffffff;
+  --ui2-elevated: #eef3ff;
+  --ui2-input: #f8faff;
+  --ui2-line: #dfe7f4;
+  --ui2-strong: #182640;
+  --ui2-body: #415573;
+  --ui2-muted: #697e9b;
+  --ui2-accent: #496ff0;
+  --ui2-accent-soft: #e8efff;
+  --ui2-on-accent: #ffffff;
+  --ui2-shadow: 0 9px 30px rgba(24,47,94,.055);
+  --ui2-shadow-hover: 0 19px 43px rgba(23,49,100,.12);
+  --ui2-glow: rgba(79,113,241,.115);
+}
+:root[data-docscan-theme="dark"] {
+  --ui2-bg: #0b1220;
+  --ui2-sidebar: #101b2b;
+  --ui2-surface: #182539;
+  --ui2-elevated: #21334d;
+  --ui2-input: #141f31;
+  --ui2-line: #31435f;
+  --ui2-strong: #f5f8ff;
+  --ui2-body: #cbd7e9;
+  --ui2-muted: #a1b4d0;
+  --ui2-accent: #8daaff;
+  --ui2-accent-soft: #263d64;
+  --ui2-on-accent: #ffffff;
+  --ui2-shadow: 0 9px 28px rgba(0,0,0,.10);
+  --ui2-shadow-hover: 0 16px 43px rgba(0,0,0,.23);
+  --ui2-glow: rgba(139,174,255,.125);
+}
+
+/* Unified navigation / platform frame: unchanged Dashboard layout and artwork. */
+:root[data-docscan-theme] body,
+:root[data-docscan-theme] #root,
+:root[data-docscan-theme] .app-shell,
+:root[data-docscan-theme] .main-content {
+  background-color: var(--ui2-bg) !important;
+  color: var(--ui2-strong);
+}
+:root[data-docscan-theme] .sidebar {
+  background: var(--ui2-sidebar) !important;
+  border-right: 1px solid var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .nav-item {
+  border-radius: 14px;
+  transition: background-color .2s ease, color .2s ease, transform .22s ease;
+}
+:root[data-docscan-theme="light"] .nav-item:hover { background: #f0f4fe !important; }
+:root[data-docscan-theme="dark"] .nav-item:hover { background: #202f48 !important; }
+:root[data-docscan-theme="light"] :is(.nav-item-active,.nav-item[aria-current="page"]) {
+  background: #e9efff !important;
+  color: #496ff0 !important;
+}
+:root[data-docscan-theme="dark"] :is(.nav-item-active,.nav-item[aria-current="page"]) {
+  background: #263a5e !important;
+  color: #b4c7ff !important;
+}
+:root[data-docscan-theme] .nav-item .nav-icon { transition: transform .23s cubic-bezier(.2,.8,.2,1); }
+:root[data-docscan-theme] .nav-item:hover .nav-icon { transform: scale(1.08); }
+:root[data-docscan-theme] .system-status {
+  background: var(--ui2-surface) !important;
+  border: 1px solid var(--ui2-line) !important;
+  box-shadow: var(--ui2-shadow);
+}
+
+/* Shared surface style: no generic div selector; critical PDF/print DOM is excluded. */
+:root[data-docscan-theme] .main-content :is(
+  .document-type-card,.mobile-source-card,.document-upload-section,.upload-zone,
+  .document-preview-card,.selected-file-panel,.mobile-source-panel,
+  .review-document-panel,.review-form-panel,.review-confirmation,.review-empty-card,
+  .counterparties-list,.counterparty-card,.counterparties-empty,
+  .history-list,.history-person-card,.history-empty,.history-counter,
+  .saved-contracts-section,.contract-card,.contract-client-header,.contract-client-body,
+  .contract-type-line,.contracts-no-person,.contract-bottom-bar,
+  .person-hero,.person-info-card,.person-info-item,.person-section,
+  .person-document-card,.person-contract-card,.person-scan-preview-card,
+  .preview-sidebar-card,.contract-preview-person,.preview-person-info,
+  .settings-panel,.settings-mini-card,.settings-mobile-session,.settings-command,
+  .settings-cloud-panel,.cloud-connection-card,.cloud-onboarding,.cloud-files-card,
+  .cloud-details-card,.cloud-file-row
+) {
+  border-color: var(--ui2-line) !important;
+  color: var(--ui2-strong) !important;
+  box-shadow: var(--ui2-shadow);
+}
+/* Respect the exact selected state colors while making each mode coherent. */
+:root[data-docscan-theme="light"] .main-content :is(
+  .document-type-card,.mobile-source-card,.selected-file-panel,.review-form-panel,
+  .review-document-panel,.counterparty-card,.history-person-card,.contract-card,
+  .contract-client-header,.contract-type-line,.settings-panel,.settings-mini-card,
+  .cloud-file-row,.cloud-details-card,.person-info-item,.person-document-card,
+  .person-contract-card,.preview-sidebar-card
+) { background-color: var(--ui2-surface) !important; }
+:root[data-docscan-theme="dark"] .main-content :is(
+  .document-type-card,.mobile-source-card,.selected-file-panel,.review-form-panel,
+  .review-document-panel,.counterparty-card,.history-person-card,.contract-card,
+  .contract-client-header,.contract-type-line,.settings-panel,.settings-mini-card,
+  .cloud-file-row,.cloud-details-card,.person-info-item,.person-document-card,
+  .person-contract-card,.preview-sidebar-card
+) { background-color: var(--ui2-surface) !important; }
+:root[data-docscan-theme] .main-content :is(
+ .document-type-card-selected,.mobile-source-card.active,
+ .contract-card-selected,.cloud-file-row-selected,
+ .settings-language-option--selected,.settings-theme-option--selected
+) {
+  background-color: var(--ui2-accent-soft) !important;
+  border-color: var(--ui2-accent) !important;
+}
+
+/* Hover interactions: subtle, functional, no jumping lists/rows. */
+:root[data-docscan-theme] .main-content :is(
+  .document-type-card,.mobile-source-card,.settings-mini-card,.contract-card,
+  .person-document-card,.person-contract-card,.cloud-connection-card,
+  .settings-panel,.review-form-panel,.cloud-details-card
+) {
+  transition: border-color .22s ease, background-color .22s ease,
+              box-shadow .25s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  :root[data-docscan-theme] .main-content :is(
+    .document-type-card,.mobile-source-card,.settings-mini-card,
+    .contract-card,.person-document-card,.person-contract-card
+  ):hover {
+    transform: translateY(-2px);
+    border-color: var(--ui2-accent) !important;
+    box-shadow: var(--ui2-shadow-hover);
+  }
+  :root[data-docscan-theme] .main-content :is(
+    .counterparty-card,.history-person-card,.cloud-file-row,.contract-client-header
+  ):hover {
+    background-color: var(--ui2-elevated) !important;
+  }
+}
+/* React Bits inspired cursor light — only on app surfaces, never on source scans. */
+@media (hover:hover) and (pointer:fine) {
+  :root[data-docscan-theme] .main-content .ui2-spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  :root[data-docscan-theme] .main-content .ui2-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(290px circle at var(--ui2-pointer-x,50%) var(--ui2-pointer-y,50%),
+      var(--ui2-glow), transparent 72%);
+    opacity: .85;
+    transition: opacity .2s ease;
+  }
+}
+
+/* Common typography. Keep localized content as-is, never modify OCR strings. */
+:root[data-docscan-theme] .main-content :is(
+ .new-document-header h1,.review-header h1,.history-header h1,
+ .counterparties-header h1,.contracts-header h1,.contract-preview-header h1,
+ .person-hero h1,.settings-hero h1,.cloud-browser-heading h2
+) { color: var(--ui2-strong) !important; letter-spacing: -.034em; }
+:root[data-docscan-theme] .main-content :is(
+ .new-document-header p,.review-header p,.history-header p,.counterparties-header p,
+ .contracts-header p,.contract-preview-header p,.settings-feature-row,
+ .cloud-footnote,.person-summary
+) { color: var(--ui2-body) !important; }
+:root[data-docscan-theme] .main-content :is(
+ .section-eyebrow,.settings-eyebrow,.counterparties-eyebrow,.cloud-section-kicker,
+ .person-eyebrow,.cloud-overline
+) { color: var(--ui2-accent) !important; }
+:root[data-docscan-theme] .main-content :is(
+ .counterparty-main>strong,.history-person-main strong,.contract-client-name strong,
+ .contract-client-header strong,.person-info-item strong,.saved-contract-main strong,
+ .cloud-file-name-text strong,.cloud-details-card h3
+) { color: var(--ui2-strong) !important; }
+:root[data-docscan-theme] .main-content :is(
+ .counterparty-person-id,.counterparty-document-summary,.counterparty-last strong,
+ .history-person-id,.history-document-summary,.history-date,
+ .contract-client-name small,.saved-contract-main small,.person-scan-meta,
+ .cloud-file-date,.cloud-file-size,.cloud-total
+) { color: var(--ui2-muted) !important; }
+:root[data-docscan-theme] .main-content :is(
+ .counterparty-stat>strong,.history-data strong,.history-counter strong,
+ .person-scan-preview-details strong,.person-info-item strong
+) { color: var(--ui2-strong) !important; }
+
+/* Search and form inputs - fixes inconsistent bright fields and unreadable text. */
+:root[data-docscan-theme] .main-content :is(
+ .counterparties-search,.history-search,.contract-archive-search,.cloud-search,
+ .settings-command,.review-field input,.review-field textarea,
+ .person-page input,.settings-page input,.settings-page select,
+ .contract-filter-row select,.contract-archive-filters select
+) { background: var(--ui2-input) !important; border-color: var(--ui2-line) !important; color: var(--ui2-strong) !important; }
+:root[data-docscan-theme] .main-content :is(
+ .counterparties-search input,.history-search input,.contract-archive-search input,
+ .cloud-search input,.review-field input,.review-field textarea
+) { background: transparent !important; color: var(--ui2-strong) !important; box-shadow: none !important; }
+:root[data-docscan-theme] .main-content :is(input,textarea,select):not([type="checkbox"]):not([type="radio"])::placeholder {
+ color: var(--ui2-muted) !important; opacity: 1;
+}
+:root[data-docscan-theme] .main-content :is(
+ .counterparties-search,.history-search,.contract-archive-search,.cloud-search
+):focus-within {
+  border-color: var(--ui2-accent) !important;
+  box-shadow: 0 0 0 3px var(--ui2-glow) !important;
+}
+:root[data-docscan-theme] :is(button,a,input,textarea,select):focus-visible {
+ outline: 2px solid var(--ui2-accent) !important; outline-offset: 3px;
+}
+
+/* New document/Android QR/photo – keep document pixels and QR white. */
+:root[data-docscan-theme] .new-document-page :is(.document-preview,.selected-document-layout) {
+  border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme="dark"] .new-document-page .document-preview { background: #0c1524 !important; }
+:root[data-docscan-theme="light"] .new-document-page .document-preview { background: #edf2f9 !important; }
+:root[data-docscan-theme] .new-document-page :is(
+ .document-type-copy strong,.mobile-source-card strong,.file-information strong,
+ .selected-file-success strong,.document-type-heading h2
+) { color: var(--ui2-strong) !important; }
+:root[data-docscan-theme] .new-document-page :is(
+ .document-type-copy p,.mobile-source-card small,.file-information span,
+ .selected-file-success span,.mobile-source-panel p,.mobile-pair-status
+) { color: var(--ui2-body) !important; }
+:root[data-docscan-theme] .mobile-qr-container img {
+  background: #fff !important; padding: 8px; border-radius: 10px; filter: none !important;
+}
+
+/* OCR & review. Source text is legible, no fake success coloring. */
+:root[data-docscan-theme] .review-page :is(
+ .raw-ocr-text,.raw-ocr-panel,.review-mrz,.review-field input,.review-field textarea
+) {
+  background: var(--ui2-input) !important;
+  color: var(--ui2-strong) !important;
+  border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .review-page :is(.review-field-label,.raw-ocr-header strong,.review-confirmation-copy strong) {
+ color: var(--ui2-strong) !important;
+}
+:root[data-docscan-theme] .review-page :is(.field-helper,.review-confirmation-copy p,.review-demo-note) {
+ color: var(--ui2-body) !important;
+}
+
+/* Client archive and history list: keep density, simply make text and selection beautiful. */
+:root[data-docscan-theme] .counterparties-page .counterparties-search { border-radius: 15px; }
+:root[data-docscan-theme] .counterparties-page :is(.counterparties-list,.counterparty-card) {
+ background: var(--ui2-surface) !important; border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .counterparties-page .counterparty-stat > strong {
+ color: var(--ui2-strong) !important;
+}
+:root[data-docscan-theme] .history-page .history-person-card {
+ background: var(--ui2-surface) !important;
+ color: var(--ui2-strong) !important;
+ border-color: var(--ui2-line) !important;
+}
+
+/* Contracts – retain badges pending/archived semantics, improve surrounding surfaces. */
+:root[data-docscan-theme] .contracts-page :is(.saved-contracts-section,.contract-client-header,.contract-type-line) {
+ border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .contracts-page :is(.contract-client-count,.saved-contracts-count,.contract-code) {
+ background: var(--ui2-accent-soft) !important; color: var(--ui2-accent) !important;
+}
+:root[data-docscan-theme] .contracts-page :is(.contract-archive-note,.saved-contracts-heading p) {
+ color: var(--ui2-body) !important;
+}
+
+/* Person details and scanner – prevent white-on-white metadata; do not recolor source image. */
+:root[data-docscan-theme] .person-page :is(.person-info-item,.person-scan-preview-details>div,.person-scan-meta) {
+ background: var(--ui2-elevated) !important;
+ color: var(--ui2-strong) !important;
+ border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .person-page :is(.person-info-item span,.person-scan-preview-details span) {
+ color: var(--ui2-body) !important;
+}
+:root[data-docscan-theme] .person-page :is(.person-info-item strong,.person-scan-preview-details strong) {
+ color: var(--ui2-strong) !important;
+}
+
+/* Saved result: no bright white summary cards in dark mode. */
+:root[data-docscan-theme] :is(.person-result-page,.person-result,.saved-result-page,.result-page) :is(
+ [class*="card"],[class*="panel"],[class*="next-step"],[class*="summary"],[class*="id-box"],[class*="meta"]
+) {
+ background-color: var(--ui2-surface) !important;
+ border-color: var(--ui2-line) !important;
+ color: var(--ui2-strong) !important;
+}
+:root[data-docscan-theme] :is(.person-result-page,.person-result,.saved-result-page,.result-page) :is(
+ h2,h3,strong,[class*="name"],[class*="value"],[class*="title"]
+) { color: var(--ui2-strong) !important; }
+
+/* Cloud: preserve artwork color, highlight active file and details. */
+:root[data-docscan-theme] .cloud-page :is(.cloud-connection-card,.cloud-files-card,.cloud-details-card,.cloud-file-row) {
+ border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme="light"] .cloud-page :is(.cloud-files-card,.cloud-details-card,.cloud-file-row) {
+ background: var(--ui2-surface) !important;
+}
+:root[data-docscan-theme] .cloud-page .cloud-file-row-selected {
+ background: var(--ui2-accent-soft) !important;
+}
+:root[data-docscan-theme] .cloud-page :is(.cloud-details-card h3,.cloud-file-name-text strong) {
+ color: var(--ui2-strong) !important;
+}
+:root[data-docscan-theme] .cloud-page :is(.cloud-details-card p,.cloud-file-name-text small,.cloud-detail-meta>span) {
+ color: var(--ui2-body) !important;
+}
+
+/* Settings: selected controls remain distinct in both themes. */
+:root[data-docscan-theme] .settings-page :is(.settings-language-option,.settings-theme-option,.settings-button--secondary) {
+ background: var(--ui2-surface) !important;
+ border-color: var(--ui2-line) !important;
+ color: var(--ui2-strong) !important;
+}
+:root[data-docscan-theme] .settings-page :is(.settings-language-option--selected,.settings-theme-option--selected) {
+ background: var(--ui2-accent-soft) !important;
+ border-color: var(--ui2-accent) !important;
+ color: var(--ui2-strong) !important;
+}
+:root[data-docscan-theme] .settings-page :is(.settings-theme-option,.settings-language-option) {
+ transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+:root[data-docscan-theme] .settings-page .settings-theme-option:hover { transform: translateY(-2px); }
+
+/* Global/source OCR editing – correct original scan vs edit only this contract. */
+:root[data-docscan-theme] .saved-editor-page :is(
+ .saved-editor-identity,.saved-editor-preview,.saved-editor-fields,.saved-editor-scope,
+ .saved-editor-missing,.saved-editor-note
+) {
+ background: var(--ui2-surface) !important;
+ color: var(--ui2-strong) !important;
+ border-color: var(--ui2-line) !important;
+ box-shadow: var(--ui2-shadow);
+}
+:root[data-docscan-theme] .saved-editor-page :is(
+ .saved-editor-head h1,.saved-editor-cardtitle,.saved-editor-identity span,
+ .saved-editor-preview dd,.saved-editor-scope strong
+) { color: var(--ui2-strong) !important; }
+:root[data-docscan-theme] .saved-editor-page :is(
+ .saved-editor-head p,.saved-editor-foot,.saved-editor-preview dl,
+ .saved-editor-formgrid label span,.saved-editor-scope p,.saved-editor-note
+) { color: var(--ui2-body) !important; }
+:root[data-docscan-theme] .saved-editor-page .saved-editor-formgrid :is(input,textarea) {
+ background: var(--ui2-input) !important;
+ color: var(--ui2-strong) !important;
+ border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .saved-editor-page .saved-editor-preview img {
+ filter: none !important; object-fit: contain; background: var(--ui2-elevated) !important;
+}
+:root[data-docscan-theme] .saved-editor-page .saved-editor-cancel {
+ background: var(--ui2-surface) !important; color: var(--ui2-strong) !important;
+ border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .saved-editor-page .saved-editor-actions button {
+ background: #527bfc !important; color: #ffffff !important;
+}
+:root[data-docscan-theme="dark"] .saved-editor-page .saved-editor-locked {
+ background: #40321f !important; color: #fbd18c !important;
+}
+
+/* Print preview: always real white A4 paper, black Czech contract text. */
+:root[data-docscan-theme] .contract-preview-page .document-paper {
+ background: #ffffff !important; color: #18202a !important;
+ color-scheme: light !important; box-shadow: 0 18px 58px rgba(0,0,0,.13);
+}
+:root[data-docscan-theme] .contract-preview-page .document-paper :is(
+ h1,h2,h3,h4,h5,h6,p,div,span,label,strong,small,li
+) { color: #18202a !important; }
+:root[data-docscan-theme] .contract-preview-page .document-paper :is(
+ .document-footer,.paper-status,.document-contract-text
+) { color: #505b6a !important; }
+:root[data-docscan-theme] .contract-preview-page :is(
+ .preview-sidebar-card,.contract-preview-person,.preview-person-info,.preview-verification
+) {
+ background: var(--ui2-surface) !important; color: var(--ui2-strong) !important;
+ border-color: var(--ui2-line) !important;
+}
+:root[data-docscan-theme] .contract-preview-page .preview-sidebar-card strong {
+ color: var(--ui2-strong) !important;
+}
+
+/* These controls must NOT be modified by decorative styling. */
+:root[data-docscan-theme] .main-content :is(
+ .upload-button,.continue-button,.review-confirm-button,.cloud-primary-button,
+ .settings-button--primary,.counterparties-scan-button,.preview-action.primary,
+ .mobile-action-link
+) { color: #ffffff !important; }
+:root[data-docscan-theme] .main-content :is(button,a):disabled {
+ opacity: .62; cursor: not-allowed; transform: none !important;
+}
+:root[data-docscan-theme] :is(img,video,canvas,iframe) { filter: none !important; }
+
+/* Short route transition, no animated/moving form fields while editing. */
+@keyframes ui2-route-in {
+ from { opacity: .55; transform: translateY(7px); }
+ to { opacity: 1; transform: translateY(0); }
+}
+:root[data-docscan-theme] .main-content > .ui2-enter:not(.rb-workspace) {
+ animation: ui2-route-in .31s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Responsive / accessibility. */
+@media (max-width: 720px) {
+ :root[data-docscan-theme] .main-content :is(.document-type-card,.mobile-source-card,.settings-panel) {
+  border-radius: 16px;
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ :root[data-docscan-theme] .main-content > .ui2-enter,
+ :root[data-docscan-theme] .ui2-spotlight::after { animation: none !important; opacity: 1; }
+ :root[data-docscan-theme] .main-content :is(.document-type-card,.mobile-source-card,.counterparty-card,.history-person-card,
+ .contract-card,.cloud-file-row,.settings-panel,.nav-item) { transition: none !important; transform: none !important; }
+}
+@media print {
+ :root[data-docscan-theme] .main-content > .ui2-enter { animation: none !important; }
+ :root[data-docscan-theme] .document-paper,
+ :root[data-docscan-theme] .document-paper * {
+  color-scheme: light !important;
+  print-color-adjust: exact;
+ }
+}

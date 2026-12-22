@@ -1,0 +1,77 @@
+{
+  "name": "scanviora",
+  "private": true,
+  "version": "2.1.2",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "fast-uri": "4.2.3",
+    "ajv": {
+      "fast-uri": "3.1.9"
+    },
+    "cross-spawn": "7.1.1",
+    "semver": "7.8.6"
+  },
+  "scripts": {
+    "dev:api": "node --watch --import ./tools/tsx-windows-shim.mjs --import tsx server/index.ts",
+    "dev": "vite",
+    "build": "npm run validate:legal:local && npm run typecheck && npm run typecheck:server && vite build",
+    "build:local": "npm run validate:legal:local && npm run typecheck && npm run typecheck:server && vite build",
+    "validate:legal": "node tools/validate-legal-config.mjs --all",
+    "validate:legal:local": "node tools/validate-legal-config.mjs",
+    "typecheck": "tsc -b",
+    "typecheck:server": "tsc -p tsconfig.server.json",
+    "test": "node --import ./tools/tsx-windows-shim.mjs --import tsx --test tools/tests/*.test.mjs server/identity/tests/*.test.mjs server/local-ai/tests/*.test.mjs server/local-ai/tests/*.test.ts server/batch/tests/*.test.ts server/ocr/tests/*.test.ts server/tests/*.test.ts",
+    "i18n:audit": "node --import ./tools/tsx-windows-shim.mjs --import tsx tools/audit-i18n-literals.mjs",
+    "test:db:integration": "node --env-file=.env --import ./tools/tsx-windows-shim.mjs --import tsx --test server/tests/accountDeletionPostgres.integration.test.ts server/batch/tests/*.integration.test.ts",
+    "test:account-deletion:e2e": "node --env-file=.env tools/account-deletion-e2e.mjs",
+    "test:smoke": "node tools/smoke-api.mjs",
+    "lint": "oxlint --deny-warnings",
+    "check": "npm run lint && npm test && npm run build",
+    "start": "npm run start:api",
+    "start:api": "node --import ./tools/tsx-windows-shim.mjs --import tsx server/index.ts",
+    "preview": "vite preview",
+    "contract:emit": "node ./node_modules/prisma-next/dist/prisma.js contract emit",
+    "db:status": "node ./node_modules/prisma-next/dist/prisma.js migration status",
+    "db:check": "node ./node_modules/prisma-next/dist/prisma.js migration check",
+    "db:migrate": "node deploy/migrate.mjs",
+    "test:lab": "node recognition-lab/tests/run-tests.mjs && node recognition-lab/tests/run-live-tests.mjs"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "@fastify/multipart": "^10.1.1",
+    "@prisma/orm-postgres": "8.0.0-rc.11",
+    "better-auth": "^1.7.14",
+    "dotenv": "^18.0.1",
+    "fastify": "^5.12.6",
+    "lucide-react": "^1.47.0",
+    "motion": "^14.1.0",
+    "nodemailer": "^10.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.20.2",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.5",
+    "sharp": "^0.35.5",
+    "temporal-polyfill": "^1.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.6",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pdfkit": "^0.17.6",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "prisma-next": "npm:prisma@8.0.0-rc.15",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vite": "^8.3.3"
+  }
+}

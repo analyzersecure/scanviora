@@ -1,0 +1,37 @@
+[
+  {
+    "id": "person.trash_schema",
+    "label": "Ensure person trash schema exists",
+    "summary": "Creates the idempotent workspace person-trash table required by clean deployments.",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "scanviora_person_trash"
+      }
+    },
+    "precheck": [
+      {
+        "description": "workspace schema exists",
+        "sql": "SELECT to_regclass('auth.workspace') IS NOT NULL AS result",
+        "params": []
+      }
+    ],
+    "execute": [
+      {
+        "description": "create person trash table and index",
+        "sql": "\nCREATE TABLE IF NOT EXISTS public.scanviora_person_trash (\n  \"personId\" text NOT NULL,\n  \"workspaceId\" text NOT NULL,\n  \"deletedAt\" timestamptz NOT NULL DEFAULT now(),\n  PRIMARY KEY (\"personId\", \"workspaceId\")\n);\nCREATE INDEX IF NOT EXISTS scanviora_person_trash_workspace_idx\n  ON public.scanviora_person_trash (\"workspaceId\", \"deletedAt\" DESC);\n",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify person trash schema",
+        "sql": "SELECT (\n            to_regclass('public.scanviora_person_trash') IS NOT NULL\n            AND EXISTS (\n              SELECT 1 FROM pg_indexes\n               WHERE schemaname = 'public'\n                 AND tablename = 'scanviora_person_trash'\n                 AND indexname = 'scanviora_person_trash_workspace_idx'\n            )\n          ) AS result",
+        "params": []
+      }
+    ]
+  }
+]

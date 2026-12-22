@@ -1,0 +1,26 @@
+/* Scanviora AI brand mark — the approved blue ribbon S.
+   Visual-only overrides. Does not alter routing, auth or document processing. */
+.sidebar .brand-symbol,
+.scan-auth-mark,
+.nav-inner .brand-mark,
+.appbar .brand .mark {
+  background-color: #081629 !important;
+  background-image: url('/branding/scanviora-512.png') !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: cover !important;
+  border: 1px solid rgba(91, 161, 255, .34) !important;
+  box-shadow: 0 7px 24px rgba(0, 86, 230, .15) !important;
+  border-radius: 13px !important;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.sidebar .brand-symbol > svg,
+.scan-auth-mark > svg,
+.nav-inner .brand-mark > svg,
+.appbar .brand .mark > svg { display: none !important; }
+/* Studio used a text glyph in place of a product logo. */
+.appbar .brand .mark { font-size: 0 !important; color: transparent !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .brand-symbol,.scan-auth-mark,.nav-inner .brand-mark,.appbar .brand .mark { transition: none !important; }
+}

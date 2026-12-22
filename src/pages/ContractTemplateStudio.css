@@ -1,0 +1,3 @@
+.docscan-template-studio {width:100%;min-height:100vh;margin:0;padding:0;overflow:hidden;background:#0a1120}
+.docscan-template-studio iframe {display:block;width:100%;height:calc(100vh - 2px);min-height:750px;border:0;background:#0a1120}
+@media (max-width:850px) {.docscan-template-studio iframe{min-height:100vh}}

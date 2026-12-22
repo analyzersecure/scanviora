@@ -1,0 +1,35 @@
+#dsEmployerPanel{margin:14px 0 0;padding:12px;border:1px solid #6176a0;border-radius:12px;background:#1b3150;color:#f4f7ff}
+#dsEmployerPanel .dse-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#dsEmployerPanel strong{font-size:13px}#dsEmployerPanel p{font-size:11px;color:#b3c6e8;line-height:1.5;margin:4px 0 0}
+#dsEmployerPanel button{min-height:34px;padding:7px 10px;background:#5777df;color:white;border:1px solid #809bea;border-radius:9px;cursor:pointer}
+.dse-backdrop{position:fixed;inset:0;z-index:400;background:#020612df;backdrop-filter:blur(7px);display:grid;place-items:center;padding:14px}
+.dse-modal{background:#172941;color:white;border:1px solid #5274a1;border-radius:20px;padding:20px;width:min(570px,100%);max-height:94dvh;overflow:auto;box-shadow:0 24px 80px #0009}
+.dse-modal header{display:flex;justify-content:space-between;align-items:center;gap:12px}.dse-modal h2{font-size:20px;margin:0}
+.dse-modal .dse-close{font-size:28px;padding:0 10px;color:#fff;background:#293f64;border:1px solid #4b6893;border-radius:10px;cursor:pointer}
+.dse-modal p{font-size:12px;line-height:1.6;color:#bccbe7}.dse-modal label{display:block;font-size:12px;font-weight:650;margin:15px 0 5px}
+.dse-modal input,.dse-modal select{display:block;width:100%;border:1px solid #506997;border-radius:10px;min-height:42px;background:#0b1930;color:#f7faff;padding:10px}
+.dse-modal button{min-height:40px;border-radius:10px;border:1px solid #526d9b;background:#29436c;color:#f0f6ff;font-weight:600;padding:10px;margin-top:9px;cursor:pointer}
+.dse-modal button:disabled{opacity:.55;cursor:wait}.dse-modal button.dse-primary{background:#4f74e8;border-color:#7796fa}
+.dse-canvas{display:block;touch-action:none;user-select:none;width:100%;height:auto;aspect-ratio:800/260;background:white;border:2px dashed #8ea5ce;border-radius:10px;cursor:crosshair;margin-top:13px}
+.dse-actions{display:grid;grid-template-columns:1fr 1.8fr;gap:8px}.dse-actions button{margin-top:12px}
+.dse-image-preview{display:block;object-fit:contain;width:100%;height:120px;margin-top:8px;background:#fff;border-radius:10px;padding:9px}
+.dse-modal hr{border:0;border-top:1px solid #435977;margin:20px 0}.dse-error{color:#ffbaad!important;white-space:pre-wrap}
+.dse-delete{margin-top:18px;border-top:1px solid #4d627e;padding-top:12px}.dse-delete button{background:#532b33;border-color:#9f535f}
+.dse-preview-ink{max-width:95%;height:43px;width:auto;object-fit:contain;display:block;margin:auto}
+/* V6: the entire employer workflow fits in two compact actions. */
+#dsEmployerPanel{margin:9px 0 0;padding:10px;border-radius:11px}
+#dsEmployerPanel .dse-compact-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+#dsEmployerPanel .dse-compact-actions button{min-height:36px;margin:0}
+#dsEmployerPanel .dse-compact-actions #dsePrint{grid-column:1/-1}
+#dsEmployerPanel .dse-compact-actions #dseFinish:not(:disabled){background:#1c7858;border-color:#4dad87}
+#dsEmployerPanel .dse-compact-actions button:disabled{opacity:.4;cursor:not-allowed}
+
+/* V9 — inline compact signature controls */
+.dse-modal .dse-manage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
+.dse-modal .dse-manage-grid button{min-width:0;font-size:11px;white-space:normal}
+.dse-modal .dse-apply-row{display:grid;grid-template-columns:1fr;gap:5px;margin-top:11px}
+.dse-modal .dse-apply-row button{margin:0}
+.dse-modal button.dse-danger{background:#592b39;border-color:#a85463;color:#ffe2e6}
+.dse-modal button.dse-danger:hover{background:#7b3546}
+.dse-modal .dse-apply-row button.dse-primary{background:#5079e8;border-color:#8ca8f7}
+@media(max-width:470px){.dse-modal .dse-manage-grid{grid-template-columns:1fr 1fr}.dse-modal .dse-manage-grid button:last-child{grid-column:1/-1}}
